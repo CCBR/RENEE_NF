@@ -39,7 +39,11 @@ def test_installed_script_permissions(tmp_path):
     scripts = [
         flowcell_script,
         Path("main.py"),
-        *(path.relative_to(root) for path in (root / "bin").iterdir() if path.is_file()),
+        *(
+            path.relative_to(root)
+            for path in (root / "bin").iterdir()
+            if path.is_file()
+        ),
         *(
             path.relative_to(root)
             for path in (root / "modules").glob("**/resources/usr/bin/*")
