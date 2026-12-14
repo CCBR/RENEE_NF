@@ -1,5 +1,7 @@
 ## RENEE_NF development version
 
+- Make `renee cache` use the detected HPC profile instead of assuming Biowulf. (#112, @kelly-sovacool)
+
 ## RENEE 3.0.0-alpha.1
 
 ### API-breaking changes

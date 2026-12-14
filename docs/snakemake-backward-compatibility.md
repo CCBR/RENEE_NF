@@ -162,12 +162,18 @@ renee run --input samplesheet.csv --output analysis --sif_cache sif-cache \
 ```
 
 `--sif_cache` and `--dry_run` are also accepted by `cache`.
-Dry-run inspects containers but does not pull images or create the cache directory.
-Caching requires Nextflow; pulling additionally requires Singularity.
+`cache` uses the same cluster detection as `renee run` and inspects the workflow
+with the detected cluster's profile (for example, `biowulf` with Apptainer or
+`frce` with Singularity); when no cluster is detected it uses the `singularity`
+profile. `nextflow inspect -concretize` reuses
+images from the profile's library when configured (for example,
+`/data/CCBR_Pipeliner/SIFs` on Biowulf) and pulls missing images into the
+`--sif-cache` directory.
+Dry-run lists the workflow's container URLs but does not pull images or create
+the cache directory.
 The cache uses Nextflow's image names, not the old Snakemake cache filenames,
 so existing old cached images are not automatically reused.
-This shared SIF cache is distinct from the user-owned private download cache.
-Container inspection uses the Singularity profile.
+This SIF cache is distinct from the user-owned private download cache.
 
 ## Input and sample identity
 

@@ -6,12 +6,13 @@ import subprocess
 from pathlib import Path
 from unittest.mock import Mock
 
+import ccbr_tools.pipeline.hpc
 import click
 import pytest
 from click.testing import CliRunner
 
 from src.__main__ import cli, repo_base
-from src.launcher import cache_images, execute, prepare_args, write_samplesheet
+from src.launcher import execute, prepare_args, write_samplesheet
 
 
 def invoke(*args):
@@ -366,32 +367,41 @@ def test_shared_runner_failure_and_invalid_cache(tmp_path, monkeypatch):
     launch.assert_not_called()
 
 
-def test_cache_inspection(tmp_path, monkeypatch):
-    """Use Nextflow cache names and avoid pulls or directories for dry-run."""
+@pytest.mark.parametrize(
+    ("site", "profile"),
+    [
+        ("biowulf", "biowulf"),
+        ("frce", "frce"),
+        ("unknown", "singularity"),
+    ],
+)
+def test_cache_inspection(tmp_path, monkeypatch, site, profile):
+    """`renee cache` uses the detected cluster profile and only pulls outside a dry run."""
+    monkeypatch.setattr(
+        "ccbr_tools.pipeline.nextflow.get_hpc",
+        lambda: ccbr_tools.pipeline.hpc.get_hpc(debug=site),
+    )
     process = Mock(
         return_value=Mock(
-            stdout=json.dumps(
-                {
-                    "processes": [
-                        {"container": "quay.io/org/tool:1"},
-                        {"container": "quay.io/org/tool:1"},
-                    ]
-                }
-            )
+            stdout=json.dumps({"processes": [{"container": "quay.io/org/tool:1"}]})
         )
     )
     monkeypatch.setattr("src.launcher.subprocess.run", process)
     destination = tmp_path / "cache"
-    cache_images(repo_base(), destination, True)
-    assert not destination.exists()
-    process.assert_called_once()
-    cache_images(repo_base(), destination, False)
-    assert process.call_args.args[0] == [
-        "singularity",
-        "pull",
-        str(destination / "quay.io-org-tool-1.img"),
-        "docker://quay.io/org/tool:1",
+    expected = [
+        "nextflow",
+        "inspect",
+        str(repo_base() / "main.nf"),
+        "-profile",
+        profile,
+        "-format",
+        "json",
+        f"--sif_cache={destination}",
     ]
+    invoke("cache", "--sif-cache", str(destination), "--dry-run")
+    assert process.call_args.args[0] == expected
+    invoke("cache", "--sif-cache", str(destination))
+    assert process.call_args.args[0] == [*expected, "-concretize"]
 
 
 def test_invalid_mode(tmp_path):

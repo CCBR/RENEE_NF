@@ -216,21 +216,26 @@ def execute(
 
 
 def cache_images(base: Path, destination: Path, dry_run: bool) -> None:
-    """Inspect resolved Nextflow containers and populate its Singularity SIF cache."""
+    """Populate Nextflow's image cache using the detected cluster profile."""
+    # Same cluster profile selection as `renee run`; inspection needs a container
+    # engine, so fall back to Singularity when no cluster is detected.
+    cluster = ccbr_tools.pipeline.nextflow.get_hpc()
+    profile = cluster.name if cluster else "singularity"
+    command = [
+        "nextflow",
+        "inspect",
+        str(base / "main.nf"),
+        "-profile",
+        profile,
+        "-format",
+        "json",
+        f"--sif_cache={destination}",
+    ]
+    if not dry_run:
+        command.append("-concretize")
     try:
         inspection = subprocess.run(
-            [
-                "nextflow",
-                "inspect",
-                str(base / "main.nf"),
-                "-profile",
-                "singularity",
-                "-format",
-                "json",
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
+            command, check=True, capture_output=True, text=True
         )
         processes = json.loads(inspection.stdout)["processes"]
         images = sorted(
@@ -240,28 +245,12 @@ def cache_images(base: Path, destination: Path, dry_run: bool) -> None:
             raise click.ClickException(
                 "Nextflow inspection did not report any containers."
             )
-        if not dry_run:
-            destination.mkdir(parents=True, exist_ok=True)
         for image in images:
-            # Match Nextflow's SingularityCache naming convention.
-            if image.startswith(("http://", "https://")):
-                name = image.split("://", 1)[1].replace("/", "-")
-                if not name.endswith(".sif"):
-                    name += ".img"
-                source = image
-            else:
-                source = image if image.startswith("docker://") else f"docker://{image}"
-                name = (
-                    source.removeprefix("docker://").replace("/", "-").replace(":", "-")
-                    + ".img"
-                )
-            target = destination / name
-            click.echo(f"{source} -> {target}")
-            if not dry_run and not target.exists():
-                subprocess.run(["singularity", "pull", str(target), source], check=True)
+            click.echo(image)
     except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as error:
         detail = (
-            error.stderr
+            # Nextflow may report errors on stdout rather than stderr.
+            "\n".join(filter(None, (error.stderr, error.stdout))).strip()
             if isinstance(error, subprocess.CalledProcessError)
             else str(error)
         )

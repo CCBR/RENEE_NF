@@ -270,7 +270,7 @@ def build(
 )
 @click.option("--dry-run", "--dry_run", is_flag=True)
 def cache(sif_cache, dry_run):
-    """Cache workflow containers in Nextflow's SIF cache (requires Nextflow and Singularity)."""
+    """Cache workflow containers using the detected cluster's Nextflow profile."""
     cache_images(repo_base(), pathlib.Path(sif_cache).expanduser().resolve(), dry_run)
 
 
