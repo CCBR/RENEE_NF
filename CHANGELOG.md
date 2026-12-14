@@ -1,4 +1,6 @@
-## RENEE_NF development version
+## RENEE development version
+
+- Fix fastq_screen configuration files to set database indexes as relative paths inside containers. (#113, @kelly-sovacool)
 
 ## RENEE 3.0.0-alpha.1
 
