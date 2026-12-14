@@ -37,6 +37,6 @@ mkdir -p "$runs/logs"
 job=$(sbatch --parsable --job-name "$job_name" --cpus-per-task 2 --mem 8G \
     --time 1-12:00:00 --mail-type FAIL \
     --output "$runs/logs/$job_name.%j.${commit:0:7}.log" \
-    "$harness/report-biowulf.sh" "$runs" "$checkout")
+    --wrap "$(printf 'bash %q %q %q' "$harness/report-biowulf.sh" "$runs" "$checkout")")
 printf '%s\n' "$commit" >"$runs/last-submitted"
 echo "Submitted $job_name job $job for RENEE main $commit."
