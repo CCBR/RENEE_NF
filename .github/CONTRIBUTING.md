@@ -98,6 +98,41 @@ Run the tests with `python -m pytest`.
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
 
+#### Biowulf parity check
+
+The Biowulf parity check runs RENEE on the benchmark samples with `hg38_48`
+and requires its RSEM gene expected counts and MultiQC matrix to match the
+frozen Snakemake v2.7.7 outputs exactly. It never reruns Snakemake: it
+verifies the checksums of the two saved Snakemake tables, runs only Nextflow,
+and compares every value by gene or sample and column. Row and column order and
+equivalent numeric spellings do not matter; missing or extra rows or columns,
+changed values, and failed jobs give a nonzero exit status.
+
+To check your own checkout on Biowulf, with `uv`, Slurm, and access to the
+shared reference data, run:
+
+```sh
+bash tests/parity/run-biowulf.sh /path/to/existing/runs-directory
+```
+
+Each run prints the tested commit and keeps its output directory. Passing
+runs delete their task work directory; failing runs keep it for debugging.
+
+`main` is checked by a Biowulf cron job that runs
+`tests/parity/schedule-biowulf.sh RUNS_DIRECTORY` from a dedicated clean
+checkout. When `main` has an untested commit, it submits a Slurm job that runs
+the check and posts the result to that commit as the
+`biowulf/snakemake-parity` GitHub status. Slurm mails the account owner if the
+job fails. For example, on the Biowulf head node:
+
+```cron
+30 2 * * * bash -lc 'bash /path/to/renee-harness/tests/parity/schedule-biowulf.sh /path/to/runs' >> /path/to/runs/logs/schedule.log 2>&1
+```
+
+The account running the job needs `gh` authenticated with permission to post
+commit statuses. Do not run unreviewed PR code under a Biowulf account; the
+hosted GitHub Actions jobs do not run this check.
+
 #### document
 
 If you have added a new feature or changed the API of an existing feature,
