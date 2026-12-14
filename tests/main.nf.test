@@ -33,6 +33,52 @@ nextflow_pipeline {
         }
     }
 
+    test("analysis stages indexes at the bundled FastQ Screen config paths") {
+        options "-stub"
+
+        def databasePrefixes = [
+            'fastq_screen_db/hg19/hg19',
+            'fastq_screen_db/mm9/mm9',
+            'fastq_screen_db/Bacteria/bacteria',
+            'fastq_screen_db/Fungi/fungi',
+            'fastq_screen_db/Virus/virus',
+            'fastq_screen_db/UniVec_vectors/UniVec_vectors',
+            'fastq_screen_db/rRNA/rRNA'
+        ]
+
+        when {
+            params {
+                input = "${projectDir}/tests/test_data/single_end_samplesheet.csv"
+                outputDir = "${outputDir}"
+                publish_dir_mode = "symlink"
+                fastq_screen_db_dir = "${outputDir}/fastq_screen_db"
+
+                // Stub indexes exercise path staging without running Bowtie2.
+                databasePrefixes.each { prefix ->
+                    def index = new File("${outputDir}/${prefix}.1.bt2").toPath()
+                    java.nio.file.Files.createDirectories(index.parent)
+                    java.nio.file.Files.write(index, new byte[0])
+                }
+            }
+        }
+
+        then {
+            assert workflow.success
+            def resolvedPrefixes = [FQscreen: 'fastq_screen_p1.conf', FQscreen2: 'fastq_screen_p2.conf'].collectMany { folder, config ->
+                // Follow the published output back to the task directory where FastQ Screen runs.
+                def taskDir = path("${outputDir}/${folder}/WT_S1_screen.txt").toRealPath().parent
+                def stagedConfig = taskDir.resolve(config)
+                assert stagedConfig.text == path("${projectDir}/assets/${config}").text
+                def prefixes = stagedConfig.readLines().findAll { it.startsWith('DATABASE ') }.collect { it.tokenize()[2] }
+                prefixes.each { prefix ->
+                    assert java.nio.file.Files.isRegularFile(taskDir.resolve("${prefix}.1.bt2"))
+                }
+                prefixes
+            }
+            assert resolvedPrefixes.sort() == databasePrefixes.sort()
+        }
+    }
+
     test("shared databases publish to a custom legacy-compatible directory") {
         options "-stub"
 
