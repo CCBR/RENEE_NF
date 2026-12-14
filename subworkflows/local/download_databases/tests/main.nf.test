@@ -34,11 +34,25 @@ nextflow_workflow {
             // WRITE_SHARED_RESOURCES_CONFIG.out.conf) and assert on its
             // machine-independent parts directly instead.
             def sharedResourcesConfig = path(workflow.out.conf[0]).text
+            def databasePrefixes = { conf ->
+                path(conf).readLines().findAll { it.startsWith('DATABASE ') }.collect { it.tokenize()[2] }
+            }
             assertAll(
                 { assert workflow.success },
                 { assert snapshot(
                     workflow.out.findAll { key, val -> key != "5" && key != "conf" }
                 ).match() },
+                { assert databasePrefixes(workflow.out.fastq_screen_conf1[0]) == [
+                    'fastq_screen_db/hg19/hg19',
+                    'fastq_screen_db/mm9/mm9',
+                    'fastq_screen_db/Bacteria/bacteria',
+                    'fastq_screen_db/Fungi/fungi',
+                    'fastq_screen_db/Virus/virus'
+                ] },
+                { assert databasePrefixes(workflow.out.fastq_screen_conf2[0]) == [
+                    'fastq_screen_db/UniVec_vectors/UniVec_vectors',
+                    'fastq_screen_db/rRNA/rRNA'
+                ] },
                 { assert sharedResourcesConfig.contains('kraken2_db_dir     = "') },
                 { assert sharedResourcesConfig.contains('fastq_screen_db_dir = "') },
                 { assert sharedResourcesConfig.contains('fastq_screen_conf  = "') },

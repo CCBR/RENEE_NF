@@ -152,6 +152,13 @@ when their layout matches; otherwise supply `--fastq_screen_conf`,
 `--fastq_screen_conf2`, `--fastq_screen_db_dir`, `--kraken2_db_dir`, and/or
 `--arriba_db_dir` explicitly.
 
+For custom FastQ Screen configs, write `DATABASE` prefixes relative to the
+Nextflow task directory, using the basename of `--fastq_screen_db_dir` as the
+first path component (for example, `fastq_screen_db/hg19/hg19`). The bundled
+and generated configs expect that directory to be named `fastq_screen_db`.
+If an older generated config still uses absolute paths, update its `DATABASE`
+prefixes before reusing it in a container.
+
 ### Container caching (`cache`)
 
 ```bash
