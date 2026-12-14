@@ -108,11 +108,13 @@ and compares every value by gene or sample and column. Row and column order and
 equivalent numeric spellings do not matter; missing or extra rows or columns,
 changed values, and failed jobs give a nonzero exit status.
 
-To check your own checkout on Biowulf, with `uv`, Slurm, and access to the
-shared reference data, run:
+To check your own checkout on Biowulf, with `uv` and access to the shared
+reference data, submit the check as a Slurm job; the job runs the Nextflow
+driver and submits each task to Slurm:
 
 ```sh
-bash tests/parity/run-biowulf.sh /path/to/existing/runs-directory
+sbatch --cpus-per-task 2 --mem 8G --time 1-12:00:00 \
+    --wrap "bash $PWD/tests/parity/run-biowulf.sh /path/to/existing/runs-directory"
 ```
 
 Each run prints the tested commit and keeps its output directory. Passing

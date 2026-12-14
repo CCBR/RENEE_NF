@@ -22,8 +22,10 @@ CHECKSUMS
 commit=$(git -C "$repo" rev-parse HEAD)
 run_dir=$(mktemp -d "$runs/renee-parity.${commit:0:7}.XXXXXXXX")
 printf 'RENEE commit: %s\nRun directory: %s\n' "$commit" "$run_dir"
+# Biowulf rejects `sbatch --wait`, so this job runs the Nextflow driver itself
+# and the slurm profile submits each task.
 uv run --project "$repo" renee run --main "$repo/main.nf" \
-    --output "$run_dir" --mode slurm --wait \
+    --output "$run_dir" --mode local -profile slurm \
     --singularity-cache "$runs/.singularity" \
     --input "$repo/assets/samplesheet_biowulf.csv" --genome hg38_48 \
     --outputDir "$run_dir/results"
