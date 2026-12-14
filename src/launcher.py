@@ -234,9 +234,7 @@ def cache_images(base: Path, destination: Path, dry_run: bool) -> None:
     if not dry_run:
         command.append("-concretize")
     try:
-        inspection = subprocess.run(
-            command, check=True, capture_output=True, text=True
-        )
+        inspection = subprocess.run(command, check=True, capture_output=True, text=True)
         processes = json.loads(inspection.stdout)["processes"]
         images = sorted(
             {process["container"] for process in processes if process.get("container")}
