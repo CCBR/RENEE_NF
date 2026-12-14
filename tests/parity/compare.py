@@ -99,7 +99,10 @@ def main() -> None:
         try:
             outcomes.append(
                 compare(
-                    args.baseline / relative, args.results / relative, key, counts=counts
+                    args.baseline / relative,
+                    args.results / relative,
+                    key,
+                    counts=counts,
                 )
             )
         except (OSError, ValueError, csv.Error) as error:
