@@ -121,6 +121,41 @@ RENEE_TEST_SITE="$site" nf-test test subworkflows/local/initial_qc/tests/main.nf
 
 The site's `fastq_screen_db_dir` must point to an accessible index directory.
 
+#### Snakemake parity check (Biowulf)
+
+This check runs RENEE on the benchmark samples and compares its RSEM gene
+counts and MultiQC matrix with saved Snakemake v2.7.7 results. It runs only
+Nextflow (not Snakemake) and requires an exact match; differences or a failed
+run are reported as failures.
+
+To run it on Biowulf, use a compute node with `uv` and access to the shared
+benchmark data. From the repository root, submit the job with Slurm:
+
+```sh
+sbatch --cpus-per-task 2 --mem 8G --time 1-12:00:00 \
+    --wrap "bash $PWD/tests/parity/run-biowulf.sh /path/to/existing/runs-directory"
+```
+
+Replace `/path/to/existing/runs-directory` with a writable directory for run
+files. The check prints which commit it tested. If it fails, its work files
+are kept for debugging.
+
+**Optional: check `main` automatically.** Add a cron entry on the Biowulf
+login node; RENEE does not install one. Use a dedicated checkout with the
+parity scripts, create the runs directory and its `logs` subdirectory first,
+and authenticate `gh` with permission to post commit statuses.
+
+For example, replace the paths below to check for a new `main` commit every
+night at 2:30 a.m.:
+
+```cron
+30 2 * * * bash -lc 'bash /path/to/renee-checkout/tests/parity/schedule-biowulf.sh /path/to/runs' >> /path/to/runs/logs/schedule.log 2>&1
+```
+
+Once set up, the check posts a `biowulf/snakemake-parity` status on GitHub.
+Slurm emails the account owner if a run fails. Hosted GitHub Actions do not
+run this check; do not run unreviewed pull request code on Biowulf.
+
 #### document
 
 If you have added a new feature or changed the API of an existing feature,
