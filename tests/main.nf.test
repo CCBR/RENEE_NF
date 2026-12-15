@@ -49,6 +49,7 @@ nextflow_pipeline {
             assertAll(
                 { assert workflow.success },
                 { assert path("${outputDir}/custom_databases/fastq_screen_db/fastq_screen_p1.conf").exists() },
+                { assert path("${outputDir}/custom_databases/fastq_screen_db/fastq_screen_p2.conf").exists() },
                 { assert path("${outputDir}/custom_databases/20180907_standard_kraken2").exists() },
                 { assert path("${outputDir}/results/shared_resources.config").text.contains("${outputDir}/custom_databases") }
             )

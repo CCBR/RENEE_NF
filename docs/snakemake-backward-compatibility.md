@@ -155,7 +155,9 @@ when their layout matches; otherwise supply `--fastq_screen_conf`,
 For custom FastQ Screen configs, write `DATABASE` prefixes relative to the
 Nextflow task directory, using the basename of `--fastq_screen_db_dir` as the
 first path component (for example, `fastq_screen_db/hg19/hg19`). The bundled
-and generated configs expect that directory to be named `fastq_screen_db`.
+configs expect that directory to be named `fastq_screen_db`. The pipeline
+defaults to the same bundled configs that shared-resource builds publish.
+The Biowulf and FRCE profiles set only the FastQ Screen database directory.
 If an older generated config still uses absolute paths, update its `DATABASE`
 prefixes before reusing it in a container.
 

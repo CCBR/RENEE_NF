@@ -4,12 +4,14 @@ process WRITE_SHARED_RESOURCES_CONFIG {
 
     input:
         path(kraken_db_dir)
-        path(fastq_screen_conf1)
-        path(fastq_screen_conf2)
+        path(fastq_screen_conf1, stageAs: 'bundled/*')
+        path(fastq_screen_conf2, stageAs: 'bundled/*')
         path(arriba_blacklist)
 
     output:
         path("shared_resources.config"), emit: conf
+        path("fastq_screen_p1.conf"), emit: fastq_screen_conf1
+        path("fastq_screen_p2.conf"), emit: fastq_screen_conf2
 
     script:
     // Sibling of shared_resources/ itself, mirroring WRITE_GENOME_CONFIG's
@@ -22,18 +24,19 @@ process WRITE_SHARED_RESOURCES_CONFIG {
     // modules/nf-core/arriba/download/main.nf -- keep these in sync.
     def arriba_db_dir = "${shared_resources_dir}/arriba_v2.5.0/database"
     """
+    cp "${fastq_screen_conf1}" fastq_screen_p1.conf
+    cp "${fastq_screen_conf2}" fastq_screen_p2.conf
+
     {
         echo 'params {'
         echo '    kraken2_db_dir     = "${shared_resources_dir}/${kraken_db_dir.name}"'
         echo '    fastq_screen_db_dir = "${shared_resources_dir}/fastq_screen_db"'
-        echo '    fastq_screen_conf  = "${shared_resources_dir}/fastq_screen_db/${fastq_screen_conf1.name}"'
-        echo '    fastq_screen_conf2 = "${shared_resources_dir}/fastq_screen_db/${fastq_screen_conf2.name}"'
+        echo '    fastq_screen_conf  = "${shared_resources_dir}/fastq_screen_db/fastq_screen_p1.conf"'
+        echo '    fastq_screen_conf2 = "${shared_resources_dir}/fastq_screen_db/fastq_screen_p2.conf"'
         echo '    arriba_db_dir      = "${arriba_db_dir}"'
         echo '}'
     } > shared_resources.config
     """
 
-    // No stub block: this just writes 3 lines of text from filenames already
-    // known to Nextflow -- cheap enough to always run for real, even under
-    // -stub-run, unlike the heavier downloads/untars it runs after.
+    // No stub block: copying and writing configs is cheap enough to run under -stub-run.
 }
