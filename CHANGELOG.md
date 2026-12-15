@@ -1,6 +1,7 @@
 ## RENEE development version
 
 - Fix fastq_screen configuration files to set database indexes as relative paths inside containers. (#113, @kelly-sovacool)
+- Use bundled FastQ Screen configs by default, with HPC profiles providing only the database directory. (#114, @kelly-sovacool)
 
 - Make `renee cache` use the detected HPC profile instead of assuming Biowulf. (#112, @kelly-sovacool)
 - Make `--sif-cache` optional for `renee cache`, defaulting to the cluster's per-user image cache. (#112, @kelly-sovacool)

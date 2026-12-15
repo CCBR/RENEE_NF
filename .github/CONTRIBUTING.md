@@ -98,6 +98,18 @@ Run the tests with `python -m pytest`.
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
 
+The `INITIAL_QC` FastQ Screen suite uses stub tasks. Its portable case uses
+fixture indexes; its opt-in `hpc` case uses the cluster's shared Bowtie2
+indexes. From the repository root on a Biowulf or FRCE compute node, set `site`
+to the matching Nextflow profile:
+
+```sh
+site=biowulf  # or frce
+RENEE_TEST_SITE="$site" nf-test test subworkflows/local/initial_qc/tests/main.nf.test --tag hpc --profile "$site"
+```
+
+The site's `fastq_screen_db_dir` must point to an accessible index directory.
+
 #### document
 
 If you have added a new feature or changed the API of an existing feature,

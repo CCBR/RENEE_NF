@@ -1,0 +1,84 @@
+nextflow_workflow {
+
+    name "Test Subworkflow INITIAL_QC"
+    script "../main.nf"
+    workflow "INITIAL_QC"
+
+    tag "subworkflows"
+    tag "subworkflows/initial_qc"
+    tag "fastqscreen/fastqscreen"
+
+    def databasePrefixes = [
+        'fastq_screen_db/hg19/hg19',
+        'fastq_screen_db/mm9/mm9',
+        'fastq_screen_db/Bacteria/bacteria',
+        'fastq_screen_db/Fungi/fungi',
+        'fastq_screen_db/Virus/virus',
+        'fastq_screen_db/UniVec_vectors/UniVec_vectors',
+        'fastq_screen_db/rRNA/rRNA'
+    ]
+    def indexParts = ['1', '2', '3', '4', 'rev.1', 'rev.2']
+
+    [portable: 'stub indexes', hpc: 'cluster shared indexes'].each { mode, description ->
+        test("stages ${description} at the bundled FastQ Screen config paths") {
+            if (mode == 'hpc') {
+                tag "hpc"
+                if (!["biowulf", "frce"].contains(System.getenv("RENEE_TEST_SITE"))) {
+                    skip()
+                }
+            }
+
+            config "./nextflow.config"
+            options "-stub"
+
+            when {
+                params {
+                    outputDir = "${outputDir}"
+                    kraken2_db_dir = null
+
+                    if (mode == 'portable') {
+                        fastq_screen_db_dir = "${outputDir}/fastq_screen_db"
+                        databasePrefixes.each { prefix ->
+                            indexParts.each { part ->
+                                def index = new File("${outputDir}/${prefix}.${part}.bt2").toPath()
+                                java.nio.file.Files.createDirectories(index.parent)
+                                java.nio.file.Files.write(index, new byte[0])
+                            }
+                        }
+                    }
+                }
+
+                workflow {
+                    """
+                    input[0] = Channel.of([
+                        [id: 'WT_S1', single_end: true],
+                        [file("${projectDir}/tests/test_data/WT_S1.R1.fastq.gz", checkIfExists: true)]
+                    ])
+                    """
+                }
+            }
+
+            then {
+                assert workflow.success
+                def resolvedPrefixes = [fqscreen_1_txt: 'fastq_screen_p1.conf', fqscreen_2_txt: 'fastq_screen_p2.conf'].collectMany { channel, configName ->
+                    def reports = workflow.out[channel]
+                    assert reports.size() == 1
+                    def taskDir = path(reports[0][1]).parent
+                    def stagedConfig = taskDir.resolve(configName)
+                    assert stagedConfig.text == path("${projectDir}/assets/${configName}").text
+
+                    def prefixes = stagedConfig.readLines().findAll { it.startsWith('DATABASE ') }.collect { it.tokenize()[2] }
+                    prefixes.each { prefix ->
+                        assert ['bt2', 'bt2l'].any { extension ->
+                            indexParts.every { part ->
+                                java.nio.file.Files.isRegularFile(taskDir.resolve("${prefix}.${part}.${extension}"))
+                            }
+                        } : "Incomplete Bowtie2 index at ${taskDir.resolve(prefix)}"
+                    }
+                    prefixes
+                }
+                assert resolvedPrefixes.sort() == databasePrefixes.sort(false)
+            }
+        }
+    }
+}
