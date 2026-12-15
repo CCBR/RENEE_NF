@@ -1,3 +1,8 @@
+---
+pagetitle: Migrating from Snakemake
+aliases: [snakemake-backward-compatibility/]
+---
+
 # Migrating from Snakemake RENEE
 
 RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake.

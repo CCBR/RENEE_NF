@@ -3,7 +3,7 @@
 **R**na s**E**quencing a**N**alysis pip**E**lin**E** in Nextflow
 
 [![build](https://github.com/CCBR/RENEE_NF/actions/workflows/build-nextflow.yml/badge.svg)](https://github.com/CCBR/RENEE_NF/actions/workflows/build-nextflow.yml)
-[![docs](https://github.com/CCBR/RENEE_NF/actions/workflows/docs-mkdocs.yml/badge.svg)](https://github.com/CCBR/RENEE_NF/actions/workflows/docs-mkdocs.yml)
+[![docs](https://github.com/CCBR/RENEE_NF/actions/workflows/docs-quarto.yml/badge.svg)](https://github.com/CCBR/RENEE_NF/actions/workflows/docs-quarto.yml)
 
 > [!WARNING]
 > This pipeline is under active development. We are accepting beta testers! Please report any issues you encounter (see [Help & Contributing](#help--contributing)).
@@ -12,7 +12,7 @@ RENEE is an open-source, reproducible, and scalable pipeline for analyzing RNA-s
 Starting with v3.0.0, RENEE uses Nextflow and is run with the `renee` CLI.
 Versions below v3.0.0 use Snakemake ([see legacy Snakemake pipeline here](https://ccbr.github.io/RENEE/latest)).
 For CLI option mappings and migration examples, see the
-[Snakemake backward-compatibility guide](docs/snakemake-backward-compatibility.md).
+[Snakemake backward-compatibility guide](https://github.com/CCBR/RENEE_NF/blob/main/docs/snakemake-backward-compatibility.md).
 See the website for detailed information, documentation, and examples:
 <https://ccbr.github.io/RENEE_NF/>
 
@@ -72,7 +72,7 @@ Pre-built reference genomes are provided on Biowulf and FRCE for a number of dif
 
 If you would like to use a custom reference that is not already listed above,
 you can prepare it with `renee run --build`. See [Building a Custom Genome on Biowulf](#building-a-custom-genome-on-biowulf)
-or [Setup for Generic SLURM Cluster](#setup-for-generic-slurm-cluster).
+or [Running on Generic SLURM Cluster](#running-on-generic-slurm-cluster).
 
 ### Dependencies
 
@@ -123,7 +123,7 @@ Notes:
 - Use absolute paths to FastQ files. `renee run` launches Nextflow from the `--output` directory, so relative paths are resolved against that directory, not where you ran the command.
 - Bundled sample sheets use the literal `${projectDir}` prefix to refer to files in the pipeline installation; the workflow expands this marker when it reads the sheet, independent of the `renee init` location.
 - All FastQ files are checked with fastQValidator before analysis; the run stops and lists any files that fail validation.
-- Example samplesheets are available in [`assets/`](assets/) (`samplesheet.csv`, `samplesheet_single_read.csv`).
+- Example samplesheets are available in [`assets/`](https://github.com/CCBR/RENEE_NF/tree/main/assets) (`samplesheet.csv`, `samplesheet_single_read.csv`).
 
 ### Biowulf
 
@@ -308,7 +308,7 @@ Come across a **bug**? Open an [issue](https://github.com/CCBR/RENEE_NF/issues) 
 
 Have a **question**? Ask it in [discussions](https://github.com/CCBR/RENEE_NF/discussions) or contact [CCBR_Pipeliner@mail.nih.gov](mailto:CCBR_Pipeliner@mail.nih.gov).
 
-Want to **contribute** to this project? Check out the [contributing guidelines](.github/contributing.md).
+Want to **contribute** to this project? Check out the [contributing guidelines](https://github.com/CCBR/RENEE_NF/blob/main/.github/CONTRIBUTING.md).
 
 <hr>
 <p align="center">

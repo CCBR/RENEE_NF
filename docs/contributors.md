@@ -1,3 +1,8 @@
+---
+pagetitle: Contributors
+aliases: [contributors/]
+---
+
 # Contributors
 
 |                                                                                                                                                                                                                                                               |                                                                                                                                                                                                                                                                                          |     |

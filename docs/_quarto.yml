@@ -1,0 +1,88 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.md"
+    - "user-guide/*.md"
+    - "!_*.md"
+  resources:
+    - "_extensions/CCBR/LICENSE.md"
+
+website:
+  title: RENEE
+  description: Bulk RNA-seq pipeline in Nextflow
+  site-url: https://ccbr.github.io/RENEE_NF/
+  repo-url: https://github.com/CCBR/RENEE_NF
+  repo-subdir: docs
+  repo-branch: main
+  repo-actions: [edit, issue]
+  page-navigation: true
+  search:
+    location: sidebar
+  navbar:
+    left:
+      - href: index.md
+        text: Background
+      - href: user-guide/getting-started.md
+        text: Usage
+      - href: contributing.md
+        text: FAQ
+      - href: changelog.md
+        text: Changelog
+    right:
+      - icon: github
+        href: https://github.com/CCBR/RENEE_NF
+        aria-label: CCBR/RENEE_NF on GitHub
+  sidebar:
+    style: docked
+    contents:
+      - href: index.md
+        text: Background
+      - section: Usage
+        contents:
+          - href: user-guide/getting-started.md
+            text: 1. Getting Started
+          - href: user-guide/preparing-files.md
+            text: 2. Preparing Files
+          - href: user-guide/run.md
+            text: 3. Running the Pipeline
+          - href: user-guide/output.md
+            text: 4. Expected Output
+          - href: user-guide/test-info.md
+            text: 5. Running Test Data
+          - href: user-guide/params.md
+            text: Pipeline Parameters
+          - href: user-guide/genomes.md
+            text: Reference Genomes
+          - href: user-guide/troubleshooting.md
+            text: Troubleshooting
+          - href: snakemake-backward-compatibility.md
+            text: Migrating from Snakemake
+      - section: FAQ
+        contents:
+          - href: contributing.md
+            text: How to contribute
+          - href: contributors.md
+            text: Contributors
+      - href: changelog.md
+        text: Changelog
+  page-footer:
+    left: |
+      Copyright &copy; 2023
+      [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
+    right:
+      - text: CCBR
+        href: https://bioinformatics.cancer.gov/
+      - text: Docker Hub
+        href: https://hub.docker.com/orgs/nciccbr/repositories
+
+filters:
+  - version-selector
+version-selector:
+  placement: navbar-left
+
+format:
+  fnl-html:
+    from: markdown+alerts+gfm_auto_identifiers
+    toc: true
+    code-copy: true

@@ -1,3 +1,8 @@
+---
+pagetitle: Expected Output
+aliases: [output/]
+---
+
 This should include all pertitant information about output files, including extensions that differentiate files. An example is provided below.
 
 # 4. Expected Outputs

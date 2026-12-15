@@ -1,3 +1,8 @@
+---
+pagetitle: Running the Pipeline
+aliases: [run/]
+---
+
 # 3. Running the Pipeline
 
 RENEE 3 and later run with Nextflow. Use the installed `renee` command,

@@ -1,3 +1,8 @@
+---
+pagetitle: Reference Genomes
+aliases: [genomes/]
+---
+
 # Genomes
 
 <!--

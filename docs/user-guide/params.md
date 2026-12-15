@@ -1,3 +1,8 @@
+---
+pagetitle: Pipeline Parameters
+aliases: [params/]
+---
+
 # How to set pipeline parameters
 
 Any parameter can be set via the CLI using two hyphens (`--`) followed by the

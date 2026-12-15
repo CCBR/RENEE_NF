@@ -115,6 +115,16 @@ The site's `fastq_screen_db_dir` must point to an accessible index directory.
 If you have added a new feature or changed the API of an existing feature,
 you will likely need to update the documentation in `docs/`.
 
+Install [Quarto](https://quarto.org/docs/get-started/) and run `quarto preview docs`
+from the repository root to preview the site. The CCBR theme and version selector
+are bundled in the project. To preview the version dropdown with the published
+versions, follow the [version selector's local preview instructions](https://ccbr.github.io/quarto-version-selector/usage.html).
+
+GitHub Actions renders the site on pull requests without publishing it. Pushes
+to `main` that change the docs update the `dev` site. Published releases build
+docs from the release tag; the latest stable release also updates the `latest`
+alias.
+
 ### Commit and push your changes
 
 If you're not sure how often you should commit or what your commits should

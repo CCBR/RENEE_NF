@@ -59,7 +59,12 @@ def parse_genome_config(file_path):
     }
 
 
-MD_HEAD = """# Genomes
+MD_HEAD = """---
+pagetitle: Reference Genomes
+aliases: [genomes/]
+---
+
+# Genomes
 
 <!--
 This file is created by concatenating _genomes_tail.md and the auto-generated genomes list.

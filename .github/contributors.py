@@ -4,7 +4,15 @@ import warnings
 
 from ccbr_tools.github import get_repo_contributors, get_user_info
 
-CONTRIB_MD = ["# Contributors\n"]
+CONTRIB_MD = [
+    """---
+pagetitle: Contributors
+aliases: [contributors/]
+---
+
+# Contributors
+"""
+]
 
 
 def get_contrib_html(contrib):
