@@ -85,6 +85,21 @@ nextflow = ">=25.10.0,<26"
 [tool.pixi.environments]
 default = { solve-group = "default" }
 dev = { features = ["dev"], solve-group = "default" }
+docs = { features = ["docs"], no-default-feature = true }
 test = { features = ["test"], solve-group = "default" }
 
 [tool.pixi.tasks]
+
+[tool.pixi.feature.docs.dependencies]
+python = "3.14.*"
+quarto = ">=1.8"
+ipykernel = "*"
+nbclient = "*"
+nbformat = "*"
+
+[tool.pixi.feature.docs.pypi-dependencies]
+ccbr_tools = { git = "https://github.com/CCBR/Tools", tag = "v0.7.2" }
+
+[tool.pixi.feature.docs.tasks]
+docs-preview = "quarto preview docs"
+docs-render = "quarto render docs"

@@ -1,3 +1,8 @@
+---
+pagetitle: Migrating from Snakemake
+aliases: [snakemake-backward-compatibility/]
+---
+
 # Migrating from Snakemake RENEE
 
 RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake.
@@ -232,4 +237,4 @@ guaranteed merely because the JSON can be imported. A generated Nextflow
   submission is not confirmation that the workflow completed successfully.
 
 For all current pipeline parameters, see the
-[parameter reference](user-guide/params.md) and `nextflow_schema.json`.
+[parameter reference](user-guide/params.qmd) and `nextflow_schema.json`.
