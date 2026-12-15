@@ -55,6 +55,29 @@ nextflow_pipeline {
         }
     }
 
+    test("config-supplied FASTA, GTF and single-end reads support STAR basic two-pass mode") {
+        tag "star_2_pass_basic"
+        config "./custom_reference.config"
+        options "-stub"
+
+        when {
+            params {
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def tasks = workflow.trace.succeeded()*.name
+            assert tasks.any { it.startsWith("PREPARE_GENOME:STAR_GENOMEGENERATE ") }
+            assert tasks.findAll { it.startsWith("STAR_ALIGN_WF:STAR_ALIGN_BASIC ") } == [
+                "STAR_ALIGN_WF:STAR_ALIGN_BASIC (WT_S1)"
+            ]
+            assert !path("${outputDir}/STAR_files/pass1").exists()
+            assert path("${outputDir}/Reports/RNA_Report.html").exists()
+        }
+    }
+
     test("preset genome build downloads shared databases without sample analysis") {
         options "-stub"
 
@@ -99,7 +122,9 @@ nextflow_pipeline {
                 { assert path("${outputDir}/custom_databases/fastq_screen_db/fastq_screen_p1.conf").exists() },
                 { assert path("${outputDir}/custom_databases/fastq_screen_db/fastq_screen_p2.conf").exists() },
                 { assert path("${outputDir}/custom_databases/20180907_standard_kraken2").exists() },
-                { assert path("${outputDir}/results/shared_resources.config").text.contains("${outputDir}/custom_databases") }
+                { assert path("${outputDir}/results/shared_resources.config").text.contains("${outputDir}/custom_databases") },
+                { assert !path("${outputDir}/results/genome").exists() },
+                { assert !path("${outputDir}/results/Reports").exists() }
             )
         }
     }
@@ -124,8 +149,28 @@ nextflow_pipeline {
         then {
             assertAll(
                 { assert workflow.success },
-                { assert path("${outputDir}/genome/hg38_legacy_47.config").exists() }
+                { assert path("${outputDir}/genome/hg38_legacy_47.config").exists() },
+                { assert !path("${outputDir}/shared_resources.config").exists() },
+                { assert !path("${outputDir}/Reports").exists() }
             )
+        }
+    }
+
+    test("build modes cannot be combined") {
+        options "-stub"
+
+        when {
+            params {
+                build = true
+                build_shared_resources_only = true
+                input = "${projectDir}/assets/samplesheet_small.csv"
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.stdout.any { it.contains("Parameters --build and --build_shared_resources_only are mutually exclusive.") }
         }
     }
 }

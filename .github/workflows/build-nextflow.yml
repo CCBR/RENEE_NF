@@ -133,7 +133,8 @@ jobs:
           elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$RUN_DETECTOR" == true ]]; then
             # Always check the workflow entry point for Nextflow changes, even when
             # the detector selects only module or subworkflow tests.
-            components=$(jq -ce '. + ["tests/main.nf.test"] | unique' <<< "$COMPONENTS")
+            # The Biowulf-only suite skips every test on hosted runners and produces no reports.
+            components=$(jq -ce '. - ["tests/biowulf.nf.test"] + ["tests/main.nf.test"] | unique' <<< "$COMPONENTS")
             echo "components=$components" >> "$GITHUB_OUTPUT"
           else
             echo 'components=[]' >> "$GITHUB_OUTPUT"
