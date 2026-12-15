@@ -215,7 +215,7 @@ def execute(
         raise click.ClickException(f"Workflow launch failed: {error}") from error
 
 
-def cache_images(base: Path, destination: Path, dry_run: bool) -> None:
+def cache_images(base: Path, destination: Path | None, dry_run: bool) -> None:
     """Populate Nextflow's image cache using the detected cluster profile."""
     # Same cluster profile selection as `renee run`; inspection needs a container
     # engine, so fall back to Singularity when no cluster is detected.
@@ -229,8 +229,9 @@ def cache_images(base: Path, destination: Path, dry_run: bool) -> None:
         profile,
         "-format",
         "json",
-        f"--sif_cache={destination}",
     ]
+    if destination:
+        command.append(f"--sif_cache={destination}")
     if not dry_run:
         command.append("-concretize")
     try:

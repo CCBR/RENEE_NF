@@ -396,12 +396,15 @@ def test_cache_inspection(tmp_path, monkeypatch, site, profile):
         profile,
         "-format",
         "json",
-        f"--sif_cache={destination}",
     ]
-    invoke("cache", "--sif-cache", str(destination), "--dry-run")
+    invoke("cache", "--dry-run")
     assert process.call_args.args[0] == expected
     invoke("cache", "--sif-cache", str(destination))
-    assert process.call_args.args[0] == [*expected, "-concretize"]
+    assert process.call_args.args[0] == [
+        *expected,
+        f"--sif_cache={destination}",
+        "-concretize",
+    ]
 
 
 def test_invalid_mode(tmp_path):

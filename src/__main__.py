@@ -266,12 +266,16 @@ def build(
 
 @click.command()
 @click.option(
-    "--sif-cache", "--sif_cache", required=True, type=click.Path(file_okay=False)
+    "--sif-cache",
+    "--sif_cache",
+    type=click.Path(file_okay=False),
+    help="Directory for downloaded container images. Defaults to the cluster profile's cache.",
 )
 @click.option("--dry-run", "--dry_run", is_flag=True)
 def cache(sif_cache, dry_run):
     """Cache workflow containers using the detected cluster's Nextflow profile."""
-    cache_images(repo_base(), pathlib.Path(sif_cache).expanduser().resolve(), dry_run)
+    destination = pathlib.Path(sif_cache).expanduser().resolve() if sif_cache else None
+    cache_images(repo_base(), destination, dry_run)
 
 
 @click.command()
