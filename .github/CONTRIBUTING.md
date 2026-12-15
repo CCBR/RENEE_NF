@@ -129,11 +129,21 @@ Replace `/path/to/existing/runs-directory` with a writable directory for run
 files. The check prints which commit it tested. If it fails, its work files
 are kept for debugging.
 
-Biowulf also checks new `main` commits on a schedule and posts a
-`biowulf/snakemake-parity` status to GitHub. This needs a dedicated clean
-checkout and `gh` authenticated to post commit statuses. Slurm emails the
-account owner if a scheduled run fails. Hosted GitHub Actions do not run this
-check; do not run unreviewed pull request code on Biowulf.
+**Optional: check `main` automatically.** Add a cron entry on the Biowulf
+login node; RENEE does not install one. Use a dedicated checkout with the
+parity scripts, create the runs directory and its `logs` subdirectory first,
+and authenticate `gh` with permission to post commit statuses.
+
+For example, replace the paths below to check for a new `main` commit every
+night at 2:30 a.m.:
+
+```cron
+30 2 * * * bash -lc 'bash /path/to/renee-checkout/tests/parity/schedule-biowulf.sh /path/to/runs' >> /path/to/runs/logs/schedule.log 2>&1
+```
+
+Once set up, the check posts a `biowulf/snakemake-parity` status on GitHub.
+Slurm emails the account owner if a run fails. Hosted GitHub Actions do not
+run this check; do not run unreviewed pull request code on Biowulf.
 
 #### document
 
