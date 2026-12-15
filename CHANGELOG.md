@@ -4,6 +4,7 @@
 
 - Make `renee cache` use the detected HPC profile instead of assuming Biowulf. (#112, @kelly-sovacool)
 - Add a standalone `apptainer` profile that can pull uncached images on Nextflow 25.10.0 and forwards proxy and SLURM environment variables into containers. (#112, @kelly-sovacool)
+- Preserve explicit `singularity` selection on Biowulf without enabling both container engines. (#112, @kelly-sovacool)
 
 ## RENEE 3.0.0-alpha.1
 
