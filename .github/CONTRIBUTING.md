@@ -117,6 +117,7 @@ you will likely need to update the documentation in `docs/`.
 
 Install [Quarto](https://quarto.org/docs/get-started/) and run `quarto preview docs`
 from the repository root to preview the site.
+
 ### Commit and push your changes
 
 If you're not sure how often you should commit or what your commits should
