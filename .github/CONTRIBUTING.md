@@ -98,6 +98,17 @@ Run the tests with `python -m pytest`.
 If you change the **workflow**, please run the workflow with the test profile
 and make sure your new feature or bug fix works as intended.
 
+The build job checks the installed Python CLI with `renee init` and
+`renee run -preview`. The top-level nf-test suite runs the actual Docker stubs
+for sample analysis and resource builds on PRs with Nextflow changes. To run
+that suite directly, dispatch the build workflow or run:
+
+```sh
+nf-test test tests/main.nf.test --profile +docker
+```
+
+CI uploads the Nextflow log and task trace from each nf-test invocation.
+
 The `INITIAL_QC` FastQ Screen suite uses stub tasks. Its portable case uses
 fixture indexes; its opt-in `hpc` case uses the cluster's shared Bowtie2
 indexes. From the repository root on a Biowulf or FRCE compute node, set `site`
