@@ -29,6 +29,6 @@ uv run --project "$repo" renee run --main "$repo/main.nf" \
     --singularity-cache "$runs/.singularity" \
     --input "$repo/assets/samplesheet_biowulf.csv" --genome hg38_48 \
     --outputDir "$run_dir/results"
-python3 "$harness/compare.py" "$baseline" "$run_dir/results"
+uv run --project "$repo" python "$harness/compare.py" "$baseline" "$run_dir/results"
 # Keep outputs and logs for passing runs, but drop the task work directory.
 rm -rf "$run_dir/work"
