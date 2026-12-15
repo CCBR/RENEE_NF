@@ -323,13 +323,13 @@
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.conf$",
-                    "description": "Path to the primary FastQ Screen configuration file. Set automatically by HPC profiles (biowulf, frce). FastQ Screen is skipped when not provided."
+                    "description": "Path to the primary FastQ Screen configuration file. Defaults to the bundled primary panel."
                 },
                 "fastq_screen_conf2": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.conf$",
-                    "description": "Path to the secondary FastQ Screen configuration file (second screening panel). Set automatically by HPC profiles (biowulf, frce)."
+                    "description": "Path to the secondary FastQ Screen configuration file. Defaults to the bundled second panel."
                 },
                 "fastq_screen_db_dir": {
                     "type": "string",

@@ -91,26 +91,43 @@ jobs:
     name: Check for changes
     runs-on: ubuntu-latest
     outputs:
-      nf_test_files: ${{ steps.list.outputs.components }}
+      nf_test_files: ${{ steps.nextflow-changes.outputs.run-all == 'true' && '["."]' || steps.list.outputs.components || '[]' }}
     if: ${{ github.event_name == 'pull_request' }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+      # The detector matches every unignored repository-root file to tests/main.nf.test,
+      # so only run it when Nextflow code, config, or test files change.
+      - name: Check for Nextflow changes
+        id: nextflow-changes
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          changes=$(git diff --name-status --no-renames "$BASE_SHA" HEAD -- \
+            '*.nf' '*.nf.test' '*.nf.test.snap' '*.config' '*.groovy' \
+            nextflow_schema.json .github/include.yml \
+            assets/ bin/ conf/ lib/ modules/ subworkflows/ tests/)
+          printf 'Nextflow-relevant changed files:\n%s\n' "${changes:-none}"
+          if grep -q $'^D\t' <<< "$changes"; then
+            # The detector can miss the old path of a rename. Test all for relevant removals.
+            echo "run-all=true" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$changes" ]]; then
+            echo "run-detector=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: List nf-test files
         id: list
+        if: steps.nextflow-changes.outputs.run-detector == 'true'
         uses: adamrtalbot/detect-nf-test-changes@accef9459c66baa65dbca647615f088b98eefa9c
         with:
           head: ${{ github.sha }}
-          base: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || 'origin/master' }}
+          base: ${{ github.event.pull_request.base.sha }}
           include: .github/include.yml
           # Re-specify detector defaults and add CITATION.cff; resync when upgrading the action.
           ignored: >-
             .git/* .gitpod.yml .prettierignore .prettierrc.yml *.md *.png
             modules.json pyproject.toml tower.yml CITATION.cff
-      - name: print list of nf-test files
-        run: |
-          echo ${{ steps.list.outputs.components }}
 
   test:
     name: "Run tests (${{ matrix.nf_test_files }} ${{ matrix.profile }})"

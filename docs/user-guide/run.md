@@ -1,3 +1,8 @@
+---
+pagetitle: Running the Pipeline
+aliases: [run/]
+---
+
 # 3. Running the Pipeline
 
 RENEE 3 and later run with Nextflow. Use the installed `renee` command,
@@ -33,7 +38,7 @@ preset is available, for example `--genome reference-build/results/genome/hg38_4
 Pipeline parameters use double dashes and underscores: `--small_rna`,
 `--star_2_pass_basic`, `--shared_resources`, and `--create_nidap_folder`.
 Nextflow engine options use single dashes: `-profile`, `-params-file`, and `-c`.
-See [pipeline parameters](params.md) for configuration-file usage.
+See [pipeline parameters](params.qmd) for configuration-file usage.
 
 Runs use Nextflow `-resume` automatically. Preserve both the `.nextflow/` session
 metadata and the task work directory. Use `--forceall` (or `-F`) to disable
@@ -53,7 +58,7 @@ locally without submitting a driver. SLURM driver logs are written to
   submission. Requires Tk support and a graphical display. See the
   [GUI migration notes](../snakemake-backward-compatibility.md#desktop-launcher-gui).
 - `renee build`: build a reference from FASTA and GTF files.
-- `renee cache`: populate a Nextflow-compatible Singularity image cache.
+- `renee cache`: download missing container images to your cluster's default image cache.
 - `renee debug`: show the installed pipeline directory and version.
 - `renee unlock --output analysis`: explain automatic Nextflow lock handling;
   no session files are deleted.

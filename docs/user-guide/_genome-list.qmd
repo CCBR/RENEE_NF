@@ -1,0 +1,30 @@
+```{python}
+#| echo: false
+import re
+from pathlib import Path
+
+GENOME_START = re.compile(r"""^\s*['"]([^'"]+)['"]\s*\{""")
+ATTRIBUTE = re.compile(r"""^\s*(\w+)\s*=\s*['"]?([^'"]*)['"]?\s*$""")
+
+
+def read_genomes(config):
+    """Parse the `params.genomes` blocks of a Nextflow genome config."""
+    genomes = {}
+    genome = None
+    for line in Path(config).read_text().splitlines():
+        line = line.split("//")[0].rstrip()
+        if match := GENOME_START.match(line):
+            genome = genomes.setdefault(match.group(1), {})
+        elif line.strip() == "}":
+            genome = None
+        elif genome is not None and (match := ATTRIBUTE.match(line)):
+            genome[match.group(1)] = match.group(2)
+    return genomes
+
+
+def print_genomes(config):
+    for name, attributes in read_genomes(config).items():
+        print(f"\n#### `{name}`\n")
+        for key, value in attributes.items():
+            print(f"- {key}: `{value}`")
+```

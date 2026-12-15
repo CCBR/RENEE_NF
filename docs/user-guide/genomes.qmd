@@ -1,0 +1,34 @@
+---
+pagetitle: Reference Genomes
+aliases: [genomes/]
+---
+
+# Genomes
+
+{{< include _genome-list.qmd >}}
+
+## Supported reference genomes
+
+These genomes can be passed to the `--genome` parameter.
+This list is generated from the genome configs in
+[`conf/genomes/`](https://github.com/CCBR/RENEE_NF/tree/main/conf/genomes).
+
+::: {.panel-tabset}
+
+### Biowulf
+
+```{python}
+#| echo: false
+#| output: asis
+print_genomes("../../conf/genomes/biowulf_genomes.config")
+```
+
+### FRCE
+
+```{python}
+#| echo: false
+#| output: asis
+print_genomes("../../conf/genomes/frce_genomes.config")
+```
+
+:::

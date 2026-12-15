@@ -1,0 +1,19 @@
+---
+pagetitle: Contributors
+aliases: [contributors/]
+---
+
+# Contributors
+
+::: {layout-ncol=4}
+
+```{python}
+#| echo: false
+#| output: asis
+from ccbr_tools.github import print_contributor_images
+print_contributor_images(repo="RENEE_NF", org="CCBR")
+```
+
+:::
+
+View the [contributors graph on GitHub](https://github.com/CCBR/RENEE_NF/graphs/contributors) for more details.

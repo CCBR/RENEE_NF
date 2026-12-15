@@ -1,3 +1,8 @@
+---
+pagetitle: Migrating from Snakemake
+aliases: [snakemake-backward-compatibility/]
+---
+
 # Migrating from Snakemake RENEE
 
 RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake.
@@ -155,26 +160,29 @@ when their layout matches; otherwise supply `--fastq_screen_conf`,
 For custom FastQ Screen configs, write `DATABASE` prefixes relative to the
 Nextflow task directory, using the basename of `--fastq_screen_db_dir` as the
 first path component (for example, `fastq_screen_db/hg19/hg19`). The bundled
-and generated configs expect that directory to be named `fastq_screen_db`.
+configs expect that directory to be named `fastq_screen_db`. The pipeline
+defaults to the same bundled configs that shared-resource builds publish.
+The Biowulf and FRCE profiles set only the FastQ Screen database directory.
 If an older generated config still uses absolute paths, update its `DATABASE`
 prefixes before reusing it in a container.
 
 ### Container caching (`cache`)
 
 ```bash
-renee cache --sif-cache sif-cache --dry-run
-renee cache --sif-cache sif-cache
-renee run --input samplesheet.csv --output analysis --sif_cache sif-cache \
-    --mode local -profile singularity
+renee cache --dry-run
+renee cache
+renee run --input samplesheet.csv --output analysis
 ```
 
-`--sif_cache` and `--dry_run` are also accepted by `cache`.
-Dry-run inspects containers but does not pull images or create the cache directory.
-Caching requires Nextflow; pulling additionally requires Singularity.
-The cache uses Nextflow's image names, not the old Snakemake cache filenames,
-so existing old cached images are not automatically reused.
-This shared SIF cache is distinct from the user-owned private download cache.
-Container inspection uses the Singularity profile.
+Use `renee cache` to prepare container images before a run. RENEE reuses
+shared images when available and saves downloads to your cluster's default
+cache: `/data/$USER/nxf_singularity_cache` on Biowulf or
+`/scratch/cluster_scratch/$USER/nxf_singularity_cache` on FRCE. To use a
+different directory, set `--sif-cache DIR` and pass the same directory to
+`renee run`.
+Use `--dry-run` to list the images without downloading them.
+
+`cache` also accepts `--sif_cache` and `--dry_run`.
 
 ## Input and sample identity
 
@@ -229,4 +237,4 @@ guaranteed merely because the JSON can be imported. A generated Nextflow
   submission is not confirmation that the workflow completed successfully.
 
 For all current pipeline parameters, see the
-[parameter reference](user-guide/params.md) and `nextflow_schema.json`.
+[parameter reference](user-guide/params.qmd) and `nextflow_schema.json`.
