@@ -65,34 +65,26 @@ jobs:
         if: always()
         run: |
           nf-core pipelines schema lint
-      - name: Stub run
+      - name: Preview from the installed RENEE CLI
         run: |
-          mkdir -p tmp && pushd tmp
+          mkdir tmp
+          cd tmp
           renee init
-          renee run -profile ci_stub,docker -stub --mode local
-          popd
-      - name: Build mode stub run
-        run: |
-          mkdir -p tmp && pushd tmp
-          renee init
-          renee run -profile ci_stub,docker \
-            -stub --mode local --outputDir output \
-            --build \
-            --download_shared_resources
-          popd
-      - name: "Upload Artifact"
+          renee run -profile ci_stub,docker -preview --mode local
+      - name: Upload preview log
         uses: actions/upload-artifact@v7
-        if: always() # run even if previous steps fail
+        if: always()
         with:
-          name: nextflow-log
-          path: .nextflow.log
+          name: nextflow-preview-log
+          path: tmp/.nextflow.log
+          include-hidden-files: true
 
   nf-test-changes:
     name: Check for changes
     runs-on: ubuntu-latest
     outputs:
-      nf_test_files: ${{ steps.nextflow-changes.outputs.run-all == 'true' && '["."]' || steps.list.outputs.components || '[]' }}
-    if: ${{ github.event_name == 'pull_request' }}
+      nf_test_files: ${{ steps.select.outputs.components }}
+    if: ${{ github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -101,6 +93,7 @@ jobs:
       # so only run it when Nextflow code, config, or test files change.
       - name: Check for Nextflow changes
         id: nextflow-changes
+        if: github.event_name == 'pull_request'
         shell: bash
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -128,6 +121,23 @@ jobs:
           ignored: >-
             .git/* .gitpod.yml .prettierignore .prettierrc.yml *.md *.png
             modules.json pyproject.toml tower.yml CITATION.cff
+      - name: Select nf-test suites
+        id: select
+        env:
+          RUN_ALL: ${{ steps.nextflow-changes.outputs.run-all }}
+          RUN_DETECTOR: ${{ steps.nextflow-changes.outputs.run-detector }}
+          COMPONENTS: ${{ steps.list.outputs.components || '[]' }}
+        run: |
+          if [[ "$RUN_ALL" == true ]]; then
+            echo 'components=["."]' >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || "$RUN_DETECTOR" == true ]]; then
+            # Always check the workflow entry point for Nextflow changes, even when
+            # the detector selects only module or subworkflow tests.
+            components=$(jq -ce '. + ["tests/main.nf.test"] | unique' <<< "$COMPONENTS")
+            echo "components=$components" >> "$GITHUB_OUTPUT"
+          else
+            echo 'components=[]' >> "$GITHUB_OUTPUT"
+          fi
 
   test:
     name: "Run tests (${{ matrix.nf_test_files }} ${{ matrix.profile }})"
@@ -137,8 +147,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nf_test_files:
-          ["${{ fromJson(needs.nf-test-changes.outputs.nf_test_files) }}"]
+        nf_test_files: ${{ fromJson(needs.nf-test-changes.outputs.nf_test_files) }}
         profile:
           - "docker"
         NXF_VER:
@@ -188,9 +197,21 @@ jobs:
         uses: jlumbroso/free-disk-space@v2.0.0
 
       - name: Run nf-test
+        env:
+          NF_TEST_FILE: ${{ matrix.nf_test_files }}
+          NF_TEST_PROFILE: ${{ matrix.profile }}
         run: |
-          nf-test test --verbose ${{ matrix.nf_test_files }} --profile "+${{ matrix.profile }}" --junitxml=test.xml --tap=test.tap
+          nf-test test --verbose "./$NF_TEST_FILE" --profile "+$NF_TEST_PROFILE" --junitxml=test.xml --tap=test.tap
 
+      - name: Upload nf-test logs and traces
+        uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: nf-test-diagnostics-${{ strategy.job-index }}
+          path: |
+            .nf-test/tests/*/meta/nextflow.log
+            .nf-test/tests/*/meta/trace.csv
+          include-hidden-files: true
       - uses: pcolby/tap-summary@v1
         with:
           path: >-
@@ -213,12 +234,12 @@ jobs:
 
   build-status: # https://github.com/orgs/community/discussions/4324#discussioncomment-3477871
     runs-on: ubuntu-latest
-    needs: [build]
+    needs: [build, nf-test-changes, test]
     if: always()
     steps:
       - name: Successful build
-        if: ${{ !(contains(needs.*.result, 'failure')) }}
+        if: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') }}
         run: exit 0
       - name: Failing build
-        if: ${{ contains(needs.*.result, 'failure') }}
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
         run: exit 1

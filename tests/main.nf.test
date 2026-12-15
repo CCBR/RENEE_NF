@@ -1,13 +1,13 @@
 nextflow_pipeline {
 
-    name "Test RENEE single-end reporting"
+    name "Test RENEE workflow modes"
     script "../main.nf"
     profile "ci_stub"
 
     tag "workflow"
-    tag "single_end"
 
     test("single-end-only run emits MultiQC matrix and RNA report") {
+        tag "single_end"
         config "./nextflow.config"
         options "-stub"
 
@@ -29,6 +29,54 @@ nextflow_pipeline {
                 { assert path("${outputDir}/NIDAP/multiqc_report.html").exists() },
                 { assert path("${outputDir}/NIDAP/RSEM.genes.FPKM.all_samples.txt").exists() },
                 { assert path("${outputDir}/NIDAP/RSEM.isoforms.FPKM.all_samples.txt").exists() }
+            )
+        }
+    }
+
+    test("paired-end analysis emits inner-distance QC and reports") {
+        tag "paired_end"
+        options "-stub"
+
+        when {
+            params {
+                input = "${projectDir}/assets/samplesheet_small.csv"
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert path("${outputDir}/RSeQC/WT_S1.inner_distance.txt").exists() },
+                { assert path("${outputDir}/Reports/multiqc_report.html").exists() },
+                { assert path("${outputDir}/Reports/multiqc_matrix.tsv").exists() },
+                { assert path("${outputDir}/Reports/RNA_Report.html").exists() }
+            )
+        }
+    }
+
+    test("preset genome build downloads shared databases without sample analysis") {
+        options "-stub"
+
+        when {
+            params {
+                build = true
+                download_shared_resources = true
+                input = "${projectDir}/assets/samplesheet.csv"
+                shared_resources = "${outputDir}/shared_resources"
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert path("${outputDir}/shared_resources.config").text.contains("${outputDir}/shared_resources") },
+                { assert path("${outputDir}/shared_resources/fastq_screen_db/fastq_screen_p1.conf").exists() },
+                { assert path("${outputDir}/shared_resources/fastq_screen_db/fastq_screen_p2.conf").exists() },
+                { assert path("${outputDir}/shared_resources/20180907_standard_kraken2").exists() },
+                { assert path("${outputDir}/shared_resources/arriba_v2.5.0/database/blacklist_hg38_GRCh38_v2.5.0.tsv.gz").exists() },
+                { assert !path("${outputDir}/Reports").exists() }
             )
         }
     }
