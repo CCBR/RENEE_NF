@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Migrating from Snakemake – RENEE</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./contributing.html" rel="next">
+<link href="./user-guide/troubleshooting.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0f2d48003d4795890a244ce7500b71cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-356e3788949b85c898f2125d27f4e34b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ab72b58575f041631e3032d6190cfb84.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-356e3788949b85c898f2125d27f4e34b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="version-selector:versions-file" content="versions.json">
+<meta name="version-selector:placement" content="navbar-left">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">RENEE</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Background</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./user-guide/getting-started.html"> 
+<span class="menu-text">Usage</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./contributing.html"> 
+<span class="menu-text">FAQ</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./changelog.html"> 
+<span class="menu-text">Changelog</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF"> <i class="bi bi-github" role="img" aria-label="CCBR/RENEE_NF on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="./snakemake-backward-compatibility.html">Migrating from Snakemake</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Background</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Getting Started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Preparing Files</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Running the Pipeline</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Expected Output</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/test-info.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Running Test Data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pipeline Parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/genomes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference Genomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./snakemake-backward-compatibility.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Migrating from Snakemake</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributors</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Changelog</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#migrating-from-snakemake-renee" id="toc-migrating-from-snakemake-renee" class="nav-link active" data-scroll-target="#migrating-from-snakemake-renee">Migrating from Snakemake RENEE</a>
+  <ul class="collapse">
+  <li><a href="#quick-start" id="toc-quick-start" class="nav-link" data-scroll-target="#quick-start">Quick start</a></li>
+  <li><a href="#complete-option-mapping" id="toc-complete-option-mapping" class="nav-link" data-scroll-target="#complete-option-mapping">Complete option mapping</a>
+  <ul class="collapse">
+  <li><a href="#global-options-and-commands" id="toc-global-options-and-commands" class="nav-link" data-scroll-target="#global-options-and-commands">Global options and commands</a></li>
+  <li><a href="#analysis-run" id="toc-analysis-run" class="nav-link" data-scroll-target="#analysis-run">Analysis (<code>run</code>)</a></li>
+  <li><a href="#desktop-launcher-gui" id="toc-desktop-launcher-gui" class="nav-link" data-scroll-target="#desktop-launcher-gui">Desktop launcher (<code>gui</code>)</a></li>
+  <li><a href="#reference-building-build" id="toc-reference-building-build" class="nav-link" data-scroll-target="#reference-building-build">Reference building (<code>build</code>)</a></li>
+  <li><a href="#container-caching-cache" id="toc-container-caching-cache" class="nav-link" data-scroll-target="#container-caching-cache">Container caching (<code>cache</code>)</a></li>
+  </ul></li>
+  <li><a href="#input-and-sample-identity" id="toc-input-and-sample-identity" class="nav-link" data-scroll-target="#input-and-sample-identity">Input and sample identity</a></li>
+  <li><a href="#output-profiles-and-resuming" id="toc-output-profiles-and-resuming" class="nav-link" data-scroll-target="#output-profiles-and-resuming">Output, profiles, and resuming</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/snakemake-backward-compatibility.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="./snakemake-backward-compatibility.html">Migrating from Snakemake</a></li></ol></nav></header>
+
+
+
+
+
+<section id="migrating-from-snakemake-renee" class="level1">
+<h1>Migrating from Snakemake RENEE</h1>
+<p>RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake. The installed command is still <code>renee</code>. The <code>ccbrpipeliner</code> module includes RENEE v3.0.0 as of module release 9.</p>
+<section id="quick-start" class="level2">
+<h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
+<p>An old paired-end command:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="at">--mode</span> slurm <span class="at">--star-2-pass-basic</span> <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>now becomes:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="at">--mode</span> slurm <span class="at">--star_2_pass_basic</span> <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>New working directories are initialized automatically. Existing configuration files are not overwritten by <code>run</code>. However, you’re encouraged to initialize the project directory explicitly with <code>renee init --output analysis</code> or <code>renee run --output analysis --runmode init</code>. Initialization only copies configuration; it does not save the other invocation parameters. Supply analysis parameters when running, or save them in a Nextflow params file and pass <code>-params-file params.yml</code>.</p>
+<p>Pipeline parameters use <strong>double dashes and underscores</strong>. Nextflow engine options use <strong>single dashes</strong>, such as <code>-profile</code>, <code>-resume</code>, <code>-params-file</code>, <code>-c</code>, and <code>-work-dir</code>. The RENEE launcher options retain their existing spelling, including <code>--output</code>, <code>--mode</code>, <code>--dry-run</code>, and <code>--wait</code>. The launcher passes additional Nextflow options through without flattening quoted arguments or discarding repeated configuration options.</p>
+</section>
+<section id="complete-option-mapping" class="level2">
+<h2 class="anchored" data-anchor-id="complete-option-mapping">Complete option mapping</h2>
+<section id="global-options-and-commands" class="level3">
+<h3 class="anchored" data-anchor-id="global-options-and-commands">Global options and commands</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 13%">
+<col style="width: 77%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Snakemake CLI</th>
+<th>Nextflow CLI</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>-h</code>, <code>--help</code></td>
+<td>Unchanged</td>
+<td>Also available for subcommands.</td>
+</tr>
+<tr class="even">
+<td><code>--version</code></td>
+<td>Unchanged</td>
+<td><code>-v</code> is also available.</td>
+</tr>
+<tr class="odd">
+<td><code>run</code></td>
+<td>Unchanged</td>
+<td>Automatically initializes new working directories.</td>
+</tr>
+<tr class="even">
+<td><code>build</code></td>
+<td>Unchanged</td>
+<td>Convenience command for <code>run --build</code>; reference flags are native parameters.</td>
+</tr>
+<tr class="odd">
+<td><code>cache</code></td>
+<td>Unchanged</td>
+<td>Uses Nextflow’s container inspection and image naming; see cache differences below.</td>
+</tr>
+<tr class="even">
+<td><code>debug</code></td>
+<td>Unchanged</td>
+<td>Prints installation directory and version.</td>
+</tr>
+<tr class="odd">
+<td><code>unlock --output DIR</code></td>
+<td>Same invocation, informational only</td>
+<td>Nextflow releases locks when its driver exits. This command does not delete locks or session metadata. Stop live drivers before restarting; persistent filesystem locks require administrator help.</td>
+</tr>
+<tr class="even">
+<td><code>gui</code></td>
+<td>Unchanged</td>
+<td>Original PySimpleGUI form and dialogs, wired to Nextflow preview and SLURM submission; requires a graphical display.</td>
+</tr>
+<tr class="odd">
+<td>Not available</td>
+<td><code>init</code>, <code>cite</code>, <code>--citation</code></td>
+<td>Additional Nextflow launcher conveniences.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="analysis-run" class="level3">
+<h3 class="anchored" data-anchor-id="analysis-run">Analysis (<code>run</code>)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 13%">
+<col style="width: 77%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Snakemake option</th>
+<th>Nextflow option</th>
+<th>Behavior / differences</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--input FILE [FILE ...]</code></td>
+<td>Same, or <code>--input samplesheet.csv</code></td>
+<td>Legacy FASTQ lists are converted to a samplesheet automatically. See input details below.</td>
+</tr>
+<tr class="even">
+<td><code>--output DIR</code></td>
+<td>Unchanged</td>
+<td>Working/launch directory, not the published-results directory. Defaults to the current directory; see directory layout below.</td>
+</tr>
+<tr class="odd">
+<td><code>--genome NAME</code></td>
+<td>Unchanged</td>
+<td>Default is <code>hg38_36</code>; available presets depend on the profile. A legacy JSON or a generated Nextflow genome config path is also accepted by the launcher.</td>
+</tr>
+<tr class="even">
+<td><code>--small-rna</code></td>
+<td><code>--small_rna</code></td>
+<td>Single-end small RNA analysis. Cannot be combined with <code>--star_2_pass_basic</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>--star-2-pass-basic</code></td>
+<td><code>--star_2_pass_basic</code></td>
+<td>Per-sample STAR two-pass mode rather than pooled splice junctions.</td>
+</tr>
+<tr class="even">
+<td><code>--dry-run</code></td>
+<td>Same; <code>--dry_run</code> also accepted</td>
+<td>Maps to Nextflow <code>-preview</code>, without submitting a SLURM driver. It previews the workflow structure, not Snakemake’s exact list of missing files/jobs.</td>
+</tr>
+<tr class="odd">
+<td><code>--runmode {init,run}</code></td>
+<td>Unchanged</td>
+<td><code>init</code> only initializes; <code>run</code> executes. Default: <code>run</code>.</td>
+</tr>
+<tr class="even">
+<td><code>--mode {slurm,local}</code></td>
+<td>Unchanged</td>
+<td>Default: <code>slurm</code>. SLURM submits a driver with <code>sbatch</code>; local runs the driver in the foreground. HPC profiles are detected on supported clusters.</td>
+</tr>
+<tr class="odd">
+<td><code>--shared-resources DIR</code></td>
+<td><code>--shared_resources DIR</code></td>
+<td>Shared database root, reusable across output directories; explicit per-tool database/config parameters take precedence.</td>
+</tr>
+<tr class="even">
+<td><code>--singularity-cache DIR</code></td>
+<td>Same; <code>--singularity_cache</code> also accepted</td>
+<td>Private download cache. Sets <code>SINGULARITY_CACHEDIR</code> and <code>APPTAINER_CACHEDIR</code>; the directory must be owned by you.</td>
+</tr>
+<tr class="odd">
+<td><code>--sif-cache DIR</code></td>
+<td><code>--sif_cache DIR</code></td>
+<td>Nextflow image cache; supports Singularity and Apptainer. Image names differ from the old Snakemake cache.</td>
+</tr>
+<tr class="even">
+<td><code>--create-nidap-folder</code></td>
+<td><code>--create_nidap_folder</code></td>
+<td>Copies the RNA report, MultiQC report, gene FPKM table, and isoform FPKM table into <code>NIDAP/</code> under the published-results directory. Copies are portable and do not depend on work-directory links.</td>
+</tr>
+<tr class="odd">
+<td><code>--wait</code></td>
+<td>Unchanged</td>
+<td>Adds <code>sbatch --wait</code> so the launcher waits for the SLURM driver and reports its failure. Local execution always waits.</td>
+</tr>
+<tr class="even">
+<td><code>--tmp-dir DIR</code></td>
+<td><code>--tmp_dir DIR</code></td>
+<td>Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with <code>-work-dir DIR</code>; do not delete it if you want to resume.</td>
+</tr>
+<tr class="odd">
+<td><code>--partition NAME</code></td>
+<td>Unchanged</td>
+<td>Applies to both the SLURM driver and tasks. Profile defaults apply when omitted.</td>
+</tr>
+<tr class="even">
+<td><code>--time TIME</code></td>
+<td>Unchanged</td>
+<td>SLURM walltime for the driver and maximum task walltime. Use <code>D-HH:MM:SS</code> or <code>HH:MM:SS</code> with the launcher. Direct Nextflow use also accepts durations such as <code>12 h</code> for tasks. Existing resource limits can further constrain tasks.</td>
+</tr>
+<tr class="odd">
+<td><code>--max-jobs N</code></td>
+<td><code>--max_jobs N</code></td>
+<td>Positive integer executor queue size; no automatic Snakemake student-partition 10-job default.</td>
+</tr>
+<tr class="even">
+<td><code>--threads N</code></td>
+<td>Unchanged</td>
+<td>Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. This replaces Snakemake’s local <code>--cores</code> budget. Nextflow profile defaults apply when omitted.</td>
+</tr>
+<tr class="odd">
+<td>Not available</td>
+<td><code>--forceall</code>, <code>-F</code></td>
+<td>Start without Nextflow <code>-resume</code>, forcing new task execution.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="desktop-launcher-gui" class="level3">
+<h3 class="anchored" data-anchor-id="desktop-launcher-gui">Desktop launcher (<code>gui</code>)</h3>
+<p>Run <code>renee gui</code> to launch the GUI. The original PySimpleGUI implementation is retained, using the same <code>PySimpleGUI-4-foss &lt; 5</code> dependency as Snakemake RENEE. Python must have Tk support and a graphical display must be available (for example, an X-forwarded session on Biowulf). CLI-only commands do not import PySimpleGUI.</p>
+<ol type="1">
+<li>Select an input FASTQ folder using legacy <code>.R1</code>/<code>.R2</code> naming.</li>
+<li>Select an output folder and a genome/annotation preset. The dropdown now reads the bundled Nextflow Biowulf/FRCE configs instead of Snakemake reference JSON files. References require their matching site profile and accessible files; supported HPC profiles are detected by the launcher.</li>
+<li>Click <strong>Submit</strong> and review the scrollable preview output.</li>
+<li>Confirm <strong>Submit run to slurm?</strong> to submit, or choose <strong>No</strong> to clear the selections and return to the form.</li>
+</ol>
+<p>The original form, synchronous event loop, popup dialogs, clipboard actions, and cancel exit status (69) are retained. The execution adapter invokes <code>renee run</code> with <code>--mode slurm --threads 2</code>; the preview adds <code>--dry-run</code>, which uses Nextflow <code>-preview</code>, not Snakemake’s job-level dry run. Launcher exit statuses replace the old error-text check because successful Nextflow previews include process names such as <code>HANDLE_PRESEQ_ERROR</code>. Failed previews prevent submission; submission failures are reported in an error popup. After successful submission, inspect <code>log/slurm_*.log</code> under the launch directory for workflow progress. Closing the GUI does not cancel submitted SLURM jobs. <strong>Documentation</strong> now copies the Nextflow documentation URL; <strong>Help</strong> still copies the support email address.</p>
+<p>As in the original GUI, samplesheet input, custom reference browsing, local execution, and additional analysis/resource controls are not exposed in the form. Use <code>renee run</code> directly for those options.</p>
+</section>
+<section id="reference-building-build" class="level3">
+<h3 class="anchored" data-anchor-id="reference-building-build">Reference building (<code>build</code>)</h3>
+<p>All orchestration flags in the legacy <code>build</code> command remain available: <code>--output</code>, <code>--dry-run</code>, <code>--wait</code>, <code>--partition</code>, <code>--time</code>, <code>--singularity-cache</code>, plus underscore versions of <code>--sif-cache</code> and <code>--tmp-dir</code>. <code>--mode local</code> is additionally supported.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 11%">
+<col style="width: 77%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Snakemake option</th>
+<th>Native Nextflow parameter</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--ref-fa FASTA</code></td>
+<td><code>--ref_fa FASTA</code></td>
+<td>Alias for <code>--genome_fasta</code>.</td>
+</tr>
+<tr class="even">
+<td><code>--ref-gtf GTF</code></td>
+<td><code>--ref_gtf GTF</code></td>
+<td>Alias for <code>--genes_gtf</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>--ref-name NAME</code></td>
+<td><code>--ref_name NAME</code></td>
+<td>Combined with annotation version to produce <code>NAME_VERSION</code>.</td>
+</tr>
+<tr class="even">
+<td><code>--gtf-ver VERSION</code></td>
+<td><code>--gtf_ver VERSION</code></td>
+<td>Used in the built genome name.</td>
+</tr>
+<tr class="odd">
+<td><code>--small-genome</code></td>
+<td><code>--small_genome</code></td>
+<td>Accepted for compatibility, but no longer necessary: the nf-core STAR module automatically chooses a genome-size-dependent <code>genomeSAindexNbases</code> for every custom reference.</td>
+</tr>
+<tr class="even">
+<td><code>--shared-resources DIR</code></td>
+<td><code>--shared_resources DIR</code></td>
+<td>In build mode, also enables shared database downloads to this directory. In analysis mode, reuses those databases.</td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref_fa</span> references/genome.fa <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_gtf</span> references/genes.gtf <span class="at">--ref_name</span> hg38 <span class="at">--gtf_ver</span> 47 <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> reference-build <span class="at">--mode</span> slurm <span class="at">--wait</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> reference-build/results/genome/hg38_47.config <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The equivalent native build invocation is <code>renee run --build</code> with the same parameters. Advanced <code>--genome_fasta</code>/<code>--genes_gtf</code> spelling remains supported. If both a native parameter and its legacy alias are given, the native value takes precedence. Built reference descriptions are now Nextflow <code>.config</code> files rather than Snakemake <code>.json</code> files.</p>
+<p>To download databases without building a reference:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--build_shared_resources_only</span> <span class="at">--shared_resources</span> shared-databases <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> database-build <span class="at">--mode</span> slurm <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The shared root contains <code>fastq_screen_db/</code>, <code>20180907_standard_kraken2/</code>, and <code>arriba_v2.5.0/database/</code>. Builds also write <code>shared_resources.config</code> under the published-results directory. Old shared resources can be reused when their layout matches; otherwise supply <code>--fastq_screen_conf</code>, <code>--fastq_screen_conf2</code>, <code>--fastq_screen_db_dir</code>, <code>--kraken2_db_dir</code>, and/or <code>--arriba_db_dir</code> explicitly.</p>
+<p>For custom FastQ Screen configs, write <code>DATABASE</code> prefixes relative to the Nextflow task directory, using the basename of <code>--fastq_screen_db_dir</code> as the first path component (for example, <code>fastq_screen_db/hg19/hg19</code>). The bundled configs expect that directory to be named <code>fastq_screen_db</code>. The pipeline defaults to the same bundled configs that shared-resource builds publish. The Biowulf and FRCE profiles set only the FastQ Screen database directory. If an older generated config still uses absolute paths, update its <code>DATABASE</code> prefixes before reusing it in a container.</p>
+</section>
+<section id="container-caching-cache" class="level3">
+<h3 class="anchored" data-anchor-id="container-caching-cache">Container caching (<code>cache</code>)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> cache <span class="at">--dry-run</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> cache</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> samplesheet.csv <span class="at">--output</span> analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Use <code>renee cache</code> to prepare container images before a run. RENEE reuses shared images when available and saves downloads to your cluster’s default cache: <code>/data/$USER/nxf_singularity_cache</code> on Biowulf or <code>/scratch/cluster_scratch/$USER/nxf_singularity_cache</code> on FRCE. To use a different directory, set <code>--sif-cache DIR</code> and pass the same directory to <code>renee run</code>. Use <code>--dry-run</code> to list the images without downloading them.</p>
+<p><code>cache</code> also accepts <code>--sif_cache</code> and <code>--dry_run</code>.</p>
+</section>
+</section>
+<section id="input-and-sample-identity" class="level2">
+<h2 class="anchored" data-anchor-id="input-and-sample-identity">Input and sample identity</h2>
+<p>Legacy inputs must use <code>sample.R1.fastq.gz</code> / <code>sample.R2.fastq.gz</code> naming (<code>.fq.gz</code> is also accepted). Expanded shell globs and quoted glob patterns both work. Single-end runs supply only R1 files. Duplicates, missing mates, and mixed single-/paired-end FASTQ lists are rejected before launch, matching the legacy list-input restrictions.</p>
+<p>The launcher writes <code>log/launcher_samplesheet.csv</code> with absolute FASTQ paths. Each legacy basename becomes <code>sample</code>, with an empty <code>replicate</code>, preserving the basename in result names. Explicit samplesheet rows with a replicate use the existing Nextflow identity <code>sample_replicate</code>. Use a samplesheet for explicit sample and replicate metadata, arbitrary FASTQ filenames, or mixed single-/paired-end experiments:</p>
+<pre class="csv"><code>sample,replicate,fastq_1,fastq_2
+tumor,1,/path/to/tumor_R1.fastq.gz,/path/to/tumor_R2.fastq.gz
+control,1,/path/to/control.fastq.gz,</code></pre>
+<p>CLI file/directory paths are resolved relative to the invocation directory before the launcher enters <code>--output</code>. Paths <em>inside</em> a user-supplied CSV or params file retain Nextflow’s semantics: use absolute paths for portability; relative FASTQ paths in a CSV are relative to the launch directory. Bundled samplesheets use <code>${projectDir}</code> placeholders.</p>
+<p><code>--genome custom.json</code> imports the legacy <code>references.rnaseq</code> structure into <code>log/imported_genome.config</code>. The original file is not changed, reference paths must still be accessible, and container/tool-version compatibility is not guaranteed merely because the JSON can be imported. A generated Nextflow <code>--genome NAME.config</code> is shorthand for <code>-c NAME.config --genome NAME</code>.</p>
+</section>
+<section id="output-profiles-and-resuming" class="level2">
+<h2 class="anchored" data-anchor-id="output-profiles-and-resuming">Output, profiles, and resuming</h2>
+<ul>
+<li><code>--output analysis</code> selects the launch directory. Published results default to <code>analysis/results/</code>; <code>--outputDir</code> controls this separately. For example, <code>--output analysis --outputDir .</code> publishes directly under <code>analysis</code>.</li>
+<li>The Nextflow <code>work/</code> directory, <code>.nextflow/</code> session database, trace files, and output layout replace Snakemake’s working state. Start a <strong>new output directory</strong> when migrating; old Snakemake intermediates cannot be resumed.</li>
+<li>Runs resume automatically using Nextflow <code>-resume</code>. Keep both the session metadata and task work directories. <code>--forceall</code> disables resume.</li>
+<li><code>--mode local</code> controls where the driver runs. To run tasks locally as well, do not select an executor profile such as <code>-profile slurm</code>. Container profiles such as <code>-profile docker</code> or <code>-profile singularity</code> are independent.</li>
+<li>Supported HPC profiles are added automatically. Generic SLURM clusters can use <code>--mode slurm</code>; configure storage, containers, and scheduler settings for the site. The launcher no longer loads Snakemake.</li>
+<li>Local workflow failures, submission failures, and waited-for SLURM driver failures return a nonzero launcher status. Without <code>--wait</code>, successful submission is not confirmation that the workflow completed successfully.</li>
+</ul>
+<p>For all current pipeline parameters, see the <a href="./user-guide/params.html">parameter reference</a> and <code>nextflow_schema.json</code>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./user-guide/troubleshooting.html" class="pagination-link" aria-label="Troubleshooting">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Troubleshooting</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./contributing.html" class="pagination-link" aria-label="How to contribute">
+        <span class="nav-page-text">How to contribute</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Copyright © 2023 <a href="https://github.com/CCBR">CCR Collaborative Bioinformatics Resource</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/snakemake-backward-compatibility.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF/blob/main/LICENSE">
+<p>RENEE License</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://bioinformatics.cancer.gov/">
+<p>CCBR</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://hub.docker.com/orgs/nciccbr/repositories">
+<p>Docker Hub</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-contrib/version-selector-1.0.0/version-selector.js"></script>
+</body></html>
