@@ -53,7 +53,7 @@ locally without submitting a driver. SLURM driver logs are written to
   submission. Requires Tk support and a graphical display. See the
   [GUI migration notes](../snakemake-backward-compatibility.md#desktop-launcher-gui).
 - `renee build`: build a reference from FASTA and GTF files.
-- `renee cache`: populate a Nextflow-compatible Singularity image cache.
+- `renee cache`: download missing container images to your cluster's default image cache.
 - `renee debug`: show the installed pipeline directory and version.
 - `renee unlock --output analysis`: explain automatic Nextflow lock handling;
   no session files are deleted.

@@ -3,6 +3,13 @@
 - Fix fastq_screen configuration files to set database indexes as relative paths inside containers. (#113, @kelly-sovacool)
 - Use bundled FastQ Screen configs by default, with HPC profiles providing only the database directory. (#114, @kelly-sovacool)
 
+- Make `renee cache` use the detected HPC profile instead of assuming Biowulf. (#112, @kelly-sovacool)
+- Make `--sif-cache` optional for `renee cache`, defaulting to the cluster's per-user image cache. (#112, @kelly-sovacool)
+- Download FRCE images to `/scratch/cluster_scratch/$USER/nxf_singularity_cache` and reuse the shared CCBR image library. (#112, @kelly-sovacool)
+- Add a standalone `apptainer` profile that can pull uncached images on Nextflow 25.10.0 and forwards proxy and SLURM environment variables into containers. (#112, @kelly-sovacool)
+- Preserve explicit `singularity` selection on Biowulf and reuse the shared CCBR image library with either container engine. (#112, @kelly-sovacool)
+- Forward the configured proxy, SLURM, and other listed environment variables into containers when using the `singularity` profile. (#112, @kelly-sovacool)
+
 ## RENEE 3.0.0-alpha.1
 
 ### API-breaking changes

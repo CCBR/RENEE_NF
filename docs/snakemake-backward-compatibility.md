@@ -164,19 +164,20 @@ prefixes before reusing it in a container.
 ### Container caching (`cache`)
 
 ```bash
-renee cache --sif-cache sif-cache --dry-run
-renee cache --sif-cache sif-cache
-renee run --input samplesheet.csv --output analysis --sif_cache sif-cache \
-    --mode local -profile singularity
+renee cache --dry-run
+renee cache
+renee run --input samplesheet.csv --output analysis
 ```
 
-`--sif_cache` and `--dry_run` are also accepted by `cache`.
-Dry-run inspects containers but does not pull images or create the cache directory.
-Caching requires Nextflow; pulling additionally requires Singularity.
-The cache uses Nextflow's image names, not the old Snakemake cache filenames,
-so existing old cached images are not automatically reused.
-This shared SIF cache is distinct from the user-owned private download cache.
-Container inspection uses the Singularity profile.
+Use `renee cache` to prepare container images before a run. RENEE reuses
+shared images when available and saves downloads to your cluster's default
+cache: `/data/$USER/nxf_singularity_cache` on Biowulf or
+`/scratch/cluster_scratch/$USER/nxf_singularity_cache` on FRCE. To use a
+different directory, set `--sif-cache DIR` and pass the same directory to
+`renee run`.
+Use `--dry-run` to list the images without downloading them.
+
+`cache` also accepts `--sif_cache` and `--dry_run`.
 
 ## Input and sample identity
 
