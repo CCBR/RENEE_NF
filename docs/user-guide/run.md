@@ -1,3 +1,8 @@
+---
+pagetitle: Running the Pipeline
+aliases: [run/]
+---
+
 # 3. Running the Pipeline
 
 RENEE 3 and later run with Nextflow. Use the installed `renee` command,
@@ -33,7 +38,7 @@ preset is available, for example `--genome reference-build/results/genome/hg38_4
 Pipeline parameters use double dashes and underscores: `--small_rna`,
 `--star_2_pass_basic`, `--shared_resources`, and `--create_nidap_folder`.
 Nextflow engine options use single dashes: `-profile`, `-params-file`, and `-c`.
-See [pipeline parameters](params.md) for configuration-file usage.
+See [pipeline parameters](params.qmd) for configuration-file usage.
 
 Runs use Nextflow `-resume` automatically. Preserve both the `.nextflow/` session
 metadata and the task work directory. Use `--forceall` (or `-F`) to disable

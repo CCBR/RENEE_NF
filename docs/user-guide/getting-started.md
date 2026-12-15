@@ -1,3 +1,8 @@
+---
+pagetitle: Getting Started
+aliases: [getting-started/]
+---
+
 This should set the stage for all of the pipeline requirements. Examples are listed below.
 
 # Overview

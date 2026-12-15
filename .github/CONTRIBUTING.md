@@ -115,6 +115,10 @@ The site's `fastq_screen_db_dir` must point to an accessible index directory.
 If you have added a new feature or changed the API of an existing feature,
 you will likely need to update the documentation in `docs/`.
 
+Run `pixi run -e docs docs-preview` from the repository root to preview the site.
+The pixi `docs` environment provides Quarto and the Jupyter kernel that renders
+the parameters and genomes pages.
+
 ### Commit and push your changes
 
 If you're not sure how often you should commit or what your commits should

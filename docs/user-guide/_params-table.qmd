@@ -1,0 +1,63 @@
+```{python}
+#| echo: false
+import json
+from pathlib import Path
+
+
+def _cell(text):
+    return str(text).replace("|", "\\|").replace("\n", " ")
+
+
+def _code(value):
+    return f"`{value}`" if value not in (None, "") else ""
+
+
+def _default(value):
+    if isinstance(value, bool):
+        return _code(str(value).lower())
+    return _code(value)
+
+
+def _type(prop):
+    types = prop.get("type", "")
+    if isinstance(types, list):
+        return " \\| ".join(_code(t) for t in types)
+    return _code(types)
+
+
+def _description(prop):
+    text = prop.get("description", "")
+    if "enum" in prop:
+        text += " (accepted: " + " | ".join(_code(v) for v in prop["enum"]) + ")"
+    if "help_text" in prop:
+        # Raw inline HTML survives inside pipe table cells; bare <details> tags do not.
+        text += (
+            " `<details><summary>Help</summary><small>`{=html}"
+            f"{prop['help_text']}"
+            "`</small></details>`{=html}"
+        )
+    return _cell(text.strip())
+
+
+def print_params(schema_path):
+    """Print a markdown table for each parameter group in a Nextflow schema."""
+    schema = json.loads(Path(schema_path).read_text())
+    for ref in schema.get("allOf", []):
+        group = schema["$defs"][ref["$ref"].split("/")[-1]]
+        required = set(group.get("required", []))
+        print(f"\n### {group['title']}\n")
+        if group.get("description"):
+            print(f"{group['description']}\n")
+        print("| Parameter | Description | Type | Default | Required | Hidden |")
+        print("| --- | --- | --- | --- | --- | --- |")
+        for name, prop in group["properties"].items():
+            row = [
+                _code(name),
+                _description(prop),
+                _type(prop),
+                _cell(_default(prop.get("default"))),
+                "yes" if name in required else "",
+                "yes" if prop.get("hidden") else "",
+            ]
+            print("| " + " | ".join(row) + " |")
+```
