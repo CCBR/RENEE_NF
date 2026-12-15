@@ -74,6 +74,8 @@ website:
       Copyright &copy; 2023
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
     right:
+      - text: RENEE License
+        href: https://github.com/CCBR/RENEE_NF/blob/main/LICENSE
       - text: CCBR
         href: https://bioinformatics.cancer.gov/
       - text: Docker Hub
