@@ -237,4 +237,4 @@ guaranteed merely because the JSON can be imported. A generated Nextflow
   submission is not confirmation that the workflow completed successfully.
 
 For all current pipeline parameters, see the
-[parameter reference](user-guide/params.md) and `nextflow_schema.json`.
+[parameter reference](user-guide/params.qmd) and `nextflow_schema.json`.

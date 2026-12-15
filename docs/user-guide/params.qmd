@@ -1,0 +1,22 @@
+---
+pagetitle: Pipeline Parameters
+aliases: [params/]
+---
+
+# How to set pipeline parameters
+
+{{< include _params-usage.md >}}
+
+{{< include _params-table.qmd >}}
+
+## Parameter reference
+
+This reference is generated from
+[`nextflow_schema.json`](https://github.com/CCBR/RENEE_NF/blob/main/nextflow_schema.json).
+Edit parameter descriptions there.
+
+```{python}
+#| echo: false
+#| output: asis
+print_params("../../nextflow_schema.json")
+```
