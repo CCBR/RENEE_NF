@@ -1,0 +1,39 @@
+nextflow_pipeline {
+
+    name "Test RENEE with Biowulf shared data"
+    script "../main.nf"
+    profile "biowulf,interactive"
+
+    tag "workflow"
+    tag "biowulf"
+
+    test("Biowulf FASTQs and hg38 preset produce gene counts and a QC report") {
+        if (System.getenv("RENEE_TEST_SITE") != "biowulf") {
+            skip()
+        }
+
+        config "./biowulf.config"
+
+        when {
+            params {
+                def samplesheet = new File("${outputDir}/biowulf_sample.csv")
+                // The report's PCA needs at least two samples.
+                samplesheet.text = path("${projectDir}/assets/samplesheet_biowulf.csv").readLines().take(3).join("\n") + "\n"
+                java.nio.file.Files.createDirectories(samplesheet.parentFile.toPath().resolveSibling("log"))
+                input = samplesheet.toString()
+                genome = "hg38_48"
+                outputDir = "${outputDir}"
+            }
+        }
+
+        then {
+            assert workflow.success
+            def counts = path("${outputDir}/DEG_ALL/RSEM.genes.expected_count.all_samples.txt").readLines()
+            assert counts.first().split('\t', -1).drop(2) == ["WT_S1", "WT_S2"]
+            assert (2..3).every { column ->
+                counts.drop(1).any { it.split('\t', -1)[column].toBigDecimal() > 0 }
+            }
+            assert path("${outputDir}/Reports/RNA_Report.html").size() > 0
+        }
+    }
+}

@@ -109,6 +109,16 @@ nf-test test tests/main.nf.test --profile +docker
 
 CI uploads the Nextflow log and task trace from each nf-test invocation.
 
+The Biowulf pipeline test is skipped by default. It runs without `-stub` on two
+paired-end samples from the shared RENEE test data, using the `hg38_48` preset
+and shared FastQ Screen and Kraken2 databases. From a Biowulf compute node
+with Nextflow and Apptainer available, allocate at least 8 CPUs, 96 GB of
+memory, and 200 GB of `lscratch` for RSEM temporary files, then run:
+
+```sh
+RENEE_TEST_SITE=biowulf nf-test test tests/biowulf.nf.test
+```
+
 The `INITIAL_QC` FastQ Screen suite uses stub tasks. Its portable case uses
 fixture indexes; its opt-in `hpc` case uses the cluster's shared Bowtie2
 indexes. From the repository root on a Biowulf or FRCE compute node, set `site`
