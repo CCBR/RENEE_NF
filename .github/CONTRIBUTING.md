@@ -110,42 +110,30 @@ RENEE_TEST_SITE="$site" nf-test test subworkflows/local/initial_qc/tests/main.nf
 
 The site's `fastq_screen_db_dir` must point to an accessible index directory.
 
-#### Biowulf parity check
+#### Snakemake parity check (Biowulf)
 
-The Biowulf parity check runs RENEE on the benchmark samples with `hg38_48`
-and requires its RSEM gene expected counts and MultiQC matrix to match the
-frozen Snakemake v2.7.7 outputs exactly. It never reruns Snakemake: it
-verifies the checksums of the two saved Snakemake tables, runs only Nextflow,
-and compares every value by gene or sample and column. Row and column order and
-equivalent numeric spellings do not matter; missing or extra rows or columns,
-changed values, and failed jobs give a nonzero exit status.
+This check runs RENEE on the benchmark samples and compares its RSEM gene
+counts and MultiQC matrix with saved Snakemake v2.7.7 results. It runs only
+Nextflow (not Snakemake) and requires an exact match; differences or a failed
+run are reported as failures.
 
-To check your own checkout on Biowulf, with `uv` and access to the shared
-reference data, submit the check as a Slurm job; the job runs the Nextflow
-driver and submits each task to Slurm:
+To run it on Biowulf, use a compute node with `uv` and access to the shared
+benchmark data. From the repository root, submit the job with Slurm:
 
 ```sh
 sbatch --cpus-per-task 2 --mem 8G --time 1-12:00:00 \
     --wrap "bash $PWD/tests/parity/run-biowulf.sh /path/to/existing/runs-directory"
 ```
 
-Each run prints the tested commit and keeps its output directory. Passing
-runs delete their task work directory; failing runs keep it for debugging.
+Replace `/path/to/existing/runs-directory` with a writable directory for run
+files. The check prints which commit it tested. If it fails, its work files
+are kept for debugging.
 
-`main` is checked by a Biowulf cron job that runs
-`tests/parity/schedule-biowulf.sh RUNS_DIRECTORY` from a dedicated clean
-checkout. When `main` has an untested commit, it submits a Slurm job that runs
-the check and posts the result to that commit as the
-`biowulf/snakemake-parity` GitHub status. Slurm mails the account owner if the
-job fails. For example, on the Biowulf head node:
-
-```cron
-30 2 * * * bash -lc 'bash /path/to/renee-harness/tests/parity/schedule-biowulf.sh /path/to/runs' >> /path/to/runs/logs/schedule.log 2>&1
-```
-
-The account running the job needs `gh` authenticated with permission to post
-commit statuses. Do not run unreviewed PR code under a Biowulf account; the
-hosted GitHub Actions jobs do not run this check.
+Biowulf also checks new `main` commits on a schedule and posts a
+`biowulf/snakemake-parity` status to GitHub. This needs a dedicated clean
+checkout and `gh` authenticated to post commit statuses. Slurm emails the
+account owner if a scheduled run fails. Hosted GitHub Actions do not run this
+check; do not run unreviewed pull request code on Biowulf.
 
 #### document
 
