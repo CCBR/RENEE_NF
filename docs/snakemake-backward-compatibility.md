@@ -175,7 +175,8 @@ with the detected cluster's profile (for example, `biowulf` with Apptainer or
 profile. `nextflow inspect -concretize` reuses
 images from the profile's library when configured (for example,
 `/data/CCBR_Pipeliner/SIFs` on Biowulf) and pulls missing images into the
-`--sif-cache` directory.
+`--sif-cache` directory. On Biowulf, `renee run` uses the same shared library
+whether it uses Apptainer by default or you select `-profile singularity`.
 Dry-run lists the workflow's container URLs but does not pull images or create
 the cache directory.
 The cache uses Nextflow's image names, not the old Snakemake cache filenames,
