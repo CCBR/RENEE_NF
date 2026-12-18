@@ -28,9 +28,14 @@ renee run --input reads/*.R?.fastq.gz --output analysis \
 New working directories are initialized automatically. Existing configuration
 files are not overwritten by `run`. However, you're encouraged to initialize the project directory explicitly with
 `renee init --output analysis` or `renee run --output analysis --runmode init`.
-Initialization only copies configuration; it does not save the other invocation
-parameters. Supply analysis parameters when running, or save them in a Nextflow
-params file and pass `-params-file params.yml`.
+As in RENEE 2, the first `renee run` in a directory saves the analysis options
+`--input`, `--genome`, `--small-rna`, `--star-2-pass-basic`,
+`--create-nidap-folder`, `--shared-resources`, `--sif-cache`, and `--tmp-dir`
+to `log/launcher_args.json`, along with the task `--partition`. Later reruns in
+the same directory reuse those saved options and warn if different ones are
+given. Pass `--runmode init` to replace the saved options before running;
+existing configuration files are still not overwritten. Other options, such as
+`--threads`, `--max-jobs`, and Nextflow `-` options, apply to each invocation.
 
 Native pipeline parameters use **double dashes and underscores**. The `renee run`
 and `renee build` launchers also accept the legacy hyphenated spellings in the
@@ -66,27 +71,27 @@ the executor settings have already been calculated.
 
 ### Analysis (`run`)
 
-| Snakemake option          | Nextflow option                           | Behavior / differences                                                                                                                                                                                                                |
-| ------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `--input FILE [FILE ...]` | Same, or `--input samplesheet.csv`        | Legacy FASTQ lists are converted to a samplesheet automatically. See input details below.                                                                                                                                             |
-| `--output DIR`            | Unchanged                                 | Working/launch directory, not the published-results directory. Defaults to the current directory; see directory layout below.                                                                                                         |
-| `--genome NAME`           | Unchanged                                 | Default is `hg38_36`; available presets depend on the profile. A legacy JSON or a generated Nextflow genome config path is also accepted by the launcher.                                                                             |
-| `--small-rna`             | `--small_rna`                             | Single-end small RNA analysis. Cannot be combined with `--star_2_pass_basic`.                                                                                                                                                         |
-| `--star-2-pass-basic`     | `--star_2_pass_basic`                     | Per-sample STAR two-pass mode rather than pooled splice junctions.                                                                                                                                                                    |
-| `--dry-run`               | Same; `--dry_run` also accepted           | Maps to Nextflow `-preview`, without submitting a SLURM driver. It previews the workflow structure, not Snakemake's exact list of missing files/jobs.                                                                                 |
-| `--runmode {init,run}`    | Unchanged                                 | `init` only initializes; `run` executes. Default: `run`.                                                                                                                                                                              |
-| `--mode {slurm,local}`    | Unchanged                                 | Default: `slurm`. SLURM submits a driver with `sbatch`; local runs the driver in the foreground. HPC profiles are detected on supported clusters.                                                                                     |
-| `--shared-resources DIR`  | `--shared_resources DIR`                  | Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site's default. An explicit `--kraken2_db_dir` takes precedence.                                                                 |
-| `--singularity-cache DIR` | Same; `--singularity_cache` also accepted | Private download cache. Sets `SINGULARITY_CACHEDIR` and `APPTAINER_CACHEDIR`; the directory must be owned by you.                                                                                                                     |
-| `--sif-cache DIR`         | `--sif_cache DIR`                         | Nextflow image cache; supports Singularity and Apptainer. Image names differ from the old Snakemake cache.                                                                                                                            |
-| `--create-nidap-folder`   | `--create_nidap_folder`                   | Copies the RNA report, MultiQC report, gene FPKM table, and isoform FPKM table into `NIDAP/` under the published-results directory. Copies are portable and do not depend on work-directory links.                                    |
-| `--wait`                  | Unchanged                                 | Adds `sbatch --wait` so the launcher waits for the SLURM driver and reports its failure. Local execution always waits.                                                                                                                |
-| `--tmp-dir DIR`           | `--tmp_dir DIR`                           | Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with `-work-dir DIR`; do not delete it if you want to resume.                                                                                 |
-| `--partition NAME`        | Unchanged                                 | Applies to both the SLURM driver and tasks. Profile defaults apply when omitted.                                                                                                                                                      |
-| `--time TIME`             | Unchanged                                 | SLURM walltime for the driver and maximum task walltime. Use `D-HH:MM:SS` or `HH:MM:SS` with the launcher. Direct Nextflow use also accepts durations such as `12 h` for tasks. Existing resource limits can further constrain tasks. |
-| `--max-jobs N`            | `--max_jobs N`                            | Positive integer SLURM executor queue size. Defaults to 10 on `student` and 100 otherwise.                                                                                                                                            |
-| `--threads N`             | Unchanged                                 | Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. Defaults to 2, matching Snakemake's local `--cores` budget.                                                                                 |
-| Not available             | `--forceall`, `-F`                        | Start without Nextflow `-resume`, forcing new task execution.                                                                                                                                                                         |
+| Snakemake option          | Nextflow option                           | Behavior / differences                                                                                                                                                                                                                         |
+| ------------------------- | ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--input FILE [FILE ...]` | Same, or `--input samplesheet.csv`        | Legacy FASTQ lists are converted to a samplesheet automatically. See input details below.                                                                                                                                                      |
+| `--output DIR`            | Unchanged                                 | Working/launch directory, not the published-results directory. Defaults to the current directory; see directory layout below.                                                                                                                  |
+| `--genome NAME`           | Unchanged                                 | Default is `hg38_36`; available presets depend on the profile. A legacy JSON or a generated Nextflow genome config path is also accepted by the launcher.                                                                                      |
+| `--small-rna`             | `--small_rna`                             | Single-end small RNA analysis. Cannot be combined with `--star_2_pass_basic`.                                                                                                                                                                  |
+| `--star-2-pass-basic`     | `--star_2_pass_basic`                     | Per-sample STAR two-pass mode rather than pooled splice junctions.                                                                                                                                                                             |
+| `--dry-run`               | Same; `--dry_run` also accepted           | Maps to Nextflow `-preview` and always runs locally, without submitting a SLURM driver. Output is also saved to `dryrun.<timestamp>.log`, as in RENEE 2. It previews the workflow structure, not Snakemake's exact list of missing files/jobs. |
+| `--runmode {init,run}`    | Unchanged                                 | `init` replaces the saved analysis options and then runs, as in RENEE 2; `run` reuses saved options. Default: `run`.                                                                                                                           |
+| `--mode {slurm,local}`    | Unchanged                                 | Default: `slurm`. SLURM submits a driver with `sbatch`; local runs the driver in the foreground. HPC profiles are detected on supported clusters.                                                                                              |
+| `--shared-resources DIR`  | `--shared_resources DIR`                  | Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site's default. An explicit `--kraken2_db_dir` takes precedence.                                                                          |
+| `--singularity-cache DIR` | Same; `--singularity_cache` also accepted | Download cache. Sets `SINGULARITY_CACHEDIR` and `APPTAINER_CACHEDIR`; defaults to `<output>/.singularity` as in RENEE 2. The directory must be owned by you.                                                                                   |
+| `--sif-cache DIR`         | `--sif_cache DIR`                         | Directory of prebuilt images to use instead of pulling; supports Singularity and Apptainer. Missing images are pulled to the cluster image cache (see `cache` below). Image file names differ from the old Snakemake cache.                    |
+| `--create-nidap-folder`   | `--create_nidap_folder`                   | Copies the RNA report, MultiQC report, gene FPKM table, and isoform FPKM table into `NIDAP/` under the published-results directory. Copies are portable and do not depend on work-directory links.                                             |
+| `--wait`                  | Unchanged                                 | Adds `sbatch --wait` so the launcher waits for the SLURM driver and reports its failure. Local execution always waits.                                                                                                                         |
+| `--tmp-dir DIR`           | `--tmp_dir DIR`                           | Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with `-work-dir DIR`; do not delete it if you want to resume.                                                                                          |
+| `--partition NAME`        | Unchanged                                 | Applies to the SLURM driver and tasks. Reruns reuse the task partition saved at initialization unless a new one is given. On Biowulf, `student` caps task walltime at 8 hours and CPUs at 32, as in RENEE 2.                                   |
+| `--time TIME`             | Unchanged                                 | SLURM walltime for the driver (default `4-00:00:00`) and for every task, replacing per-process defaults and caps, as in RENEE 2. Ignored for local tasks. Use `D-HH:MM:SS` or `HH:MM:SS` with the launcher.                                    |
+| `--max-jobs N`            | `--max_jobs N`                            | Positive integer SLURM executor queue size. Defaults to 10 on `student` and 100 otherwise.                                                                                                                                                     |
+| `--threads N`             | Unchanged                                 | Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. Defaults to 2, matching Snakemake's local `--cores` budget.                                                                                          |
+| Not available             | `--forceall`, `-F`                        | Start without Nextflow `-resume`, forcing new task execution.                                                                                                                                                                                  |
 
 ### Desktop launcher (`gui`)
 
@@ -187,8 +192,8 @@ Use `renee cache` to prepare container images before a run. RENEE reuses
 shared images when available and saves downloads to your cluster's default
 cache: `/data/$USER/nxf_singularity_cache` on Biowulf or
 `/scratch/cluster_scratch/$USER/nxf_singularity_cache` on FRCE. To use a
-different directory, set `--sif-cache DIR` and pass the same directory to
-`renee run`.
+different directory, set `--sif-cache DIR`; missing images are pulled into that
+directory, and passing the same directory to `renee run` uses them.
 Use `--dry-run` to list the images without downloading them.
 
 `cache` also accepts `--sif_cache` and `--dry_run`.
@@ -232,6 +237,8 @@ guaranteed merely because the JSON can be imported. A generated Nextflow
 - `--output analysis` selects the launch directory. Published results default to
   `analysis/results/`; `--outputDir` controls this separately. For example,
   `--output analysis --outputDir .` publishes directly under `analysis`.
+  Matching RENEE 2's exact published-file layout is tracked in
+  [#2](https://github.com/CCBR/RENEE_NF/issues/2).
 - The Nextflow `work/` directory, `.nextflow/` session database, trace files, and
   output layout replace Snakemake's working state. Start a **new output
   directory** when migrating; old Snakemake intermediates cannot be resumed.
