@@ -13,7 +13,7 @@ import ccbr_tools.pkg_util
 import cffconvert.cli.cli
 import click
 
-from .launcher import cache_images, execute, prepare_args, resolve_run_args
+from .launcher import cache_images, execute, prepare_args
 
 
 def repo_base(*paths):
@@ -164,12 +164,8 @@ def run(
     """
     Run the workflow
 
-    New output directories are initialized automatically. As in RENEE v2, reruns
-    reuse the analysis options saved at initialization (--input, --genome,
-    --small_rna, --star_2_pass_basic, --create_nidap_folder, --shared_resources,
-    --sif_cache, --tmp_dir) and the initial --partition for tasks. Use
-    --runmode init to re-initialize with new options before running. Pipeline
-    parameters use underscores; legacy hyphenated parameters are also accepted.
+    New output directories are initialized automatically. Pipeline parameters use
+    underscores; legacy hyphenated parameters are also accepted by this launcher.
 
     docs: https://ccbr.github.io/RENEE_NF
     """
@@ -178,40 +174,30 @@ def run(
             f"Path to the RENEE main.nf file not found: {main_path}"
         )
     output_dir = pathlib.Path(output).expanduser().resolve()
-    # Like RENEE v2, --runmode init never overwrites existing user configuration.
     if not (output_dir / "nextflow.config").is_file():
         ctx.invoke(init, output=output_dir)
     (output_dir / "log").mkdir(exist_ok=True)
-    if "--build" in nextflow_args:
+    if runmode == "run":
         args = prepare_args(nextflow_args, output_dir, repo_base())
-        task_partition = partition
-    else:
-        args, task_partition = resolve_run_args(
-            nextflow_args,
+        if dry_run and "-preview" not in args:
+            args.append("-preview")
+        if partition:
+            args.extend(["--partition", partition])
+        if walltime:
+            args.extend(["--time", walltime])
+        execute(
+            str(pathlib.Path(main_path).resolve())
+            if main_path != "CCBR/RENEE_NF"
+            else main_path,
             output_dir,
-            repo_base(),
-            reinitialize=runmode == "init",
-            partition=partition,
+            _mode,
+            force_all,
+            args,
+            wait,
+            partition,
+            walltime,
+            singularity_cache,
         )
-    if dry_run and "-preview" not in args:
-        args.append("-preview")
-    if task_partition:
-        args.extend(["--partition", task_partition])
-    if walltime:
-        args.extend(["--time", walltime])
-    execute(
-        str(pathlib.Path(main_path).resolve())
-        if main_path != "CCBR/RENEE_NF"
-        else main_path,
-        output_dir,
-        _mode,
-        force_all,
-        args,
-        wait,
-        partition,
-        walltime,
-        singularity_cache,
-    )
 
 
 @click.command()

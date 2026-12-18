@@ -81,55 +81,7 @@ def test_auto_init_and_dry_run(tmp_path, monkeypatch):
     config.write_text("// user configuration\n")
     invoke("run", "--output", str(output), "--runmode", "init")
     assert config.read_text() == "// user configuration\n"
-    # Like RENEE v2, --runmode init continues to the requested run.
-    assert launch.call_count == 2
-    assert (output / "log" / "launcher_args.json").is_file()
-
-
-def test_rerun_reuses_saved_options(tmp_path, monkeypatch):
-    """Reruns reuse initial analysis options and partition until --runmode init."""
-    launch = Mock()
-    monkeypatch.setattr("src.__main__.execute", launch)
-    output = str(tmp_path)
-    invoke(
-        "run",
-        "--output",
-        output,
-        "--genome",
-        "hg38_36",
-        "--small-rna",
-        "--partition",
-        "student",
-        "--max-jobs",
-        "5",
-    )
-    first = launch.call_args.args[4]
-    assert first == [
-        "--genome",
-        "hg38_36",
-        "--small_rna",
-        "--max_jobs",
-        "5",
-        "--partition",
-        "student",
-    ]
-
-    result = CliRunner().invoke(
-        cli, ["run", "--output", output, "--genome", "mm10_M25"], prog_name="renee"
-    )
-    assert result.exit_code == 0, result.output
-    assert "Ignoring analysis options" in result.output
-    assert launch.call_args.args[4] == [
-        "--genome",
-        "hg38_36",
-        "--small_rna",
-        "--partition",
-        "student",
-    ]
-    assert launch.call_args.args[8] is None
-
-    invoke("run", "--output", output, "--runmode", "init", "--genome", "mm10_M25")
-    assert launch.call_args.args[4] == ["--genome", "mm10_M25"]
+    launch.assert_called_once()
 
 
 def test_legacy_pipeline_option_spellings(tmp_path, monkeypatch):
@@ -405,18 +357,6 @@ def test_slurm_wait_and_preview(tmp_path, monkeypatch):
     process.reset_mock()
     execute("main.nf", tmp_path, "slurm", False, ["-preview"])
     assert process.call_args.args[0][:2] == ["bash", "-c"]
-    assert len(list(tmp_path.glob("dryrun.*.log"))) == 1
-
-
-def test_default_driver_walltime_and_cache(tmp_path, monkeypatch):
-    """Default to RENEE's four-day driver job and output-local image cache."""
-    launch = Mock()
-    monkeypatch.setattr("ccbr_tools.pipeline.nextflow.run", launch)
-    execute("main.nf", tmp_path, "slurm", False, [])
-    kwargs = launch.call_args.kwargs
-    assert kwargs["hpc_walltime"] == "4-00:00:00"
-    cache = str(tmp_path / ".singularity")
-    assert kwargs["env"] == {"SINGULARITY_CACHEDIR": cache, "APPTAINER_CACHEDIR": cache}
 
 
 def test_private_cache_and_resume(tmp_path, monkeypatch):
@@ -534,9 +474,11 @@ def test_cache_inspection(tmp_path, monkeypatch, site, profile):
     invoke("cache", "--dry-run")
     assert process.call_args.args[0] == expected
     invoke("cache", "--sif-cache", str(destination))
-    command = process.call_args.args[0]
-    assert command[:2] == ["nextflow", "-c"]
-    assert command[3:] == [*expected[1:], "-concretize"]
+    assert process.call_args.args[0] == [
+        *expected,
+        f"--sif_cache={destination}",
+        "-concretize",
+    ]
 
 
 def test_invalid_mode(tmp_path):

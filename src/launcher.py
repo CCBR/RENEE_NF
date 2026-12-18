@@ -1,17 +1,11 @@
 """Launcher helpers for legacy FASTQ inputs and reliable Nextflow execution."""
 
-import contextlib
 import csv
-import datetime
 import glob
 import json
 import os
 import re
-import shlex
 import subprocess
-import sys
-import tempfile
-import threading
 from pathlib import Path
 
 import ccbr_tools.pipeline.nextflow
@@ -33,115 +27,6 @@ LEGACY_PIPELINE_OPTIONS = {
     "--gtf-ver",
     "--small-genome",
 }
-
-# Options that RENEE v2 saved in config.json when initializing an output directory.
-SAVED_RUN_OPTIONS = {
-    "--input",
-    "--genome",
-    "--small_rna",
-    "--star_2_pass_basic",
-    "--create_nidap_folder",
-    "--shared_resources",
-    "--sif_cache",
-    "--tmp_dir",
-}
-SAVED_RUN_STATE = Path("log") / "launcher_args.json"
-DRIVER_WALLTIME = "4-00:00:00"
-
-
-def split_saved_options(args: tuple[str, ...]) -> tuple[list[str], list[str]]:
-    """Separate the analysis options RENEE v2 saved at initialization from the rest."""
-    saved, other = [], []
-    index = 0
-    while index < len(args):
-        token = args[index]
-        option, equals, _ = token.partition("=")
-        if option in LEGACY_PIPELINE_OPTIONS:
-            option = "--" + option[2:].replace("-", "_")
-        index += 1
-        if option not in SAVED_RUN_OPTIONS:
-            other.append(token)
-            continue
-        saved.append(token)
-        while (
-            not equals
-            and index < len(args)
-            and not args[index].startswith("-")
-            and (option == "--input" or saved[-1] == token)
-        ):
-            saved.append(args[index])
-            index += 1
-    return saved, other
-
-
-def resolve_run_args(
-    args: tuple[str, ...],
-    output: Path,
-    base: Path,
-    reinitialize: bool,
-    partition: str | None = None,
-) -> tuple[list[str], str | None]:
-    """Reuse saved analysis options on reruns, as RENEE v2 reused config.json.
-
-    Returns the Nextflow arguments and the task partition: the given partition,
-    otherwise the one saved when the output directory was initialized.
-    """
-    saved_args, other_args = split_saved_options(args)
-    state_file = output / SAVED_RUN_STATE
-    if reinitialize or not state_file.is_file():
-        state = {
-            "args": prepare_args(tuple(saved_args), output, base),
-            "partition": partition,
-        }
-        state_file.write_text(json.dumps(state, indent=2) + "\n")
-    else:
-        click.echo(f"Loading existing pipeline configuration from {state_file}")
-        state = json.loads(state_file.read_text())
-        if saved_args:
-            click.echo(
-                "Ignoring analysis options for this initialized output directory "
-                f"(use --runmode init to replace them): {shlex.join(saved_args)}",
-                err=True,
-            )
-    return [*state["args"], *prepare_args(tuple(other_args), output, base)], (
-        partition or state.get("partition")
-    )
-
-
-@contextlib.contextmanager
-def tee_output(log_path: Path):
-    """Copy subprocess stdout and stderr to a log file while still displaying them."""
-    sys.stdout.flush()
-    sys.stderr.flush()
-    saved_out, saved_err = os.dup(1), os.dup(2)
-    read_fd, write_fd = os.pipe()
-
-    def pump() -> None:
-        with (
-            os.fdopen(read_fd, "rb") as pipe,
-            log_path.open("wb") as log,
-            os.fdopen(os.dup(saved_out), "wb") as terminal,
-        ):
-            for chunk in iter(lambda: pipe.read1(65536), b""):
-                terminal.write(chunk)
-                terminal.flush()
-                log.write(chunk)
-
-    thread = threading.Thread(target=pump)
-    thread.start()
-    os.dup2(write_fd, 1)
-    os.dup2(write_fd, 2)
-    os.close(write_fd)
-    try:
-        yield
-    finally:
-        sys.stdout.flush()
-        sys.stderr.flush()
-        os.dup2(saved_out, 1)
-        os.dup2(saved_err, 2)
-        thread.join()
-        os.close(saved_out)
-        os.close(saved_err)
 
 
 def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
@@ -322,45 +207,34 @@ def execute(
     walltime: str | None = None,
     singularity_cache: str | None = None,
 ) -> None:
-    """Validate RENEE's private cache and delegate execution to the shared runner.
-
-    Like RENEE v2, the Singularity cache defaults to <output>/.singularity and
-    previews are also written to <output>/dryrun.<timestamp>.log.
-    """
+    """Validate RENEE's private cache and delegate execution to the shared runner."""
     try:
-        cache_dir = Path(singularity_cache or output / ".singularity")
-        cache_dir = cache_dir.expanduser().resolve()
-        cache_dir.mkdir(parents=True, exist_ok=True)
-        if cache_dir.stat().st_uid != os.getuid():
-            raise click.BadParameter(
-                "The private Singularity cache must be owned by you."
-            )
-        env = {
-            "SINGULARITY_CACHEDIR": str(cache_dir),
-            "APPTAINER_CACHEDIR": str(cache_dir),
-        }
-        preview = "-preview" in args
-        timestamp = datetime.datetime.now().strftime("%y%m%d%H%M%S")
-        log = (
-            tee_output(output / f"dryrun.{timestamp}.log")
-            if preview
-            else contextlib.nullcontext()
+        env = {}
+        if singularity_cache:
+            cache_dir = Path(singularity_cache).expanduser().resolve()
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            if cache_dir.stat().st_uid != os.getuid():
+                raise click.BadParameter(
+                    "The private Singularity cache must be owned by you."
+                )
+            env = {
+                "SINGULARITY_CACHEDIR": str(cache_dir),
+                "APPTAINER_CACHEDIR": str(cache_dir),
+            }
+        ccbr_tools.pipeline.nextflow.run(
+            nextfile_path=main_path,
+            cwd=output,
+            mode=mode,
+            force_all=force_all,
+            nextflow_args=args,
+            pipeline_name="RENEE",
+            hpc_memory="4G",
+            hpc_walltime=walltime or "1-00:00:00",
+            hpc_partition=partition,
+            wait=wait,
+            env=env,
+            preview=False,
         )
-        with log:
-            ccbr_tools.pipeline.nextflow.run(
-                nextfile_path=main_path,
-                cwd=output,
-                mode=mode,
-                force_all=force_all,
-                nextflow_args=args,
-                pipeline_name="RENEE",
-                hpc_memory="4G",
-                hpc_walltime=walltime or DRIVER_WALLTIME,
-                hpc_partition=partition,
-                wait=wait,
-                env=env,
-                preview=False,
-            )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         raise click.ClickException(f"Workflow launch failed: {error}") from error
 
@@ -380,28 +254,12 @@ def cache_images(base: Path, destination: Path | None, dry_run: bool) -> None:
         "-format",
         "json",
     ]
+    if destination:
+        command.append(f"--sif_cache={destination}")
+    if not dry_run:
+        command.append("-concretize")
     try:
-        with tempfile.TemporaryDirectory() as config_dir:
-            if destination:
-                # Like RENEE v2, check the requested directory and pull any missing
-                # images into it, rather than relying on the site image library.
-                config = Path(config_dir) / "sif_cache.config"
-                quoted = "'{}'".format(
-                    str(destination).replace("\\", "\\\\").replace("'", "\\'")
-                )
-                config.write_text(
-                    "".join(
-                        f"{engine}.{setting} = {quoted}\n"
-                        for engine in ("singularity", "apptainer")
-                        for setting in ("libraryDir", "cacheDir")
-                    )
-                )
-                command[1:1] = ["-c", str(config)]
-            if not dry_run:
-                command.append("-concretize")
-            inspection = subprocess.run(
-                command, check=True, capture_output=True, text=True
-            )
+        inspection = subprocess.run(command, check=True, capture_output=True, text=True)
         processes = json.loads(inspection.stdout)["processes"]
         images = sorted(
             {process["container"] for process in processes if process.get("container")}
