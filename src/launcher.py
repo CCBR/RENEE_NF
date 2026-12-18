@@ -10,10 +10,27 @@ from pathlib import Path
 
 import ccbr_tools.pipeline.nextflow
 import click
+from ccbr_tools.pipeline.util import rename
+
+
+LEGACY_PIPELINE_OPTIONS = {
+    "--star-2-pass-basic",
+    "--small-rna",
+    "--shared-resources",
+    "--sif-cache",
+    "--create-nidap-folder",
+    "--tmp-dir",
+    "--max-jobs",
+    "--ref-fa",
+    "--ref-gtf",
+    "--ref-name",
+    "--gtf-ver",
+    "--small-genome",
+}
 
 
 def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
-    """Resolve CLI paths before changing launch directory; convert FASTQ lists to CSV."""
+    """Translate legacy flags and FASTQ lists; resolve paths before changing directory."""
     schema = json.loads((base / "nextflow_schema.json").read_text())
     path_options = {"-c", "-config", "-params-file", "-work-dir", "-w"}
     for group in schema["$defs"].values():
@@ -27,6 +44,19 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
     while index < len(args):
         token = args[index]
         option, equals, value = token.partition("=")
+        if option in {"--singularity-cache", "--singularity_cache"}:
+            raise click.UsageError(
+                f"{option} has been removed. Set SINGULARITY_CACHEDIR or "
+                "APPTAINER_CACHEDIR in your environment instead."
+            )
+        if option == "--partition":
+            raise click.UsageError(
+                "--partition has been removed. Use the Nextflow profile instead, "
+                "e.g. -profile student for the Biowulf student partition."
+            )
+        if option in LEGACY_PIPELINE_OPTIONS:
+            option = "--" + option[2:].replace("-", "_")
+            token = f"{option}{equals}{value}"
         if option == "--input":
             inputs = [value] if equals else []
             index += 1
@@ -45,7 +75,7 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
                     matches = sorted(glob.glob(os.path.expanduser(pattern)))
                     if not matches:
                         raise click.BadParameter(f"No FASTQ files match: {pattern}")
-                    files.extend(Path(match).resolve() for match in matches)
+                    files.extend(Path(match).absolute() for match in matches)
                 samplesheet = output / "log" / "launcher_samplesheet.csv"
                 write_samplesheet(files, samplesheet)
             result.extend(["--input", str(samplesheet)])
@@ -142,11 +172,15 @@ def import_genome(source: Path, output: Path) -> Path:
 
 
 def write_samplesheet(files: list[Path], destination: Path) -> None:
-    """Group legacy sample.R1/R2.fastq.gz files, rejecting duplicate or missing mates."""
+    """Normalize legacy FASTQ names and group mates without renaming the input files."""
     samples = {}
     seen = set()
     for fastq in files:
-        match = re.fullmatch(r"(.+)\.R([12])\.(?:fastq|fq)\.gz", fastq.name)
+        try:
+            name = rename(fastq.name)
+        except NameError as error:
+            raise click.BadParameter(str(error)) from error
+        match = re.fullmatch(r"(.+)\.R([12])\.fastq\.gz", name)
         if not fastq.is_file() or not match:
             raise click.BadParameter(
                 f"Expected an existing sample.R1.fastq.gz or sample.R2.fastq.gz: {fastq}"
@@ -158,7 +192,7 @@ def write_samplesheet(files: list[Path], destination: Path) -> None:
         reads = samples.setdefault(sample, {})
         if mate in reads:
             raise click.BadParameter(f"Multiple R{mate} files for sample {sample}")
-        reads[mate] = str(fastq)
+        reads[mate] = str(fastq.resolve())
     if not samples:
         raise click.BadParameter("No FASTQ inputs provided.")
     paired = any("2" in reads for reads in samples.values())
@@ -172,6 +206,17 @@ def write_samplesheet(files: list[Path], destination: Path) -> None:
             writer.writerow([sample, "", reads["1"], reads.get("2", "")])
 
 
+def selected_profiles(args: list[str]) -> set[str]:
+    """Return the Nextflow profiles named by -profile arguments."""
+    profiles = set()
+    for index, arg in enumerate(args):
+        if arg.startswith("-profile="):
+            profiles.update(arg.split("=", 1)[1].split(","))
+        elif arg == "-profile" and index + 1 < len(args):
+            profiles.update(args[index + 1].split(","))
+    return profiles
+
+
 def execute(
     main_path: str,
     output: Path,
@@ -179,24 +224,12 @@ def execute(
     force_all: bool,
     args: list[str],
     wait: bool = False,
-    partition: str | None = None,
     walltime: str | None = None,
-    singularity_cache: str | None = None,
 ) -> None:
-    """Validate RENEE's private cache and delegate execution to the shared runner."""
+    """Delegate execution to the shared Nextflow runner."""
+    # The student profile only reaches tasks; the driver job must also fit there.
+    student = "student" in selected_profiles(args)
     try:
-        env = {}
-        if singularity_cache:
-            cache_dir = Path(singularity_cache).expanduser().resolve()
-            cache_dir.mkdir(parents=True, exist_ok=True)
-            if cache_dir.stat().st_uid != os.getuid():
-                raise click.BadParameter(
-                    "The private Singularity cache must be owned by you."
-                )
-            env = {
-                "SINGULARITY_CACHEDIR": str(cache_dir),
-                "APPTAINER_CACHEDIR": str(cache_dir),
-            }
         ccbr_tools.pipeline.nextflow.run(
             nextfile_path=main_path,
             cwd=output,
@@ -205,10 +238,9 @@ def execute(
             nextflow_args=args,
             pipeline_name="RENEE",
             hpc_memory="4G",
-            hpc_walltime=walltime or "1-00:00:00",
-            hpc_partition=partition,
+            hpc_walltime=walltime or ("08:00:00" if student else "1-00:00:00"),
+            hpc_partition="student" if student else None,
             wait=wait,
-            env=env,
             preview=False,
         )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

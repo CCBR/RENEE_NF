@@ -209,6 +209,8 @@ renee run \
     --output /data/$USER/my_project
 ```
 
+On a Biowulf student account, add the `student` profile (e.g. `-profile biowulf,slurm,student`). It submits the driver and all tasks to the student partition, caps tasks at 8 hours and 32 CPUs, and limits the queue to 10 jobs.
+
 Gene-fusion calling with Arriba requires genome-specific reference files. If `<genome name>` contains `hg19`, `hg38`, `mm10`, or `mm39` (or an alias, e.g. `GRCh38`, `GRCm39`), they are detected automatically from `--arriba_db_dir`. For any other genome, either pass `--fusion_blacklist`, `--fusion_cytoband`, `--fusion_protdomain`, and `--fusion_known_fusions` explicitly, or omit them and fusion calling will be skipped.
 
 ### Setup for other platforms

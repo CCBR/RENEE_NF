@@ -63,7 +63,7 @@ def cli():
 help_msg_extra = """
 \b
 Nextflow options:
--profile <profile>    Nextflow profile to use (e.g. test)
+-profile <profile>    Nextflow profile to use (e.g. test, or student on Biowulf)
 -params-file <file>   Nextflow params file to use (e.g. assets/params.yml)
 -preview              Preview the processes that will run without executing them
 --input <csv|FASTQs>  Samplesheet CSV or sample.R1/R2.fastq.gz files
@@ -71,12 +71,10 @@ Nextflow options:
 --small_rna           Small RNA analysis (single-end only)
 --star_2_pass_basic   Per-sample STAR two-pass alignment
 --shared_resources   Shared FastQ Screen/Kraken2/Arriba resources directory
---partition <name>   SLURM partition for driver and tasks
 --time <walltime>    SLURM walltime for driver and tasks
 --max_jobs <int>     Maximum queued SLURM tasks
 --threads <int>      Total CPUs available in local mode
 --tmp_dir <path>     Task scratch directory
---singularity_cache <path>  Private Singularity download cache
 --sif_cache <path>   Nextflow SIF image cache
 --create_nidap_folder  Copy portable reports and FPKM tables to NIDAP/
 
@@ -138,14 +136,7 @@ Add nextflow args (anything supported by `nextflow run`):
 )
 @click.option("--runmode", type=click.Choice(["init", "run"]), default="run")
 @click.option("--wait", is_flag=True, help="Wait for the SLURM driver job to complete.")
-@click.option("--partition", help="SLURM partition for driver and tasks.")
 @click.option("--time", "walltime", help="SLURM walltime for driver and tasks.")
-@click.option(
-    "--singularity-cache",
-    "--singularity_cache",
-    type=click.Path(file_okay=False),
-    help="Private Singularity/Apptainer download cache.",
-)
 @click.pass_context
 def run(
     ctx,
@@ -157,15 +148,13 @@ def run(
     dry_run,
     runmode,
     wait,
-    partition,
     walltime,
-    singularity_cache,
 ):
     """
     Run the workflow
 
     New output directories are initialized automatically. Pipeline parameters use
-    underscores instead of hyphens; see the Snakemake compatibility guide.
+    underscores; legacy hyphenated parameters are also accepted by this launcher.
 
     docs: https://ccbr.github.io/RENEE_NF
     """
@@ -181,8 +170,6 @@ def run(
         args = prepare_args(nextflow_args, output_dir, repo_base())
         if dry_run and "-preview" not in args:
             args.append("-preview")
-        if partition:
-            args.extend(["--partition", partition])
         if walltime:
             args.extend(["--time", walltime])
         execute(
@@ -194,9 +181,7 @@ def run(
             force_all,
             args,
             wait,
-            partition,
             walltime,
-            singularity_cache,
         )
 
 
@@ -228,11 +213,7 @@ def init(output, **kwargs):
 @click.option("--mode", type=click.Choice(["slurm", "local"]), default="slurm")
 @click.option("--dry-run", "--dry_run", is_flag=True)
 @click.option("--wait", is_flag=True)
-@click.option("--partition")
 @click.option("--time", "walltime")
-@click.option(
-    "--singularity-cache", "--singularity_cache", type=click.Path(file_okay=False)
-)
 @click.argument("nextflow_args", nargs=-1)
 @click.pass_context
 def build(
@@ -241,15 +222,14 @@ def build(
     mode,
     dry_run,
     wait,
-    partition,
     walltime,
-    singularity_cache,
     nextflow_args,
 ):
     """Build references using --ref_fa, --ref_gtf, --ref_name and --gtf_ver.
 
-    These are native pipeline parameters. --shared_resources optionally downloads
-    shared databases. Use run --build_shared_resources_only for databases alone.
+    Legacy hyphenated spellings work too. Use --small_genome to scale STAR's
+    index to the genome size. --shared_resources optionally downloads shared
+    databases. Use run --build_shared_resources_only for databases alone.
     """
     ctx.invoke(
         run,
@@ -257,9 +237,7 @@ def build(
         _mode=mode,
         dry_run=dry_run,
         wait=wait,
-        partition=partition,
         walltime=walltime,
-        singularity_cache=singularity_cache,
         nextflow_args=("--build", *nextflow_args),
     )
 

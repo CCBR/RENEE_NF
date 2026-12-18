@@ -65,8 +65,9 @@ workflow INITIAL_QC {
         // Kraken2 taxonomic classification step
 
         def default_kraken2_db_dir = file("${Utils.sharedResourcesDir(params)}/20180907_standard_kraken2")
-        if (params.kraken2_db_dir) {
-            ch_kraken2_db_dir = Channel.value(file(params.kraken2_db_dir))
+        if (params.kraken2_db_dir || params.shared_resources || params.site_kraken2_db_dir) {
+            def kraken2_db_dir = params.kraken2_db_dir ?: (params.shared_resources ? default_kraken2_db_dir : params.site_kraken2_db_dir)
+            ch_kraken2_db_dir = Channel.value(file(kraken2_db_dir, checkIfExists: true))
         } else if (default_kraken2_db_dir.exists()) {
             ch_kraken2_db_dir = Channel.value(default_kraken2_db_dir)
         } else  {
