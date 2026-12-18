@@ -1,5 +1,10 @@
 ## RENEE development version
 
+- Accept legacy hyphenated flags in `renee run` and `renee build`. (#125, @kelly-sovacool)
+- Accept RENEE 2 FASTQ naming conventions in `--input`, including lane-suffixed Illumina names. (#125, @kelly-sovacool)
+- Default to 2 local CPUs and a SLURM queue limit of 10 jobs on `student` or 100 otherwise. (#125, @kelly-sovacool)
+- Make `--small_genome` scale STAR index sizing during reference builds. (#125, @kelly-sovacool)
+- Honor the Kraken2 database specified by `--shared_resources` before the site's default. (#125, @kelly-sovacool)
 - Fix fastq_screen configuration files to set database indexes as relative paths inside containers. (#113, @kelly-sovacool)
 - Use bundled FastQ Screen configs by default, with HPC profiles providing only the database directory. (#114, @kelly-sovacool)
 - Make `renee cache` use the detected HPC profile instead of assuming Biowulf. (#112, @kelly-sovacool)
