@@ -13,8 +13,8 @@ Starting with v3.0.0, RENEE uses Nextflow and is run with the `renee` CLI.
 Versions below v3.0.0 use Snakemake ([see legacy Snakemake pipeline here](https://ccbr.github.io/RENEE/latest)).
 For CLI option mappings and migration examples, see the
 [Snakemake backward-compatibility guide](https://github.com/CCBR/RENEE_NF/blob/main/docs/snakemake-backward-compatibility.md).
-See the website for detailed information, documentation, and examples:
-<https://ccbr.github.io/RENEE_NF/>
+See the [documentation site](https://ccbr.github.io/RENEE_NF/) for the full guide,
+or start with [setup and test data](docs/user-guide/getting-started.md).
 
 ## Introduction
 
@@ -68,7 +68,7 @@ Additional software, databases, and relevant citations:
 ### Reference Genomes
 
 Pre-built reference genomes are provided on Biowulf and FRCE for a number of different annotation versions, view the list here:
-<https://ccbr.github.io/RENEE/latest/RNA-seq/Resources/#1-reference-genomes>
+[RENEE reference resources](https://ccbr.github.io/RENEE_NF/dev/resources.html#reference-genomes).
 
 If you would like to use a custom reference that is not already listed above,
 you can prepare it with `renee run --build`. See [Building a Custom Genome on Biowulf](#building-a-custom-genome-on-biowulf)
@@ -143,7 +143,8 @@ module load ccbrpipeliner/9
 RENEE supports two execution modes:
 
 - slurm: submits each step as a job to the cluster (recommended)
-- local: runs every step serially on the current node; useful for testing and debugging.
+- local: runs the driver in the foreground; without a cluster executor profile,
+  tasks run on the current node.
 
 ```sh
 # View the help page for more information
@@ -194,7 +195,7 @@ renee run \
     --output /data/$USER/renee_refs
 ```
 
-When the build finishes, the genome resources and a `<genome name>.config` file are written to the output directory (`/data/$USER/renee_refs/genome/` in the example above).
+When the build finishes, the genome resources and a `<genome name>.config` file are written to `/data/$USER/renee_refs/results/genome/` in the example above.
 Pass that config with `-c` to analyze your samples using the custom genome:
 
 ```sh
@@ -205,7 +206,7 @@ renee run \
     -profile biowulf,slurm \
     --input samplesheet.csv \
     --genome <genome name> \
-    -c /data/$USER/renee_refs/genome/<genome name>.config \
+    -c /data/$USER/renee_refs/results/genome/<genome name>.config \
     --output /data/$USER/my_project
 ```
 
@@ -259,12 +260,12 @@ If `<genome name>` (the value passed to `--genome`) contains `hg19`, `hg38`, `mm
 
 ### Building another genome
 
-When building another genome, skip re-downloading the large shared resources files by omitting `--download_shared_resources` and instead including `-c path/to/ref_dir/shared_resources.config`.
+When building another genome, skip re-downloading the large shared resources files by omitting `--download_shared_resources` and instead including `-c path/to/ref_dir/results/shared_resources.config`.
 
 ```sh
 renee run \
     -profile <singularity | docker> \
-    -c path/to/ref_dir/shared_resources.config \
+    -c path/to/ref_dir/results/shared_resources.config \
     --mode <local | slurm> \
     --build \
     --publish_dir_mode copy \
@@ -287,8 +288,8 @@ renee run \
     --mode <local | slurm> \
     --input input.csv \
     --genome <genome name> \
-    -c path/to/ref_dir/genome/<genome name>.config \
-    -c path/to/ref_dir/shared_resources.config \
+    -c path/to/ref_dir/results/genome/<genome name>.config \
+    -c path/to/ref_dir/results/shared_resources.config \
     --output path/to/project
 ```
 

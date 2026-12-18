@@ -1,0 +1,163 @@
+---
+title: "Graphical interface"
+aliases:
+  - /RNA-seq/gui/index.html
+---
+
+## 1. Synopsis
+
+The RENEE pipeline can be run from either the command line interface (CLI) or
+the graphical user interface (GUI). The GUI offers a more interactive way to
+provide your inputs: you pick folders and a reference genome from a window
+instead of typing a command. This page describes how to run RENEE using the GUI
+(with screenshots). See [renee run](run.md) to read more about running the
+RENEE pipeline from the command line.
+
+The GUI covers the most common case: a folder of FASTQ files, an output folder,
+and one of the [pre-built reference genomes](../resources.qmd#reference-genomes).
+For anything else (a samplesheet, your own reference genome, or extra analysis
+options), use [`renee run`](run.md).
+
+## 2. Setting up RENEE
+
+### 2.1 Login to cluster
+
+```bash
+# Setup Step 1.) ssh into cluster's head node
+# example below for Biowulf cluster
+ssh -Y $USER@biowulf.nih.gov
+```
+
+The `-Y` option lets windows opened on Biowulf be displayed on your computer.
+If the window does not appear, see [Special instructions regarding X11](#x11).
+
+### 2.2 Grab an interactive node
+
+::: {.callout-note}
+Make sure to add the `--tunnel` flag to the `sinteractive` command for correct
+display settings. See details here: <https://hpc.nih.gov/docs/tunneling/>
+:::
+
+```bash
+# Setup Step 2.) Please do not run RENEE on the head node!
+# Grab an interactive node first
+sinteractive --tunnel --time=12:00:00 --mem=8gb --cpus-per-task=4
+```
+
+### 2.3 Load `ccbrpipeliner` module
+
+_NOTE: `ccbrpipeliner` is a custom module created on Biowulf which contains
+various NGS data analysis pipelines developed, tested, and benchmarked by
+experts at CCBR._
+
+```bash
+# Setup Step 3.) Add ccbrpipeliner module
+module purge # to reset the module environment
+module load ccbrpipeliner/9
+```
+
+If the module was loaded correctly, a greeting message listing the available
+pipelines and their versions is displayed. To check the current version of
+RENEE, enter:
+
+```bash
+renee --version
+```
+
+## 3. Running RENEE
+
+### 3.1 Prepare your FASTQ files
+
+Put all of the FASTQ files for your experiment in one folder. The GUI uses
+every `*.fastq.gz` file in that folder, and the files must be named
+`SAMPLE.R1.fastq.gz` (and `SAMPLE.R2.fastq.gz` for paired-end data). See
+[Preparing input files](preparing-files.md) for details. If your files are named
+differently (for example `sample_R1_001.fastq.gz`), use a samplesheet with
+[`renee run`](run.md) instead.
+
+### 3.2 Launching RENEE GUI
+
+To run the RENEE pipeline from the GUI, simply enter:
+
+```bash
+renee gui
+```
+
+and it will launch the RENEE window.
+
+> Note: Please wait until the `window created!` message appears on the terminal.
+
+![RENEE launch screen](images/gui_launch.png)
+
+::: {.callout-note}
+The screenshots on this page were taken with an earlier version of RENEE. The
+window title shows a different version number, but the form looks and works the
+same way.
+:::
+
+### 3.3 Folder paths and reference genomes
+
+To enter the location of the input folder containing FASTQ files and the
+location where the results should be created, either simply type the absolute
+paths
+
+![Typing folder paths](images/gui_path.png)
+
+or use the **Browse** button to choose the input and output directories.
+
+![Browsing for a folder](images/gui_browse.png)
+
+Next, from the drop down menu select the reference genome and annotation (for
+example, _hg38_36_ for human GENCODE release 36). See
+[Reference genomes](../resources.qmd#reference-genomes) for the full list.
+
+![Selecting a reference genome](images/gui_genome.png)
+
+### 3.4 Submit RENEE job
+
+After all the information is filled out, press **Submit**.
+
+1. If you are asked whether this is a re-run, click **Yes** to continue in that
+   output folder (finished steps are reused), or **No** to choose another folder.
+2. RENEE does a **dry run** and shows the result in a new window. This checks
+   your inputs and lists the steps of the pipeline without running anything.
+   Click **OK**. If the dry run found a problem, you return to the form so you can
+   fix it.
+3. A dialogue box pops up to confirm submitting the job to SLURM. Click **Yes**.
+   (Click **No** to clear the form and start over.)
+4. RENEE submits the job and shows the submission output. Click **OK**, and the
+   GUI closes with the message "Thank you for running RENEE. GoodBye!"
+
+An email notification will be sent out when the pipeline starts and ends. Closing
+the GUI does **not** cancel a submitted run. To check on it, see
+[how to check job status](troubleshooting.md#job-status). When it finishes, see
+[Expected output](output.md).
+
+The **Documentation** button copies the address of this website to your
+clipboard, and the **Help** button copies our support email address.
+
+## 4. Special instructions regarding X11 Window System {#x11}
+
+The RENEE GUI natively uses the X11 Window System to run the RENEE pipeline on
+Biowulf and display the graphics on your desktop or laptop. However, X11 can be
+unreliable and fail with many graphics applications used on Biowulf. The HPC
+staff recommends NoMachine (NX) for users who need to run graphics applications.
+
+Please see details [here](https://hpc.nih.gov/docs/nx.html) on how to install
+and connect to Biowulf on your local computer using NoMachine.
+
+Once connected to Biowulf using NX, right click to open a terminal connection
+
+![Opening a terminal in NX](images/gui_nx_config1.png)
+
+and start an interactive session (with the `--tunnel` flag).
+
+![Starting an interactive session in NX](images/gui_nx_config2.png)
+
+Similar to the instructions above, load the `ccbrpipeliner` module and enter
+`renee gui` to launch the RENEE GUI.
+
+If you see an error such as `couldn't connect to display` or
+`no display name and no $DISPLAY environment variable`, the GUI cannot open a
+window. Reconnect with `ssh -Y` (or use NX), and make sure you used
+`sinteractive --tunnel`.

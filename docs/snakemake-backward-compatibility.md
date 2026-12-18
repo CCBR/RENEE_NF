@@ -1,13 +1,109 @@
 ---
-pagetitle: Migrating from Snakemake
-aliases: [snakemake-backward-compatibility/]
+title: Migrating from Snakemake RENEE
+aliases:
+  - /snakemake-backward-compatibility/index.html
 ---
-
-# Migrating from Snakemake RENEE
 
 RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake.
 The installed command is still `renee`.
 The `ccbrpipeliner` module includes RENEE v3.0.0 as of module release 9.
+
+If you are moving an existing project, keep your original FASTQs, sample names,
+and genome/annotation release, but start in a **new run directory**. Check
+`renee --version` first. Do not copy the old `.snakemake` directory, try to
+resume old intermediates, or assume results will be numerically identical
+across versions.
+
+## What changed at a glance
+
+| In Snakemake                                                              | In Nextflow                                                                                                                                        |
+| ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A rule defines a step; a job runs that rule.                              | A process defines a step; a task is one run of that process, often for one sample.                                                                 |
+| Dry run lists jobs Snakemake plans to execute.                            | `--dry-run` previews the workflow structure without running tasks.                                                                                 |
+| The master log and per-rule SLURM logs explain failures.                  | Start with `log/slurm_JOB_ID.log` or `.nextflow.log`, then open the failed task's `.command.err` and `.command.out` in its `Work dir`.             |
+| Restart after fixing the error; unlock stale Snakemake state when needed. | Rerun after fixing the error. RENEE uses `-resume` by default; keep `.nextflow/` and the task work directory. No manual unlock is normally needed. |
+| Most pipeline flags use hyphens, e.g. `--small-rna`.                      | Pipeline flags use underscores, e.g. `--small_rna`. Launcher options such as `--dry-run` retain their spelling.                                    |
+
+See [Troubleshooting](user-guide/troubleshooting.md) for a step-by-step guide and
+[Expected output](user-guide/output.md) before updating any scripts that read
+result paths.
+
+## Rules, processes, and tasks
+
+Both workflow managers split the analysis into named steps, but use different
+words for them:
+
+| Snakemake (RENEE 2)                                 | Nextflow (RENEE 3)                                                                            |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **rule**: a named step, e.g. `star2p`               | **process**: a named step, e.g. `STAR_ALIGN_WF:STAR_ALIGN_PASS2`                              |
+| **job**: one run of a rule, for one sample          | **task**: one run of a process, for one sample, e.g. `STAR_ALIGN_WF:STAR_ALIGN_PASS2 (WT_S1)` |
+| SLURM job named `pl:renee` (main job)               | SLURM job named `RENEE` (main, or "driver", job)                                              |
+| SLURM jobs named `pl:` + rule, e.g. `pl:star2p`     | SLURM jobs named `nf-` + process + sample, e.g. `nf-STAR_ALIGN_WF_STAR_ALIGN_PASS2_(WT_S1)`   |
+| `.snakemake/` hidden folder: Snakemake's run record | `.nextflow/` hidden folder and `work/` folder: Nextflow's run record and step folders         |
+
+Process names are written in capital letters. A name such as
+`STAR_ALIGN_WF:STAR_ALIGN_PASS2` means "the `STAR_ALIGN_PASS2` process inside the
+`STAR_ALIGN_WF` group of steps".
+
+## Debugging a failed run {#debugging-a-failed-run}
+
+| Question                        | Snakemake (RENEE 2)                                                          | Nextflow (RENEE 3)                                                                                                             |
+| ------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Did the run finish?             | Email for `pl:renee`; `logfiles/master.log`                                  | Email for `RENEE`; end of `log/slurm_JOB_ID.log`                                                                               |
+| Which step failed?              | `FAILED` rows in `logfiles/snakemake.log.jobby.short.tsv`                    | `Error executing process > '...'` in `log/slurm_JOB_ID.log`; or `FAILED` rows in `results/pipeline_info/execution_trace_*.txt` |
+| What was the error?             | The step's `.err` file in `logfiles/slurmfiles/`                             | `.command.err` in the step's `Work dir` (the path is printed with the error)                                                   |
+| What command was run?           | `logfiles/snakemake.log`                                                     | `.command.sh` in the step's `Work dir`                                                                                         |
+| Workflow-level errors           | `logfiles/snakemake.log`                                                     | `.nextflow.log` (hidden) in the output directory                                                                               |
+| How do I continue after fixing? | Run `renee unlock`, then re-run; Snakemake works out what still needs to run | Re-run the same command; finished steps are reused automatically (`-resume`). No unlock needed                                 |
+| A stopped run left a mess       | Rename `.snakemake/` to fix `MissingInputException`                          | Nothing to clean up. Do **not** delete `.nextflow/` or `work/` if you want to resume                                           |
+
+A typical Nextflow error message in `log/slurm_JOB_ID.log` looks like this
+(shortened):
+
+```text
+ERROR ~ Error executing process > 'STAR_ALIGN_WF:STAR_ALIGN_PASS2 (WT_S1)'
+
+Caused by:
+  Process `STAR_ALIGN_WF:STAR_ALIGN_PASS2 (WT_S1)` terminated with an error exit status (137)
+
+Command exit status:
+  137
+
+Command error:
+  ...
+
+Work dir:
+  /data/user/analysis/work/3f/a1b2c3d4e5f6...
+```
+
+This tells you the step (`STAR_ALIGN_PASS2`), the sample (`WT_S1`), the exit
+status, the last lines of the error, and the folder with all of the details:
+
+```bash
+cd /data/user/analysis/work/3f/a1b2c3d4e5f6...
+cat .command.err   # full error message
+cat .command.sh    # the command that was run
+```
+
+See [Troubleshooting](user-guide/troubleshooting.md#q-failed) for more help.
+
+## Parameter names: kebab-case to snake_case
+
+RENEE 2 options were written in "kebab-case", with hyphens between words
+(`--small-rna`). RENEE 3 pipeline options are written in "snake_case", with
+underscores (`--small_rna`). The [complete option mapping](#complete-option-mapping)
+below lists every option. A few launcher options keep their old spelling
+(for example `--dry-run`, `--singularity-cache`), and some accept both spellings.
+
+::: {.callout-warning}
+If you use the old spelling for a pipeline option (for example `--small-rna`),
+RENEE stops before running any analysis tasks. [Nextflow converts hyphenated
+pipeline flags to camel case](https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251)
+before validation, so the error may show
+`--smallRna`. Neither spelling sets the `small_rna` parameter. Use
+`--small_rna` instead. For a SLURM submission without `--wait`, check the
+driver log for the validation error.
+:::
 
 ## Quick start
 

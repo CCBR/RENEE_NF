@@ -1,0 +1,114 @@
+---
+title: "renee cache"
+aliases:
+  - /RNA-seq/cache/index.html
+---
+
+## 1. About
+
+The `renee` executable is composed of several inter-related sub commands. Run
+`renee -h` to see all of them.
+
+This page describes the options and concepts for the <code>renee <b>cache</b></code>
+sub command in more detail. With minimal configuration, the **`cache`** sub
+command downloads the software containers used by the RENEE pipeline ahead of
+time, so the pipeline can run without downloading anything.
+
+RENEE runs each tool inside a **container**, a packaged copy of the software and
+everything it needs, so you do not have to install any tools yourself. These
+containers are normally downloaded from Docker Hub when the pipeline runs.
+Because of network issues or Docker Hub download limits, it can make sense to
+download the missing images ahead of time. RENEE uses Apptainer on Biowulf and
+Singularity on FRCE, and both sites reuse shared images when available.
+
+::: {.callout-tip}
+On Biowulf and FRCE you usually do not need this command. It is most useful on
+other clusters, especially when compute nodes do not have internet access.
+:::
+
+Unlike RENEE 2, <code>renee <b>cache</b></code> runs in your current terminal
+session rather than submitting a SLURM job, so run it from an interactive
+session with internet access.
+
+## 2. Synopsis
+
+```text
+$ renee cache [-h] [--sif-cache SIF_CACHE] [--dry-run]
+```
+
+With no options, RENEE uses the detected cluster's per-user image cache:
+`/data/$USER/nxf_singularity_cache` on Biowulf or
+`/scratch/cluster_scratch/$USER/nxf_singularity_cache` on FRCE. On other
+systems, the cache command falls back to the Singularity profile.
+
+### 2.1 Options
+
+`--sif-cache SIF_CACHE`
+
+> **Use a different directory for container images.**
+>
+> _type: path_
+>
+> If you set a custom directory, pass the same path as `--sif_cache` to
+> `renee run` or `renee build`. `renee cache` also accepts `--sif_cache`
+> as an alternate spelling.
+>
+> **_Example:_** `--sif-cache /data/$USER/cache`
+
+`-h, --help`
+
+> **Display help.**
+>
+> _type: boolean_
+>
+> Shows the command's synopsis, help message, and an example command.
+>
+> **_Example:_** `--help`
+
+---
+
+`--dry-run`
+
+> **Dry run the cache command.**
+>
+> _type: boolean_
+>
+> Lists container images without downloading them.
+>
+> **_Example:_** `--dry-run`
+
+## 3. Example
+
+```bash
+# Step 0.) Grab an interactive node (do not run on head node)
+# with internet access and the cluster's container engine available.
+sinteractive --time=12:00:00 --mem=8g --cpus-per-task=4
+module purge
+module load ccbrpipeliner/9
+
+# Step 1.) Dry run cache to list the images
+renee cache --sif-cache /data/$USER/cache \
+    --dry-run
+
+# Step 2.) Cache remote resources locally
+renee cache --sif-cache /data/$USER/cache
+
+# Step 3.) Use the cache when you run the pipeline
+renee run --input samplesheet.csv \
+    --output /data/$USER/RNA_hg38 \
+    --genome hg38_36 \
+    --sif_cache /data/$USER/cache \
+    --mode slurm
+```
+
+On a cluster other than Biowulf or FRCE, also add your container profile, for
+example `-profile singularity`, to `renee run`.
+
+::: {.callout-note}
+## Coming from RENEE 2?
+
+RENEE 3 uses different container file names, so a cache made by RENEE 2 is not
+reused. Create a new cache with RENEE 3. The `--sif_cache` folder (shareable,
+ready-made images) is different from `--singularity-cache` (your private
+download cache).
+:::

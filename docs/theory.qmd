@@ -1,0 +1,324 @@
+---
+title: RNA-seq theory
+aliases:
+  - /RNA-seq/Theory/index.html
+---
+
+## 1. Introduction
+
+RNA sequencing (_RNA-seq_) has a wide variety of applications. This
+transcriptome profiling method can be used to quantify gene and isoform
+expression, find changes in alternative splicing, detect gene-fusion events,
+call variants, and much more.
+
+RNA-seq can also be coupled with other biochemical assays to study other
+aspects of RNA biology, such as RNA–protein binding (CLIP-seq, RIP-seq), RNA
+structure (SHAPE-seq), or RNA–RNA interactions (CLASH-seq). Those applications
+are beyond the scope of this documentation, which focuses on a _typical_ bulk
+RNA-seq project: quantifying expression and detecting gene fusions. Our goal is
+not to provide an exhaustive list of tools, but a conceptual overview of RNA-seq
+data analysis based on our best-practices pipeline, RENEE.
+
+This page reviews the _typical_ major steps in RNA-seq data analysis:
+experimental design, quality control, read alignment, and quantification of
+gene and transcript levels.
+
+::: {.callout-note}
+RENEE produces quality-control reports and expression tables. It does **not**
+test which genes are differentially expressed between your conditions; that is
+a separate, downstream statistical analysis. See [Expected output](user-guide/output.md)
+for the files to use as a starting point.
+:::
+
+## 2. Experimental design
+
+Just like any other scientific experiment, a good RNA-seq experiment is
+hypothesis-driven. If you cannot describe the problem you are trying to address,
+sequencing is not a cure-all solution. Designing a well-thought-out experiment
+around a testable question will maximize the likelihood of generating
+high-impact results.
+
+The data you generate determines whether you can answer your biological
+question. Before sequencing, think about how you will construct your libraries,
+the sequencing depth needed to address your question, the number of
+replicates, and strategies to reduce or mitigate batch effects. If you are
+unsure, talk with your sequencing core or a bioinformatics collaborator
+**before** you prepare libraries.
+
+### 2.1 Library construction
+
+Ribosomal RNA (rRNA) can make up to 80% of the RNA in a cell. An important
+consideration is the protocol that will be used to remove this highly abundant
+rRNA. For eukaryotic cells, there are two major choices: enrich for mRNA, or
+deplete rRNA.
+
+#### 2.1.1 mRNA
+
+Poly(A) selection is a common method to enrich for mRNA. It generates the
+highest percentage of reads that map to protein-coding genes, making it a common
+choice for most applications. However, poly(A) selection requires
+high-quality RNA with minimal degradation. Degraded samples followed by poly(A)
+selection may show a 3′ bias, which can introduce biases into downstream results.
+
+#### 2.1.2 Total RNA
+
+The second method captures total RNA through the depletion of rRNA. This method
+lets you examine both mRNA and other non-coding RNA species, such as lncRNAs.
+Depending on your question, this may be the right method for you. Both
+methods work best with high-quality RNA (RIN ≥ 8), but if your samples are
+slightly degraded, total RNA (rRNA depletion) may be more forgiving than poly(A)
+selection.
+
+Record which library preparation kit you used and whether the library is
+**stranded**. These details matter when you interpret QC metrics and expression
+estimates.
+
+### 2.2 Sequencing depth
+
+Sequencing depth (library size) is another important design factor. As
+sequencing depth increases, more transcripts are detected (up to a saturation
+point) and their relative abundance is quantified more accurately.
+
+The target depth depends on the aims of the experiment. Are you trying to
+quantify differences in gene expression, or differential isoform usage and
+alternative splicing? The numbers below are tailored to quantifying differences
+in gene expression. To study alternative splicing or isoform regulation, you
+will need much higher coverage (about 100M paired-end reads).
+
+#### 2.2.1 mRNA
+
+For mRNA libraries (poly(A) selection), we recommend a minimum sequencing depth
+of 10–20M paired-end reads (20–40M reads). RNA must be of high quality, or a 3′
+bias may be observed.
+
+#### 2.2.2 Total RNA
+
+For total RNA libraries, we recommend a sequencing depth of 25–60M paired-end
+reads (50–120M reads). RNA must be of high quality.
+
+::: {.callout-note}
+On this page, "paired-end reads" means read **pairs**, i.e. the two reads
+generated from paired-end sequencing of one cDNA fragment. Sequencing facilities
+sometimes report pairs of reads and sometimes total reads, so check which one
+your facility uses.
+:::
+
+### 2.3 Replicates
+
+The number of replicates is another important design factor. **Biological
+replicates** (independent animals, patients, or cultures) are always preferred
+over **technical replicates** (repeated library preps or sequencing runs of the
+same biological sample).
+
+#### 2.3.1 Recommendation
+
+We recommend 4 biological replicates per experimental condition or group.
+More replicates help because, in the real world, problems arise. If one sample
+cannot be used due to severe QC issues, you are still left with 3 biological
+replicates, so you can drop a bad sample without compromising statistical power
+downstream.
+
+#### 2.3.2 Bare minimum
+
+If cost is a factor, use at least 3 biological replicates per group to retain
+reasonable statistical power for downstream analysis. These are rules of thumb,
+not a formal power calculation; experiments with subtle effects or highly
+variable samples may need more.
+
+### 2.4 Reducing batch effects
+
+Batch effects are unwanted sources of technical variation. They introduce
+non-biological variation into your data, which can influence the results if it
+is not accounted for. Many steps between library preparation and sequencing
+(RNA extraction, adapter ligation, lane loading, etc.) can introduce biases.
+
+The best way to reduce batch effects is uniform processing: keep differences in
+sample handling to a minimum. Ideally, the same person processes all samples
+in the same way. Do not extract RNA at different times, and do not use
+different lots of reagents. If you have too many samples to process at once,
+process representative samples from **each** biological group together. This
+keeps your batches from being confounded with your variable of interest. Keep a
+record of which samples belong to each batch; this information is needed for
+batch correction.
+
+To reduce batch effects from sequencing, multiplex all samples together on the
+same lane(s) when possible.
+
+| Sample          | Group | **Batch** | **Batch\*** |
+| --------------- | :---: | :-------: | :---------: |
+| Treatment_rep_1 |  KO   |     1     |      1      |
+| Treatment_rep_2 |  KO   |     2     |      1      |
+| Treatment_rep_3 |  KO   |     1     |      1      |
+| Treatment_rep_4 |  KO   |     2     |      1      |
+| Control_rep_1   |  WT   |     1     |      2      |
+| Control_rep_2   |  WT   |     2     |      2      |
+| Control_rep_3   |  WT   |     1     |      2      |
+| Control_rep_4   |  WT   |     2     |      2      |
+
+: **Batch** is properly balanced: each batch has both KO and WT samples, so it can be corrected. **Batch\*** is completely confounded with group: every KO sample is in batch 1 and every WT sample in batch 2, so batch and biology cannot be separated.
+
+Some problems cannot be corrected computationally. If your variable of
+interest is completely confounded with batch (the `Batch*` column), batch
+correction will not work and can lead to misleading results. If batches are
+unavoidable, record which samples belong to each batch and balance your groups
+across batches.
+
+## 3. Quality control {#quality-control}
+
+Quality control (**QC**) is extremely important. As the old adage goes:
+_garbage in, garbage out!_ If there is one thing to take away from this page,
+let it be that. QC checks help ensure that your results are reliable and
+reproducible.
+
+There are many open-source tools for assessing data quality, and you need to
+know which to use and when. This section covers QC checks at different stages of
+an RNA-seq analysis, based on the tools RENEE runs for you. Most results are
+summarized in the MultiQC and RNA reports described in
+[Expected output](user-guide/output.md).
+
+### 3.1 Pre-alignment
+
+Before drawing biological conclusions, check for signs of sequencing error,
+biases in your data, or contamination. Modern sequencers generate millions of
+reads per run, and in the real world, problems can arise. The general idea is
+to assess read quality before and after adapter removal and to check for
+sources of contamination before alignment.
+
+#### 3.1.1 Sequencing quality
+
+RENEE runs **FastQC** before and after adapter trimming. FastQC reports basic
+statistics that help identify problems arising during sequencing or library
+preparation: per-base and per-read quality scores, GC content (ideally a single,
+roughly normal peak with no bimodality), the distribution of read lengths, and
+the presence of adapter sequences (one reason it is run again after trimming).
+Some FastQC warnings reflect normal RNA-seq library biology rather than bad
+reads, so compare samples to each other rather than relying on pass/fail flags
+alone.
+
+#### 3.1.2 Contamination screening
+
+DNA or RNA from unwanted sources can be introduced anywhere from sample
+collection to library preparation. **FastQ Screen** aligns a subset of your reads
+to a panel of reference genomes (for example human, mouse, bacteria, fungi) and
+reports what percentage of your library matches each one, so you can see whether
+the composition of your library matches what you expect.
+
+If there are high levels of microbial contamination, **Kraken2** estimates the
+taxonomic composition, and **Krona** displays it as an interactive report.
+
+::: {.callout-note}
+Because organisms share similar sequences, a small portion of your reads may
+align to an unexpected reference genome. This should be a small percentage of
+your reads.
+:::
+
+### 3.2 Post-alignment
+
+There are also many tools for assessing data quality after alignment. See the
+guidelines table below for a generalized set of pre- and post-alignment QC
+metrics.
+
+#### 3.2.1 Library complexity
+
+**Preseq** estimates the complexity of each library. If the duplication rate is
+very high, overall library complexity will be low. Low library complexity could
+signal an issue with library or sample preparation (for example, FFPE samples),
+where very little input RNA was over-amplified or the sample was degraded.
+**Picard MarkDuplicates** also reports duplication rates.
+
+#### 3.2.2 Library composition
+
+**Picard CollectRnaSeqMetrics** reports the number and percentage of reads that
+align to coding, intronic, UTR, intergenic, and ribosomal regions. For example,
+you would expect a poly(A)-selected library to have a high percentage of reads in
+coding regions. It also reports how uniformly reads cover genes from 5′ to 3′,
+which helps identify a 3′ bias (seen in libraries with degraded RNA).
+**QualiMap** reports similar post-alignment metrics.
+
+#### 3.2.3 RNA quality
+
+**RSeQC** is a package tailored to RNA-seq data. RENEE uses it to infer library
+strandedness, report read distribution across gene features, calculate the
+insert size between paired-end reads (useful when uploading to GEO), and
+estimate RNA integrity using the transcript integrity number (**TIN**).
+
+### 3.3 Guidelines
+
+Here is a set of generalized guidelines for different QC metrics. Some metrics
+vary by genome depending on the quality of the assembly and annotation.
+Treat these as starting points: a value outside these ranges is a reason to look
+more closely, ideally together with your lab's RNA integrity measurements and the
+other samples in your study, not an automatic reason to discard a sample.
+
+| QC metric guidelines                |          **mRNA**           |        **Total RNA**        |
+| ----------------------------------- | :-------------------------: | :-------------------------: |
+| _RNA type(s)_                       |           Coding            |     Coding + non-coding     |
+| _RIN_                               |  ≥ 8 (low RIN → 3′ bias)    |             ≥ 8             |
+| _Single-end vs paired-end_          |         Paired-end          |         Paired-end          |
+| _Sequencing depth_                  |       10–20M PE reads       |       25–60M PE reads       |
+| _FastQC_                            |          Q30 > 70%          |          Q30 > 70%          |
+| _Percent aligned to reference_      |            > 70%            |            > 65%            |
+| _Million reads aligned to reference_|        > 7M PE reads        |      > 16.5M PE reads       |
+| _Percent aligned to rRNA_           |            < 5%             |            < 15%            |
+| _Picard RNAseqMetrics_              |        Coding > 50%         |        Coding > 35%         |
+| _Picard RNAseqMetrics_              | Intronic + intergenic < 25% | Intronic + intergenic < 40% |
+| _RSeQC TIN_                         |        median TIN > 65      |        median TIN > 60      |
+
+The [median TIN value reported by RSeQC](https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-016-0922-z)
+works reasonably well for quickly identifying problematic samples. RENEE reports
+it for every sample in the RNA report and in a `rseqc_median_tin.txt` table in
+the `Reports/` folder.
+
+## 4. Data processing
+
+Starting from raw data (FASTQ files), how do you get a raw counts matrix or a
+list of differentially expressed genes? Before your data can go into an R package
+for differential expression analysis, it must be processed to add biological
+context. This section describes the data-processing steps RENEE performs, often
+called _primary analysis_.
+
+### 4.1 Primary analysis
+
+> Raw data → Adapter trimming → Alignment → Quantification
+
+#### 4.1.1 Adapter trimming
+
+One of the first steps is to remove unwanted adapter sequences from your reads
+before alignment. Adapters are synthetic sequences and should be removed before
+alignment. Adapter removal is especially important for protocols that sequence
+short fragments, such as small RNA-seq, where adapter contamination is almost
+certain. RENEE uses **Cutadapt** to remove adapters and trim low-quality bases.
+
+#### 4.1.2 Alignment
+
+In the alignment step, reads are matched to the reference genome to find where
+the sequenced fragments came from.
+
+Aligning cDNA fragments (derived from RNA) is difficult. Because of splicing,
+a single read can span exons that are far apart in the genome, and traditional
+genomic aligners can produce inaccurate alignments when splicing is combined with
+genetic variation (substitutions, insertions, and deletions). This led to the
+development of _splice-aware_ aligners like **STAR**. STAR can also run in a
+two-pass mode for better detection of reads spanning novel splice junctions.
+
+By default, RENEE uses a multi-sample two-pass approach: splice junctions found
+in all samples during the first pass are provided to the second pass. With
+`--star_2_pass_basic`, each sample is instead aligned in its own two-pass mode,
+which is recommended for sets of unrelated samples (see
+[Run RENEE](user-guide/run.md#analysis-options)). For suitable paired-end data,
+RENEE also runs **Arriba** to predict gene fusions.
+
+#### 4.1.3 Quantification {#quantification}
+
+In the quantification step, reads that map to a particular feature (such as a
+gene or isoform) are counted. RENEE uses **RSEM** to estimate gene and isoform
+expression and combines the results into expression tables for all samples.
+
+Raw counts are affected by library size, feature length, and other compositional
+biases, so the data must be **normalized** before comparing groups of samples.
+TPM and FPKM tables are provided for exploration, but count-based differential
+expression tools (such as DESeq2, edgeR, or limma-voom) expect the
+**expected counts** table and apply their own normalization.
+
+See [Expected output](user-guide/output.md) for what to open first and
+[Resources](resources.qmd) for references and tool documentation.

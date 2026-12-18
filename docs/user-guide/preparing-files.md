@@ -1,95 +1,60 @@
 ---
-pagetitle: Preparing Files
-aliases: [preparing-files/]
+title: Preparing files
+aliases:
+  - /user-guide/preparing-files/index.html
 ---
 
-This should describe any input files needed, including config files, manifest files, and sample files. An example is provided below.
+## 1. Gather the sequencing reads
 
-# 2. Preparing Files
+Use the demultiplexed FASTQ files from your sequencing facility, usually ending
+in `.fastq.gz` or `.fq.gz`. Each file contains read sequences and their quality
+scores. For **paired-end** sequencing, find both mates (R1 and R2) from the same
+library; for **single-end** sequencing, use only R1. If your facility delivered
+separate files per lane, ask how to combine lanes from the same library before
+making the samplesheet. Lanes are not biological replicates.
 
-The pipeline is controlled through editing configuration and manifest files. Defaults are found in the /WORKDIR/config and /WORKDIR/manifest directories, after initialization.
+## 2. Create a samplesheet (recommended)
 
-## 2.1 Configs
+Save a comma-separated text file named `samplesheet.csv`, with one row per
+library. In a spreadsheet editor, export as CSV (not `.xlsx`). Keep the header
+shown below and replace the example paths with the actual paths to your reads.
 
-The configuration files control parameters and software of the pipeline. These files are listed below:
-
-- config/config.yaml
-- resources/cluster.yaml
-- resources/tools.yaml
-
-### 2.1.1 Cluster Config
-
-The cluster configuration file dictates the resources to be used during submission to Biowulf HPC. There are two different ways to control these parameters - first, to control the default settings, and second, to create or edit individual rules. These parameters should be edited with caution, after significant testing.
-
-### 2.1.2 Tools Config
-
-The tools configuration file dictates the version of each software or program that is being used in the pipeline.
-
-### 2.1.3 Config YAML
-
-There are several groups of parameters that are editable for the user to control the various aspects of the pipeline. These are :
-
-- Folders and Paths
-  - These parameters will include the input and output files of the pipeline, as well as list all manifest names.
-- User parameters
-  - These parameters will control the pipeline features. These include thresholds and whether to perform processes.
-- References
-  - These parameters will control the location of index files, spike-in references, adaptors and species calling information.
-
-#### 2.1.3.1 User Parameters
-
-##### 2.1.3.1.1 Duplication Status
-
-Users can select duplicated peaks (dedup) or non-deduplicated peaks (no_dedup) through the user parameter.
-
-```
-dupstatus: "dedup, no_dedup"
+```csv
+sample,replicate,fastq_1,fastq_2
+control,1,/data/myproject/reads/ctl1_R1.fastq.gz,/data/myproject/reads/ctl1_R2.fastq.gz
+control,2,/data/myproject/reads/ctl2_R1.fastq.gz,/data/myproject/reads/ctl2_R2.fastq.gz
+treated,1,/data/myproject/reads/trt1_R1.fastq.gz,/data/myproject/reads/trt1_R2.fastq.gz
 ```
 
-##### 2.1.3.1.2 Macs2 additional option
+| Column      | What to enter                                                                                                                    |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `sample`    | A short sample or condition name, such as `control`.                                                                             |
+| `replicate` | A label that distinguishes libraries sharing a `sample` name. It can be empty if the sample name already identifies the library. |
+| `fastq_1`   | Full path to read 1.                                                                                                             |
+| `fastq_2`   | Full path to read 2. For single-end libraries, leave this cell empty (keep the final comma).                                     |
 
-MACS2 can be run with or without the control. adding a control will increase peak specificity
-Selecting "Y" for the `macs2_control` will run the paired control sample provided in the sample manifest
+With a replicate label, output files use `sample_replicate`, such as
+`control_1`; without one, they use `sample`. Keep these final names unique and
+stick to letters, numbers, and underscores. The labels identify libraries;
+they do not tell RENEE to compare conditions.
 
-#### 2.1.3.2 References
+Paths must be readable from the compute nodes. Use absolute paths (beginning
+with `/`) inside the CSV: relative paths are resolved from the run directory
+selected by `--output`, not from the CSV's directory. Single- and paired-end
+rows can be mixed in a CSV, but steps that require paired reads skip single-end
+libraries. `--small_rna` requires all libraries to be single-end.
 
-Additional reference files may be added to the pipeline, if other species were to be used.
+## 3. Or pass legacy FASTQ names directly
 
-The absolute file paths which must be included are:
+If the files already follow `sample.R1.fastq.gz` and `sample.R2.fastq.gz`
+naming, the launcher can make the samplesheet for you:
 
-1. fa: "/path/to/species.fa"
-2. blacklist: "/path/to/blacklistbed/species.bed"
+```bash
+renee run --input 'reads/*.R?.fastq.gz' --genome hg38_36 \
+    --output analysis --dry-run
+```
 
-The following information must be included:
-
-1. regions: "list of regions to be included; IE chr1 chr2 chr3"
-2. macs2_g: "macs2 genome shorthand; IE mm IE hs"
-
-## 2.2 Preparing Manifests
-
-There are two manifests, one which required for all pipelines and one that is only required if running a differential analysis. These files describe information on the samples and desired contrasts. The paths of these files are defined in the snakemake_config.yaml file. These files are:
-
-- samplemanifest
-- contrasts
-
-### 2.2.1 Samples Manifest (REQUIRED)
-
-This manifest will include information to sample level information. It includes the following column headers:
-
-- sampleName: the sample name WITHOUT replicate number (IE "SAMPLE")
-- replicateNumber: the sample replicate number (IE "1")
-- isControl: whether the sample should be identified as a control (IE "Y")
-- controlName: the name of the control to use for this sample (IE "CONTROL")
-- controlReplicateNumber: the replicate number of the control to use for this sample (IE "1")
-- path_to_R1: the full path to R1 fastq file (IE "/path/to/sample1.R1.fastq")
-- path_to_R2: the full path to R1 fastq file (IE "/path/to/sample2.R2.fastq")
-
-An example sampleManifest file is shown below:
-
-| sampleName                      | replicateNumber | isControl | controlName                     | controlReplicateNumber | path_to_R1                                                        | path_to_R2                                                        |
-| ------------------------------- | --------------- | --------- | ------------------------------- | ---------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
-| 53_H3K4me3                      | 1               | N         | HN6_IgG_rabbit_negative_control | 1                      | PIPELINE_HOME/.test/53_H3K4me3_1.R1.fastq.gz                      | PIPELINE_HOME/.test/53_H3K4me3_1.R2.fastq.gz                      |
-| 53_H3K4me3                      | 2               | N         | HN6_IgG_rabbit_negative_control | 1                      | PIPELINE_HOME/.test/53_H3K4me3_2.R1.fastq.gz                      | PIPELINE_HOME/.test/53_H3K4me3_2.R2.fastq.gz                      |
-| HN6_H3K4me3                     | 1               | N         | HN6_IgG_rabbit_negative_control | 1                      | PIPELINE_HOME/.test/HN6_H3K4me3_1.R1.fastq.gz                     | PIPELINE_HOME/.test/HN6_H3K4me3_1.R2.fastq.gz                     |
-| HN6_H3K4me3                     | 2               | N         | HN6_IgG_rabbit_negative_control | 1                      | PIPELINE_HOME/.test/HN6_H3K4me3_2.R1.fastq.gz                     | PIPELINE_HOME/.test/HN6_H3K4me3_2.R2.fastq.gz                     |
-| HN6_IgG_rabbit_negative_control | 1               | Y         | -                               | -                      | PIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R1.fastq.gz | PIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R2.fastq.gz |
+The quoted pattern matches files such as `WT_S1.R1.fastq.gz` and
+`WT_S1.R2.fastq.gz`. Use a samplesheet instead for arbitrary filenames or mixed
+single- and paired-end libraries. For long-term reproducibility, keep a copy
+of the samplesheet alongside your [pipeline parameters](params.qmd).

@@ -1,0 +1,168 @@
+---
+title: Resources
+jupyter: python3
+aliases:
+  - /RNA-seq/Resources/index.html
+---
+
+## 1. Reference genomes {#reference-genomes}
+
+On [Biowulf](https://hpc.nih.gov/) and FRCE, RENEE provides the pre-built
+reference genomes listed below. Give the name in the **Genome** column to the `--genome`
+option of `renee run`, or select it from the drop-down menu in the
+[graphical interface](user-guide/gui.qmd). The default is `hg38_36`.
+
+All hg19 and hg38 indices were built using the
+[NCI Genomic Data Commons reference fasta](https://gdc.cancer.gov/about-data/gdc-data-processing/gdc-reference-files),
+which contains the primary genome from Encode plus virus and decoy sequences.
+The hg38 fasta files were downloaded from the GDC with virus and decoy sequences
+already added, while these sequences were manually added to the hg19 fasta from
+Encode. See details here: <https://github.com/CCBR/build-renee-refs>
+
+The preset name identifies the assembly and annotation release. Human presets
+use GRCh37 (`hg19`) or GRCh38 (`hg38`); mouse presets use GRCm38 (`mm10`) or
+GRCm39 (`mm39`). See [GENCODE human](https://www.gencodegenes.org/human/) and
+[GENCODE mouse](https://www.gencodegenes.org/mouse/)<sup>1</sup> for release
+details. `mCalJac1_2021` is the
+[white-tufted-ear marmoset](https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_011100555.1/)
+preset, and `mmul10_108` is the
+[rhesus macaque Ensembl 108](https://ftp.ensembl.org/pub/release-108/gtf/macaca_mulatta/)
+preset.
+
+{{< include user-guide/_genome-list.qmd >}}
+
+```{python}
+#| echo: false
+#| output: asis
+biowulf = read_genomes("../conf/genomes/biowulf_genomes.config")
+frce = read_genomes("../conf/genomes/frce_genomes.config")
+print("| Genome (`--genome`) | Biowulf annotation file | FRCE annotation file |")
+print("| --- | --- | --- |")
+for name in sorted(biowulf.keys() | frce.keys(), key=str.casefold):
+    annotations = [
+        f"`{Path(site[name]['genes_gtf']).name}`" if name in site else "Not available"
+        for site in (biowulf, frce)
+    ]
+    print(f"| `{name}` | {' | '.join(annotations)} |")
+```
+
+See [Genome preset details](user-guide/genomes.qmd) for the full file paths on
+Biowulf and FRCE.
+
+::: {.callout-tip}
+## Which genome should I choose?
+
+If you are not sure, use the **newest annotation** for your species and assembly
+(for example `hg38_48` for human on Biowulf). Use the same genome for every
+sample in a project, and for any other datasets you plan to compare with. If you
+are adding samples to an older project, use the genome that project used.
+:::
+
+> **Note:** Newer annotation versions may be added upon request and may already
+> be available. Please contact
+> [CCBR_Pipeliner@mail.nih.gov](mailto:CCBR_Pipeliner@mail.nih.gov) for details.
+
+However, building new reference genomes is easy!
+
+If you do not have access to Biowulf or FRCE, or you are looking for a reference
+genome and/or annotation **_that is currently not available_**, it can be built
+with RENEE's [build sub command](user-guide/build.qmd). Given a genomic FASTA
+file (ref.fa) and a GTF file (genes.gtf), `renee build` creates all of the
+reference files needed to run the RENEE pipeline. Once the build pipeline
+completes, you can supply the newly generated `.config` file to the `--genome`
+option of `renee run`. For more information, please see the help pages for the
+[run](user-guide/run.md) and [build](user-guide/build.qmd) sub commands.
+
+## 2. Tools
+
+> _Raw data > Adapter Trimming > Alignment > Quantification (genes and isoforms, gene-fusions)_
+
+RENEE runs each tool inside a container, so you do not need to install any of
+them. The exact tool versions can change between RENEE releases; see the
+[container configuration](https://github.com/CCBR/RENEE_NF/blob/main/conf/containers.config)
+and the pipeline modules of the
+[RENEE release](https://github.com/CCBR/RENEE_NF/releases) you used (check it with
+`renee --version`).
+
+| **Tool**                 | **Notes**                                                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| fastQValidator           | **Quality-control step** to check that the input FASTQ files are valid                                                                           |
+| FastQC<sup>2</sup>       | **Quality-control step** to assess sequencing quality, run before and after adapter trimming                                                      |
+| Cutadapt<sup>3</sup>     | **Data processing step** to remove adapter sequences and perform quality trimming                                                                 |
+| Kraken2<sup>4</sup>      | **Quality-control step** to assess microbial taxonomic composition                                                                                |
+| KronaTools<sup>5</sup>   | **Quality-control step** to visualize Kraken2 output                                                                                              |
+| FastQ Screen<sup>6</sup> | **Quality-control step** to assess contamination                                                                                                  |
+| STAR<sup>7</sup>         | **Data processing step** to align reads against the reference genome (using its two-pass mode)                                                   |
+| bbtools<sup>8</sup>      | **Quality-control step** to calculate the insert size of assembled read pairs with `bbmerge`                                                     |
+| QualiMap<sup>9</sup>     | **Quality-control step** to assess various alignment metrics                                                                                      |
+| Picard<sup>10</sup>      | **Quality-control step** to run `MarkDuplicates`, `CollectRnaSeqMetrics` and `AddOrReplaceReadGroups`                                             |
+| Preseq<sup>11</sup>      | **Quality-control step** to estimate library complexity                                                                                           |
+| SAMtools<sup>12</sup>    | **Quality-control step** to run `flagstat` to calculate alignment statistics                                                                      |
+| bam2strandedbw           | **Summarization step** to convert STAR aligned bam files into forward and reverse strand bigwigs suitable for a genomic track viewer like IGV     |
+| RSeQC<sup>13</sup>       | **Quality-control step** to infer strandedness, read distributions over specific genomic features, and transcript integrity (TIN)                 |
+| RSEM<sup>14</sup>        | **Data processing step** to quantify gene and isoform counts                                                                                      |
+| Arriba<sup>15</sup>      | **Data processing step** to detect gene fusions                                                                                                   |
+| RNA Report               | **Summarization step** ([custom](https://github.com/CCBR/rNA)) to identify outliers and assess technical sources of variation                    |
+| MultiQC<sup>16</sup>     | **Reporting step** to aggregate sample statistics and quality-control information across all samples                                              |
+| Nextflow<sup>17</sup>    | **Workflow manager** that runs all of the steps above (replaces Snakemake, which was used in RENEE 2)                                            |
+
+## 3. Acknowledgements {#acknowledgements}
+
+### 3.1 Biowulf
+
+If you [utilized NIH's Biowulf cluster](https://hpc.nih.gov/Research/) to run
+RENEE, _please do not forget to provide an acknowledgement_!
+
+> The continued growth and support of NIH's Biowulf cluster is dependent upon
+> its demonstrable value to the NIH Intramural Research Program. If you publish
+> research that involved significant use of Biowulf, please cite the cluster.
+
+**Suggested citation text:**
+
+```
+This work utilized the computational resources of the NIH HPC Biowulf cluster. (http://hpc.nih.gov)
+```
+
+### 3.2 RENEE
+
+Please also cite RENEE itself. Run `renee cite` to print the citation, or see
+the [citation file](https://github.com/CCBR/RENEE_NF/blob/main/CITATION.cff).
+RENEE is maintained by the
+[CCR Collaborative Bioinformatics Resource](https://bioinformatics.ccr.cancer.gov/ccbr/);
+see the [contributors](contributors.qmd).
+
+## 4. References {#references}
+
+<sup>**1.** Harrow, J., et al., GENCODE: the reference human genome annotation for The ENCODE Project. Genome Res, 2012. 22(9): p. 1760-74.</sup>
+
+<sup>**2.** Andrews, S. (2010). FastQC: a quality control tool for high throughput sequence data.</sup>
+
+<sup>**3.** Martin, M. (2011). "Cutadapt removes adapter sequences from high-throughput sequencing reads." EMBnet 17(1): 10-12.</sup>
+
+<sup>**4.** Wood, D. E., Lu, J., and Langmead, B. (2019). "Improved metagenomic analysis with Kraken 2." Genome Biol 20(1): 257.</sup>
+
+<sup>**5.** Ondov, B. D., et al. (2011). "Interactive metagenomic visualization in a Web browser." BMC Bioinformatics 12(1): 385.</sup>
+
+<sup>**6.** Wingett, S. and S. Andrews (2018). "FastQ Screen: A tool for multi-genome mapping and quality control." F1000Research 7(2): 1338.</sup>
+
+<sup>**7.** Dobin, A., et al., STAR: ultrafast universal RNA-seq aligner. Bioinformatics, 2013. 29(1): p. 15-21.</sup>
+
+<sup>**8.** Bushnell, B., Rood, J., & Singer, E. (2017). BBMerge - Accurate paired shotgun read merging via overlap. PloS one, 12(10), e0185056.</sup>
+
+<sup>**9.** Okonechnikov, K., et al. (2015). "Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data." Bioinformatics 32(2): 292-294.</sup>
+
+<sup>**10.** The Picard toolkit. https://broadinstitute.github.io/picard/.</sup>
+
+<sup>**11.** Daley, T. and A.D. Smith, Predicting the molecular complexity of sequencing libraries. Nat Methods, 2013. 10(4): p. 325-7.</sup>
+
+<sup>**12.** Li, H., et al. (2009). "The Sequence Alignment/Map format and SAMtools." Bioinformatics 25(16): 2078-2079.</sup>
+
+<sup>**13.** Wang, L., et al. (2012). "RSeQC: quality control of RNA-seq experiments." Bioinformatics 28(16): 2184-2185.</sup>
+
+<sup>**14.** Li, B. and C.N. Dewey, RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome. BMC Bioinformatics, 2011. 12: p. 323.</sup>
+
+<sup>**15.** Uhrig, S., et al. (2021). "Accurate and efficient detection of gene fusions from RNA sequencing data". Genome Res. 31(3): 448-460.</sup>
+
+<sup>**16.** Ewels, P., et al. (2016). "MultiQC: summarize analysis results for multiple tools and samples in a single report." Bioinformatics 32(19): 3047-3048.</sup>
+
+<sup>**17.** Di Tommaso, P., et al. (2017). "Nextflow enables reproducible computational workflows." Nat Biotechnol 35(4): 316-319.</sup>
