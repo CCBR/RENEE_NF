@@ -44,6 +44,16 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
     while index < len(args):
         token = args[index]
         option, equals, value = token.partition("=")
+        if option in {"--singularity-cache", "--singularity_cache"}:
+            raise click.UsageError(
+                f"{option} has been removed. Set SINGULARITY_CACHEDIR or "
+                "APPTAINER_CACHEDIR in your environment instead."
+            )
+        if option == "--partition":
+            raise click.UsageError(
+                "--partition has been removed. Use the Nextflow profile instead, "
+                "e.g. -profile student for the Biowulf student partition."
+            )
         if option in LEGACY_PIPELINE_OPTIONS:
             option = "--" + option[2:].replace("-", "_")
             token = f"{option}{equals}{value}"
@@ -196,6 +206,17 @@ def write_samplesheet(files: list[Path], destination: Path) -> None:
             writer.writerow([sample, "", reads["1"], reads.get("2", "")])
 
 
+def selected_profiles(args: list[str]) -> set[str]:
+    """Return the Nextflow profiles named by -profile arguments."""
+    profiles = set()
+    for index, arg in enumerate(args):
+        if arg.startswith("-profile="):
+            profiles.update(arg.split("=", 1)[1].split(","))
+        elif arg == "-profile" and index + 1 < len(args):
+            profiles.update(args[index + 1].split(","))
+    return profiles
+
+
 def execute(
     main_path: str,
     output: Path,
@@ -203,24 +224,12 @@ def execute(
     force_all: bool,
     args: list[str],
     wait: bool = False,
-    partition: str | None = None,
     walltime: str | None = None,
-    singularity_cache: str | None = None,
 ) -> None:
-    """Validate RENEE's private cache and delegate execution to the shared runner."""
+    """Delegate execution to the shared Nextflow runner."""
+    # The student profile only reaches tasks; the driver job must also fit there.
+    student = "student" in selected_profiles(args)
     try:
-        env = {}
-        if singularity_cache:
-            cache_dir = Path(singularity_cache).expanduser().resolve()
-            cache_dir.mkdir(parents=True, exist_ok=True)
-            if cache_dir.stat().st_uid != os.getuid():
-                raise click.BadParameter(
-                    "The private Singularity cache must be owned by you."
-                )
-            env = {
-                "SINGULARITY_CACHEDIR": str(cache_dir),
-                "APPTAINER_CACHEDIR": str(cache_dir),
-            }
         ccbr_tools.pipeline.nextflow.run(
             nextfile_path=main_path,
             cwd=output,
@@ -229,10 +238,9 @@ def execute(
             nextflow_args=args,
             pipeline_name="RENEE",
             hpc_memory="4G",
-            hpc_walltime=walltime or "1-00:00:00",
-            hpc_partition=partition,
+            hpc_walltime=walltime or ("08:00:00" if student else "1-00:00:00"),
+            hpc_partition="student" if student else None,
             wait=wait,
-            env=env,
             preview=False,
         )
     except (OSError, ValueError, subprocess.CalledProcessError) as error:

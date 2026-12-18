@@ -46,10 +46,6 @@
                     "default": false,
                     "description": "Copy RNA and MultiQC reports and gene/isoform FPKM tables into a portable NIDAP directory."
                 },
-                "partition": {
-                    "type": "string",
-                    "description": "SLURM partition (launcher applies this to the driver as well as tasks)."
-                },
                 "time": {
                     "type": "string",
                     "description": "Task walltime limit, accepting SLURM D-HH:MM:SS or HH:MM:SS and Nextflow durations. The launcher also applies it to the SLURM driver."
@@ -57,7 +53,7 @@
                 "max_jobs": {
                     "type": "integer",
                     "minimum": 1,
-                    "description": "Maximum tasks queued by the executor. The SLURM default is 10 on student and 100 otherwise."
+                    "description": "Maximum tasks queued by the executor. Defaults to 100 on SLURM, or 10 with the student profile."
                 },
                 "threads": {
                     "type": "integer",

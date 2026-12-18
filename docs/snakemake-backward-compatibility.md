@@ -42,8 +42,10 @@ spelling, including `--output`, `--mode`, `--dry-run`, and `--wait`.
 The launcher passes additional Nextflow options through without flattening
 quoted arguments or discarding repeated configuration options.
 
-Use launcher flags for `--partition`, `--time`, and `--wait` when submitting
-the driver with SLURM. A Nextflow params file is read by the workflow, not by
+Use launcher flags for `--time` and `--wait` when submitting the driver with
+SLURM. Select the partition with a profile: on Biowulf, `-profile student`
+submits the driver and tasks to the student partition, caps tasks at 8 hours
+and 32 CPUs, and limits the queue to 10 jobs. A Nextflow params file is read by the workflow, not by
 the launcher that submits the driver. Set `--max_jobs` and `--threads` on
 the command line or in a params file; a late `-c` override can be read after
 the executor settings have already been calculated.
@@ -77,14 +79,14 @@ the executor settings have already been calculated.
 | `--runmode {init,run}`    | Unchanged                                 | `init` only initializes; `run` executes. Default: `run`.                                                                                                                                                                              |
 | `--mode {slurm,local}`    | Unchanged                                 | Default: `slurm`. SLURM submits a driver with `sbatch`; local runs the driver in the foreground. HPC profiles are detected on supported clusters.                                                                                     |
 | `--shared-resources DIR`  | `--shared_resources DIR`                  | Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site's default. An explicit `--kraken2_db_dir` takes precedence.                                                                 |
-| `--singularity-cache DIR` | Same; `--singularity_cache` also accepted | Private download cache. Sets `SINGULARITY_CACHEDIR` and `APPTAINER_CACHEDIR`; the directory must be owned by you.                                                                                                                     |
+| `--singularity-cache DIR` | Removed; configure the engine environment | Export `SINGULARITY_CACHEDIR` or `APPTAINER_CACHEDIR` for the container engine's download cache. This does not change Nextflow's image cache.                                                                                         |
 | `--sif-cache DIR`         | `--sif_cache DIR`                         | Nextflow image cache; supports Singularity and Apptainer. Image names differ from the old Snakemake cache.                                                                                                                            |
 | `--create-nidap-folder`   | `--create_nidap_folder`                   | Copies the RNA report, MultiQC report, gene FPKM table, and isoform FPKM table into `NIDAP/` under the published-results directory. Copies are portable and do not depend on work-directory links.                                    |
 | `--wait`                  | Unchanged                                 | Adds `sbatch --wait` so the launcher waits for the SLURM driver and reports its failure. Local execution always waits.                                                                                                                |
 | `--tmp-dir DIR`           | `--tmp_dir DIR`                           | Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with `-work-dir DIR`; do not delete it if you want to resume.                                                                                 |
-| `--partition NAME`        | Unchanged                                 | Applies to both the SLURM driver and tasks. Profile defaults apply when omitted.                                                                                                                                                      |
+| `--partition NAME`        | `-profile student`                        | Removed. On Biowulf, `-profile student` sends tasks and the SLURM driver to the student partition with its limits. Use `-c` with `process.queue` for other partitions.                                                                |
 | `--time TIME`             | Unchanged                                 | SLURM walltime for the driver and maximum task walltime. Use `D-HH:MM:SS` or `HH:MM:SS` with the launcher. Direct Nextflow use also accepts durations such as `12 h` for tasks. Existing resource limits can further constrain tasks. |
-| `--max-jobs N`            | `--max_jobs N`                            | Positive integer SLURM executor queue size. Defaults to 10 on `student` and 100 otherwise.                                                                                                                                            |
+| `--max-jobs N`            | `--max_jobs N`                            | Positive integer SLURM executor queue size. Defaults to 100, or 10 with the `student` profile.                                                                                                                                        |
 | `--threads N`             | Unchanged                                 | Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. Defaults to 2, matching Snakemake's local `--cores` budget.                                                                                 |
 | Not available             | `--forceall`, `-F`                        | Start without Nextflow `-resume`, forcing new task execution.                                                                                                                                                                         |
 
@@ -123,10 +125,10 @@ form. Use `renee run` directly for those options.
 
 ### Reference building (`build`)
 
-All orchestration flags in the legacy `build` command remain available:
-`--output`, `--dry-run`, `--wait`, `--partition`, `--time`,
-`--singularity-cache`, `--sif-cache`, and `--tmp-dir`.
-`--mode local` is additionally supported.
+`build` supports `--output`, `--dry-run`, `--wait`, `--time`,
+`--sif-cache`, and `--tmp-dir`. `--mode local` is additionally supported.
+As with `run`, use the container engine's environment variable instead of
+`--singularity-cache`.
 
 | Snakemake option         | Native Nextflow parameter | Notes                                                                                                                       |
 | ------------------------ | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -192,6 +194,13 @@ different directory, set `--sif-cache DIR` and pass the same directory to
 Use `--dry-run` to list the images without downloading them.
 
 `cache` also accepts `--sif_cache` and `--dry_run`.
+
+The container engine's download cache is separate from Nextflow's cache of
+finished images. To change the engine's cache, export `SINGULARITY_CACHEDIR`
+for Singularity or `APPTAINER_CACHEDIR` for Apptainer before launching RENEE.
+Nextflow uses `NXF_SINGULARITY_CACHEDIR` for finished Singularity images only
+when `singularity.cacheDir` is unset. The Biowulf and FRCE profiles set
+`singularity.cacheDir`; use `--sif_cache DIR` to override the profile's image cache.
 
 ## Input and sample identity
 
