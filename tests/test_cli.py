@@ -84,6 +84,58 @@ def test_auto_init_and_dry_run(tmp_path, monkeypatch):
     launch.assert_called_once()
 
 
+def test_legacy_pipeline_option_spellings(tmp_path, monkeypatch):
+    """Translate legacy flags without rewriting paths or unrelated Nextflow options."""
+    monkeypatch.chdir(tmp_path)
+    args = (
+        "--small-rna",
+        "--star-2-pass-basic",
+        "--create-nidap-folder",
+        "--small-genome",
+        "--max-jobs",
+        "7",
+        "--shared-resources=shared data",
+        "--tmp-dir",
+        "/scratch/$SLURM_JOB_ID",
+        "--sif-cache",
+        "cache",
+        "--ref-fa",
+        "my refs/genome.fa",
+        "--ref-gtf",
+        "my refs/genes.gtf",
+        "--ref-name",
+        "example",
+        "--gtf-ver=47",
+        "-work-dir",
+        "work",
+        "--some-new-option=keep-me",
+    )
+    assert prepare_args(args, tmp_path, repo_base()) == [
+        "--small_rna",
+        "--star_2_pass_basic",
+        "--create_nidap_folder",
+        "--small_genome",
+        "--max_jobs",
+        "7",
+        "--shared_resources",
+        str(tmp_path / "shared data"),
+        "--tmp_dir",
+        "/scratch/$SLURM_JOB_ID",
+        "--sif_cache",
+        str(tmp_path / "cache"),
+        "--ref_fa",
+        str(tmp_path / "my refs/genome.fa"),
+        "--ref_gtf",
+        str(tmp_path / "my refs/genes.gtf"),
+        "--ref_name",
+        "example",
+        "--gtf_ver=47",
+        "-work-dir",
+        str(tmp_path / "work"),
+        "--some-new-option=keep-me",
+    ]
+
+
 def test_build_forwarding(tmp_path, monkeypatch):
     """Build preserves native reference parameters and driver options."""
     launch = Mock()
@@ -94,13 +146,13 @@ def test_build_forwarding(tmp_path, monkeypatch):
         str(tmp_path),
         "--mode",
         "local",
-        "--ref_fa",
+        "--ref-fa",
         str(repo_base("tests/test_data/hg38_stub/genome.fa")),
         "--ref_gtf",
         str(repo_base("tests/test_data/hg38_stub/genes.gtf")),
         "--ref_name",
         "hg38",
-        "--gtf_ver",
+        "--gtf-ver",
         "47",
         "--small_genome",
         "--partition",
@@ -150,7 +202,8 @@ def test_fastq_inputs(tmp_path, monkeypatch, paired):
         (["a.R2.fastq.gz"], "Missing FASTQ mate"),
         (["a.R1.fastq.gz", "b.R1.fastq.gz", "b.R2.fastq.gz"], "Missing FASTQ mate"),
         (["a.R1.fastq.gz", "a.R1.fastq.gz"], "Duplicate FASTQ"),
-        (["a.fastq.gz"], "Expected an existing"),
+        (["a.fastq.gz"], "Cannot determine the extension"),
+        (["a.R1.fastq.gz", "a_1.fq.gz"], "Multiple R1 files for sample a"),
     ],
 )
 def test_invalid_fastqs(tmp_path, names, message):
@@ -160,6 +213,27 @@ def test_invalid_fastqs(tmp_path, names, message):
         fastq.touch()
     with pytest.raises(click.BadParameter, match=message):
         write_samplesheet(files, tmp_path / "samples.csv")
+
+
+def test_legacy_fastq_names_and_symlinks(tmp_path, monkeypatch):
+    """Match RENEE's filename normalization, including lane suffixes."""
+    monkeypatch.chdir(tmp_path)
+    target = tmp_path / "sequencer-download.gz"
+    target.touch()
+    (tmp_path / "sample_R1_001.fastq.gz").symlink_to(target)
+    mate = tmp_path / "sample_R2_001.fastq.gz"
+    mate.touch()
+    (tmp_path / "log").mkdir()
+    args = prepare_args(("--input", "sample_R?_001.fastq.gz"), tmp_path, repo_base())
+    with Path(args[1]).open() as handle:
+        assert list(csv.DictReader(handle)) == [
+            {
+                "sample": "sample_001",
+                "replicate": "",
+                "fastq_1": str(target),
+                "fastq_2": str(mate),
+            }
+        ]
 
 
 def test_cli_paths_and_native_arguments(tmp_path, monkeypatch):

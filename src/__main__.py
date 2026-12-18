@@ -165,7 +165,7 @@ def run(
     Run the workflow
 
     New output directories are initialized automatically. Pipeline parameters use
-    underscores instead of hyphens; see the Snakemake compatibility guide.
+    underscores; legacy hyphenated parameters are also accepted by this launcher.
 
     docs: https://ccbr.github.io/RENEE_NF
     """
@@ -248,8 +248,9 @@ def build(
 ):
     """Build references using --ref_fa, --ref_gtf, --ref_name and --gtf_ver.
 
-    These are native pipeline parameters. --shared_resources optionally downloads
-    shared databases. Use run --build_shared_resources_only for databases alone.
+    Legacy hyphenated spellings work too. Use --small_genome to scale STAR's
+    index to the genome size. --shared_resources optionally downloads shared
+    databases. Use run --build_shared_resources_only for databases alone.
     """
     ctx.invoke(
         run,

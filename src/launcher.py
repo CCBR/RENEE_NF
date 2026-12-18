@@ -10,10 +10,27 @@ from pathlib import Path
 
 import ccbr_tools.pipeline.nextflow
 import click
+from ccbr_tools.pipeline.util import rename
+
+
+LEGACY_PIPELINE_OPTIONS = {
+    "--star-2-pass-basic",
+    "--small-rna",
+    "--shared-resources",
+    "--sif-cache",
+    "--create-nidap-folder",
+    "--tmp-dir",
+    "--max-jobs",
+    "--ref-fa",
+    "--ref-gtf",
+    "--ref-name",
+    "--gtf-ver",
+    "--small-genome",
+}
 
 
 def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
-    """Resolve CLI paths before changing launch directory; convert FASTQ lists to CSV."""
+    """Translate legacy flags and FASTQ lists; resolve paths before changing directory."""
     schema = json.loads((base / "nextflow_schema.json").read_text())
     path_options = {"-c", "-config", "-params-file", "-work-dir", "-w"}
     for group in schema["$defs"].values():
@@ -27,6 +44,9 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
     while index < len(args):
         token = args[index]
         option, equals, value = token.partition("=")
+        if option in LEGACY_PIPELINE_OPTIONS:
+            option = "--" + option[2:].replace("-", "_")
+            token = f"{option}{equals}{value}"
         if option == "--input":
             inputs = [value] if equals else []
             index += 1
@@ -45,7 +65,7 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
                     matches = sorted(glob.glob(os.path.expanduser(pattern)))
                     if not matches:
                         raise click.BadParameter(f"No FASTQ files match: {pattern}")
-                    files.extend(Path(match).resolve() for match in matches)
+                    files.extend(Path(match).absolute() for match in matches)
                 samplesheet = output / "log" / "launcher_samplesheet.csv"
                 write_samplesheet(files, samplesheet)
             result.extend(["--input", str(samplesheet)])
@@ -142,11 +162,15 @@ def import_genome(source: Path, output: Path) -> Path:
 
 
 def write_samplesheet(files: list[Path], destination: Path) -> None:
-    """Group legacy sample.R1/R2.fastq.gz files, rejecting duplicate or missing mates."""
+    """Normalize legacy FASTQ names and group mates without renaming the input files."""
     samples = {}
     seen = set()
     for fastq in files:
-        match = re.fullmatch(r"(.+)\.R([12])\.(?:fastq|fq)\.gz", fastq.name)
+        try:
+            name = rename(fastq.name)
+        except NameError as error:
+            raise click.BadParameter(str(error)) from error
+        match = re.fullmatch(r"(.+)\.R([12])\.fastq\.gz", name)
         if not fastq.is_file() or not match:
             raise click.BadParameter(
                 f"Expected an existing sample.R1.fastq.gz or sample.R2.fastq.gz: {fastq}"
@@ -158,7 +182,7 @@ def write_samplesheet(files: list[Path], destination: Path) -> None:
         reads = samples.setdefault(sample, {})
         if mate in reads:
             raise click.BadParameter(f"Multiple R{mate} files for sample {sample}")
-        reads[mate] = str(fastq)
+        reads[mate] = str(fastq.resolve())
     if not samples:
         raise click.BadParameter("No FASTQ inputs provided.")
     paired = any("2" in reads for reads in samples.values())

@@ -38,6 +38,9 @@ nextflow_workflow {
 
                     if (mode == 'portable') {
                         fastq_screen_db_dir = "${outputDir}/fastq_screen_db"
+                        shared_resources = "${outputDir}/shared"
+                        site_kraken2_db_dir = "${outputDir}/unused-site-database"
+                        new File("${shared_resources}/20180907_standard_kraken2").mkdirs()
                         databasePrefixes.each { prefix ->
                             indexParts.each { part ->
                                 def index = new File("${outputDir}/${prefix}.${part}.bt2").toPath()
@@ -60,6 +63,9 @@ nextflow_workflow {
 
             then {
                 assert workflow.success
+                if (mode == 'portable') {
+                    assert path(workflow.out.kraken2_db_dir[0]).fileName.toString() == '20180907_standard_kraken2'
+                }
                 def resolvedPrefixes = [fqscreen_1_txt: 'fastq_screen_p1.conf', fqscreen_2_txt: 'fastq_screen_p2.conf'].collectMany { channel, configName ->
                     def reports = workflow.out[channel]
                     assert reports.size() == 1

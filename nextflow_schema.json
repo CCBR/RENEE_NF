@@ -34,7 +34,7 @@
                 "small_genome": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Compatibility flag: STAR already chooses a genome-size-dependent genomeSAindexNbases for all custom references, including small genomes."
+                    "description": "During a reference build, scale STAR genomeSAindexNbases to the genome size instead of using 14."
                 },
                 "shared_resources": {
                     "type": "string",
@@ -57,11 +57,12 @@
                 "max_jobs": {
                     "type": "integer",
                     "minimum": 1,
-                    "description": "Maximum tasks queued by the executor."
+                    "description": "Maximum tasks queued by the executor. The SLURM default is 10 on student and 100 otherwise."
                 },
                 "threads": {
                     "type": "integer",
                     "minimum": 1,
+                    "default": 2,
                     "description": "Total local executor CPUs and per-task CPU cap."
                 },
                 "tmp_dir": {
@@ -73,6 +74,11 @@
                     "type": "string",
                     "format": "directory-path",
                     "description": "Nextflow Singularity/Apptainer image cache directory."
+                },
+                "site_kraken2_db_dir": {
+                    "type": "string",
+                    "hidden": true,
+                    "description": "Site profile's fallback Kraken2 database directory."
                 }
             }
         },
