@@ -8,6 +8,8 @@
 - Add a standalone `apptainer` profile that can pull uncached images on Nextflow 25.10.0 and forwards proxy and SLURM environment variables into containers. (#112, @kelly-sovacool)
 - Preserve explicit `singularity` selection on Biowulf and reuse the shared CCBR image library with either container engine. (#112, @kelly-sovacool)
 - Forward the configured proxy, SLURM, and other listed environment variables into containers when using the `singularity` profile. (#112, @kelly-sovacool)
+- Reject unrecognized pipeline parameters so legacy spellings like `--small-rna` cannot run with unintended settings. (#67, @kelly-sovacool)
+- Port the legacy RENEE user guide to the Quarto site and expand the Snakemake-to-Nextflow migration guide. (#67, @kelly-sovacool)
 
 ## RENEE 3.0.0-alpha.1
 

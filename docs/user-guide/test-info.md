@@ -1,76 +1,44 @@
 ---
-pagetitle: Running Test Data
-aliases: [test-info/]
+title: Try RENEE with test data
+aliases:
+  - /user-guide/test-info/index.html
 ---
 
-This should walk the user through the steps of running the pipeline using test data
+This example uses four subsampled paired-end libraries (two `WT` and two `KO`)
+and the prebuilt `hg38_36` reference. The reads are for learning the workflow,
+not for drawing biological conclusions.
 
-# 5. Pipeline Tutorial
+## 1. Set up a test run on Biowulf
 
-Welcome to the CARLISLE Pipeline Tutorial!
+Follow [Getting started](getting-started.md) to start an interactive session and
+load RENEE 3. Then copy the bundled Biowulf samplesheet into a new run directory
+by initializing it:
 
-## 5.1 Getting Started
-
-Review the information on the [Getting Started](https://ccbr.github.io/CARLISLE/user-guide/getting-started/) for a complete overview the pipeline. The tutorial below will use test data available on NIH Biowulf HPC only. All example code will assume you are running v1.0 of the pipeline, using test data available on GitHub.
-
-A. Change working directory to the CARLISLE repository
-
-B. Initialize Pipeline
-
-```
-bash ./path/to/dir/carlisle --runmode=init --workdir=/path/to/output/dir
+```bash
+renee init --output "/data/$USER/renee-test"
 ```
 
-## 5.2 About the test data
+The file `assets/samplesheet_biowulf.csv` in that directory points to shared
+Biowulf test FASTQs. On other systems, use the bundled `assets/samplesheet.csv`
+with a reference and QC databases accessible at your site; the Biowulf CSV's
+absolute FASTQ paths will not work there.
 
-This test data consists of sub-sampled inputs, consisting of two pairs of two replicate samples and one control. The reference to be used is hg38.
+## 2. Preview and submit
 
-## 5.3 Submit the test data
+```bash
+renee run --input "/data/$USER/renee-test/assets/samplesheet_biowulf.csv" \
+    --genome hg38_36 --output "/data/$USER/renee-test" --dry-run
 
-Test data is included in the .test directory as well as the config directory.
-
-A Run the test command to prepare the data, perform a dry-run and submit to the cluster
-
-```
-bash ./path/to/dir/carlisle --runmode=testrun --workdir=/path/to/output/dir
-
-```
-
-- An expected output for the `testrun` is as follows:
-
-```
-Job stats:
-job                              count    min threads    max threads
------------------------------  -------  -------------  -------------
-DESeq                                  24              1              1
-align                                   9             56             56
-alignstats                              9              2              2
-all                                     1              1              1
-bam2bg                                  9              4              4
-create_contrast_data_files             24              1              1
-create_contrast_peakcaller_files       12              1              1
-create_reference                        1             32             32
-create_replicate_sample_table           1              1              1
-diffbb                                 24              1              1
-filter                                 18              2              2
-findMotif                              96              6              6
-gather_alignstats                       1              1              1
-go_enrichment                          12              1              1
-gopeaks_broad                          16              2              2
-gopeaks_narrow                         16              2              2
-macs2_broad                            16              2              2
-macs2_narrow                           16              2              2
-make_counts_matrix                     24              1              1
-multiqc                                 2              1              1
-qc_fastqc                               9              1              1
-rose                                   96              2              2
-seacr_relaxed                          16              2              2
-seacr_stringent                        16              2              2
-spikein_assessment                      1              1              1
-trim                                    9             56             56
-total                                 478              1             56
+renee run --input "/data/$USER/renee-test/assets/samplesheet_biowulf.csv" \
+    --genome hg38_36 --output "/data/$USER/renee-test" --mode slurm --wait
 ```
 
-## 5.4 Review outputs
+The first command previews the workflow; it does not run the analysis.
+The second submits it and waits for the SLURM driver to finish. If it fails,
+see [Troubleshooting](troubleshooting.md).
 
-Review the expected outputs on the [Output](https://ccbr.github.io/CARLISLE/user-guide/output/) page. If there are errors, review and performing stesp described on the [Troubleshooting](https://ccbr.github.io/CARLISLE/user-guide/troubleshooting/) page as needed.
+## 3. Find the results
+
+Look in `/data/$USER/renee-test/results/Reports/` for the HTML QC reports and
+`results/DEG_ALL/` under the same run directory for expression tables. See
+[Expected output](output.md) to learn what the files mean.

@@ -1,0 +1,86 @@
+---
+title: General questions
+aliases:
+  - /general-questions/index.html
+---
+
+If you are experiencing an issue, please read through this list first before
+contacting our team.
+
+We have compiled this FAQ from the most common questions. If you have a question
+that is not on this page, please feel free to
+[reach out to our team](#additional-support). For problems with a run, see
+[Troubleshooting](user-guide/troubleshooting.md).
+
+## Getting started
+
+**Q. I have never used the command line or a cluster. Where do I start?**
+
+**A.** Follow [Getting started](user-guide/getting-started.md) step by step; it
+shows every command you need to type. If you prefer not to type commands, you can
+use the [graphical interface](user-guide/gui.qmd) for most analyses. Biowulf also
+offers [training and online classes](https://hpc.nih.gov/training/) on using the
+cluster.
+
+**Q. I used RENEE 2 before. What do I need to change?**
+
+**A.** For most people, very little. Load the latest module
+(`module load ccbrpipeliner/9`), write pipeline options with underscores instead
+of hyphens (`--small_rna` instead of `--small-rna`), and use a **new output
+directory**. Your results are now in the `results/` folder of the output
+directory. See [Migrating from Snakemake RENEE](snakemake-backward-compatibility.md)
+for details.
+
+**Q. Do I have to rerun my old RENEE 2 projects?**
+
+**A.** No. Results from RENEE 2 are still valid. However, if you add new samples
+to an old project, process all of the samples with the same RENEE version and
+reference genome so that they can be compared fairly.
+
+**Q. Which reference genome should I use?**
+
+**A.** Use the same assembly as any other data you want to compare with, and
+usually the newest annotation available for it. See
+[Reference genomes](resources.qmd#reference-genomes).
+
+**Q. Does RENEE find differentially expressed genes?**
+
+**A.** No. RENEE stops at the counts table
+(`results/DEG_ALL/RSEM.genes.expected_count.all_samples.txt`) and quality-control
+reports. Use the counts table as the input for differential expression analysis,
+for example on [NIDAP](user-guide/run.md#analysis-options) or with an R package
+such as DESeq2, edgeR, or limma-voom. See [Expected output](user-guide/output.md).
+
+## Contribute
+
+**Q. I would like to contribute to RENEE. How do I get involved?**
+
+**A.** There are several ways you can get involved with the project.
+
+If you have added new features or made changes, please consider contributing them
+back to the original repository:
+
+1. [Fork](https://help.github.com/en/articles/fork-a-repo) the original repo to a
+   personal or org account.
+2. [Clone](https://help.github.com/en/articles/cloning-a-repository) the fork to
+   your local filesystem.
+3. Copy the modified files to the cloned fork.
+4. Commit and push your changes to your fork.
+5. Create a [pull request](https://help.github.com/en/articles/creating-a-pull-request)
+   to this repository.
+
+See [How to contribute](contributing.md) for the full developer guide. If you
+would like to create or tackle an issue, please reference our
+[issue tracker](https://github.com/CCBR/RENEE_NF/issues) on GitHub.
+
+Also, feel free to like or ⭐ the project on
+[GitHub](https://github.com/CCBR/RENEE_NF)!
+
+## Additional support {#additional-support}
+
+**Q. I have a few questions about the pipeline. How can I reach you?**
+
+**A.** For general questions and/or support, please feel free to
+[open an issue](https://github.com/CCBR/RENEE_NF/issues) on GitHub or send an
+email to [CCBR](mailto:CCBR_Pipeliner@mail.nih.gov). Please do not post patient
+identifiers or other sensitive information in a public issue.
