@@ -84,9 +84,8 @@ nextflow = ">=25.10.0,<26"
 
 [tool.pixi.environments]
 default = { solve-group = "default" }
-dev = { features = ["dev"], solve-group = "default" }
+dev = { features = ["dev", "test"], solve-group = "default" }
 docs = { features = ["docs"], no-default-feature = true }
-test = { features = ["test"], solve-group = "default" }
 
 [tool.pixi.tasks]
 
