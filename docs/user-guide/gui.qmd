@@ -131,7 +131,7 @@ After all the information is filled out, press **Submit**.
 
 An email notification will be sent out when the pipeline starts and ends. Closing
 the GUI does **not** cancel a submitted run. To check on it, see
-[how to check job status](troubleshooting.qmd#job-status). When it finishes, see
+[how to check job status](monitoring-runs.qmd). When it finishes, see
 [Expected output](output.qmd).
 
 The **Documentation** button copies the address of this website to your

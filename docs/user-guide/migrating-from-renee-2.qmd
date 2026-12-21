@@ -2,6 +2,7 @@
 title: Migrating from RENEE 2
 aliases:
   - /snakemake-backward-compatibility/index.html
+  - /snakemake-backward-compatibility.html
 ---
 
 RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake.
@@ -24,8 +25,8 @@ across versions.
 | Restart after fixing the error; unlock stale Snakemake state when needed. | Rerun after fixing the error. RENEE uses `-resume` by default; keep `.nextflow/` and the task work directory. No manual unlock is normally needed. |
 | Most pipeline flags use hyphens, e.g. `--small-rna`.                      | Pipeline flags use underscores, e.g. `--small_rna`. Launcher options such as `--dry-run` retain their spelling.                                    |
 
-See [Troubleshooting](user-guide/troubleshooting.qmd) for a step-by-step guide and
-[Expected output](user-guide/output.qmd) before updating any scripts that read
+See [Troubleshooting](../help/troubleshooting.qmd) for a step-by-step guide and
+[Expected output](output.qmd) before updating any scripts that read
 result paths.
 
 ## Rules, processes, and tasks
@@ -85,7 +86,29 @@ cat .command.err   # full error message
 cat .command.sh    # the command that was run
 ```
 
-See [Troubleshooting](user-guide/troubleshooting.qmd#q-failed) for more help.
+See [Troubleshooting](../help/troubleshooting.qmd#q-failed) for more help.
+
+## RENEE 2 error messages {#renee-2-errors}
+
+If you see either of these errors, you are probably still running RENEE 2.
+
+### `Error: Directory cannot be locked. ...`
+
+This error came from Snakemake, which was used by RENEE 2. RENEE 3 does
+not lock output directories in this way, and you do not need to run
+`renee unlock` (see [renee unlock](../cli/unlock.qmd)). If you see this message, you are
+probably still using RENEE 2. Check your version with `renee --version`, and load
+the latest version with `module load ccbrpipeliner/9` on Biowulf.
+
+### `MissingInputException in line ...`
+
+This error also came from Snakemake (RENEE 2), usually after a run was
+stopped abruptly, and was fixed by renaming the hidden `.snakemake/` folder.
+In RENEE 3 this is not needed, and you should **not** rename or delete the
+hidden `.nextflow/` folder if you want to resume a run.
+
+Note that an output directory created by RENEE 2 cannot be resumed by RENEE 3.
+Use a new `--output` directory when you switch to RENEE 3.
 
 ## Parameter names: kebab-case to snake_case
 
@@ -333,4 +356,4 @@ guaranteed merely because the JSON can be imported. A generated Nextflow
   submission is not confirmation that the workflow completed successfully.
 
 For all current pipeline parameters, see the
-[parameter reference](user-guide/params.qmd) and `nextflow_schema.json`.
+[parameter reference](params.qmd) and `nextflow_schema.json`.

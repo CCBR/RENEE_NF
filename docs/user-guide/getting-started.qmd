@@ -37,7 +37,7 @@ RENEE 3 runs on Nextflow instead of Snakemake. The `renee` command is the same,
 but pipeline options now use underscores instead of hyphens (for example,
 `--star_2_pass_basic` instead of `--star-2-pass-basic`) and you will find logs
 and results in different places. See
-[Migrating from Snakemake](../snakemake-backward-compatibility.qmd) for a
+[Migrating from RENEE 2](migrating-from-renee-2.qmd) for a
 side-by-side comparison.
 :::
 
@@ -90,97 +90,10 @@ RENEE 3 (Nextflow) is available in `ccbrpipeliner` release 9 and later. If
 `renee --version` reports version 2, you are using the older Snakemake release;
 see the [legacy documentation](https://ccbr.github.io/RENEE/)._
 
-### 2.4 Other systems {#other-systems}
+On FRCE, use the same steps after connecting to FRCE. For another cluster or
+workstation, see [Other environments](other-environments.qmd){#other-systems}.
 
-On FRCE, use the same steps after connecting to FRCE. On any other cluster or
-workstation, ask your system administrator which modules provide the following,
-or install them yourself:
-
-- [Nextflow](https://www.nextflow.io/docs/latest/install.html) 25.10 or later
-- A container engine: Singularity/Apptainer (most clusters) or Docker
-- Python 3.11 or later, for the `renee` command
-
-Install the `renee` command in its own Python environment, not in your
-system Python:
-
-```bash
-python3 -m venv ~/renee-env
-source ~/renee-env/bin/activate
-python -m pip install git+https://github.com/CCBR/RENEE_NF
-renee --version
-```
-
-For reproducibility, append `@TAG` to the installation URL, replacing `TAG`
-with a specific [release](https://github.com/CCBR/RENEE_NF/releases), for
-example `git+https://github.com/CCBR/RENEE_NF@v3.0.0`.
-
-Outside of Biowulf and FRCE, there are no prebuilt references, so you will
-need to [build reference files](#building-reference-files) and
-[download the shared screening databases](../cli/build.qmd#shared-resources) once
-before running your samples.
-
-## 3. Building reference files {#building-reference-files}
-
-A **reference** combines a genome sequence (FASTA) with a matching gene
-annotation (GTF) that tells RENEE where genes and transcripts are located.
-On Biowulf and FRCE, RENEE comes with many prebuilt references. Check
-[this list](genomes.qmd#reference-genomes) first, and only build your own if
-your **genome + annotation combination** is not available. If you think your
-combination would benefit other RENEE users, please request it by
-[opening an issue on GitHub](https://github.com/CCBR/RENEE_NF/issues).
-
-In this example, we build reference files from [GENCODE](https://www.gencodegenes.org/).
-We recommend downloading the `PRI` genome FASTA file and annotation, which
-contain the primary chromosomes and scaffolds. We **do not** recommend
-downloading the `CHR` reference files.
-
-### 3.1 Download references from GENCODE
-
-```bash
-# Build Step 0.) Please do not run RENEE on the head node!
-# Grab an interactive node first (see above), then
-# move to a directory where you have plenty of space
-cd /data/$USER
-
-# Build Step 1.) Download the PRI genome FASTA file for GRCh38
-wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/GRCh38.primary_assembly.genome.fa.gz
-gzip -d GRCh38.primary_assembly.genome.fa.gz
-
-# Build Step 2.) Download the PRI release 36 annotation
-wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.primary_assembly.annotation.gtf.gz
-gzip -d gencode.v36.primary_assembly.annotation.gtf.gz
-```
-
-### 3.2 Run build pipeline
-
-```bash
-# Build Step 3.) Load dependencies
-module purge
-module load ccbrpipeliner/9
-
-# Build Step 4.) Dry-run the build pipeline
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
-    --output /data/$USER/hg38_36 \
-    --dry-run
-
-# Build Step 5.) Submit the build pipeline to the cluster
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
-    --output /data/$USER/hg38_36 \
-    --mode slurm
-```
-
-You will receive an email when the build job starts and ends. When it finishes,
-the new reference is described by
-`/data/$USER/hg38_36/results/genome/hg38_36.config`. Pass that file to
-`--genome` when you run RENEE. See [`renee build`](../cli/build.qmd) for all options.
-
-## 4. Running RENEE
+## 3. Running RENEE {#4-running-renee}
 
 Before running your own data, we recommend running the small
 [test dataset](test-data.qmd) once to make sure everything works. To analyze your
@@ -188,7 +101,10 @@ own samples, first [prepare your files](preparing-files.qmd): you will need a
 **samplesheet**, a small spreadsheet (CSV file) that lists each sample and the
 location of its FASTQ files.
 
-### 4.1 Dry-run pipeline
+If your genome and annotation are not available as a preset, see
+[Custom reference genomes](genomes.qmd#build-a-custom-reference){#building-reference-files}.
+
+### 3.1 Dry-run pipeline {#41-dry-run-pipeline}
 
 Dry-run the pipeline before submitting it. A dry run checks your inputs and
 shows which steps will run, without running any analysis. For a new dataset,
@@ -209,7 +125,7 @@ module load ccbrpipeliner/9
 renee init --output /data/$USER/my_rnaseq_project
 
 # Run Step 3.) Dry-run the pipeline with your samplesheet
-# and a prebuilt reference genome (or the .config file built above)
+# and a prebuilt reference genome
 renee run \
     --input samplesheet.csv \
     --output /data/$USER/my_rnaseq_project \
@@ -218,7 +134,7 @@ renee run \
     --dry-run
 ```
 
-### 4.2 Run pipeline
+### 3.2 Run pipeline {#42-run-pipeline}
 
 Start the pipeline by submitting it to the cluster. It is the same command as
 above, without `--dry-run`.
@@ -234,11 +150,11 @@ renee run \
 
 RENEE prints a SLURM **job ID** and you will receive an email when the pipeline
 starts and ends. You can close your terminal; the pipeline keeps running on the
-cluster. See [Troubleshooting](troubleshooting.qmd#job-status) to check on your
+cluster. See [Monitoring runs](monitoring-runs.qmd) to check on your
 run, and [Expected output](output.qmd) to explore your results, starting with
 the QC reports.
 
-### 4.3 Set pipeline parameters
+### 3.3 Set pipeline parameters {#43-set-pipeline-parameters}
 
 Pipeline parameters control the analysis. In the examples above, `--input`
 selects the samplesheet and `--genome` selects the reference. Parameter names

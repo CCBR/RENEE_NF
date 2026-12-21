@@ -1,0 +1,18 @@
+RNA-sequencing (_RNA-seq_) has a wide variety of applications. This popular
+transcriptome profiling technique can be used to quantify gene and isoform
+expression, detect alternative splicing events, predict gene fusions, call
+variants and much more.
+
+**RENEE** is a comprehensive, open-source RNA-seq pipeline that relies on
+technologies like [Docker](https://www.docker.com/) and
+[Singularity (now called Apptainer)](https://apptainer.org/docs/) to maintain the
+highest level of reproducibility. The pipeline consists of a series of data
+processing and quality-control steps orchestrated by
+[Nextflow](https://www.nextflow.io/), a flexible and scalable workflow management
+system, to submit jobs to a cluster or run them on a single computer.
+
+**In short:** you give RENEE your FASTQ files and choose a reference genome.
+RENEE checks the quality of your data, aligns the reads to the genome, and counts
+how many reads come from each gene and transcript. You get a counts table that
+is ready for differential expression analysis, together with quality-control
+reports.

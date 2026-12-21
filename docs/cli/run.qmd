@@ -26,7 +26,7 @@ Pipeline options now use **underscores** instead of hyphens (for example
 `--star_2_pass_basic`, `--small_rna`, `--shared_resources`, `--sif_cache`,
 `--tmp_dir`). Options that belong to the `renee` launcher itself, such as
 `--output`, `--mode`, and `--dry-run`, keep their original spelling. See
-[Migrating from Snakemake](../snakemake-backward-compatibility.qmd#complete-option-mapping)
+[Migrating from RENEE 2](../user-guide/migrating-from-renee-2.qmd#complete-option-mapping)
 for the complete list.
 :::
 
@@ -431,8 +431,9 @@ The same commands work on FRCE.
 
 ### 3.2 Generic SLURM cluster
 
-Running the pipeline outside of Biowulf and FRCE is easy; however, there are a
-few extra steps you must take first. Before getting started, you will need to
+If you are running outside Biowulf and FRCE, see
+[Other environments](../user-guide/other-environments.qmd) for installation.
+Before getting started, you will need to
 [build](build.qmd) reference files for the pipeline. When running the build for
 the first time, also download the [shared resources](build.qmd#shared-resources)
 (the Kraken2, FastQ Screen, and Arriba databases); provide that path to
@@ -494,7 +495,7 @@ renee run --input samplesheet.csv \
 ## 4. After you submit
 
 - **Check progress:** see
-  [Troubleshooting](../user-guide/troubleshooting.qmd#job-status).
+  [Monitoring runs](../user-guide/monitoring-runs.qmd).
 - **Find your results:** see
   [Expected output](../user-guide/output.qmd). Results are in
   `results/` inside your `--output` directory.

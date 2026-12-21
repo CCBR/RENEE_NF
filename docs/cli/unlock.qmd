@@ -61,10 +61,10 @@ options are shown in square brackets.
 
 1. **Make sure the previous run is no longer running.** Do NOT start a second
    run in the same output directory while the first is still running. See
-   [how to check the status of your run](../user-guide/troubleshooting.qmd#job-status), and
-   [how to cancel it](../user-guide/troubleshooting.qmd#cancel) if needed.
+   [how to check the status of your run](../user-guide/monitoring-runs.qmd#job-status), and
+   [how to cancel it](../user-guide/monitoring-runs.qmd#cancel) if needed.
 2. **Find and fix the cause** of the failure. See
-   [Troubleshooting](../user-guide/troubleshooting.qmd#job-errors).
+   [Troubleshooting](../help/troubleshooting.qmd#job-errors).
 3. **Run the same command again**, with the same `--output`:
 
    ```bash
@@ -87,6 +87,6 @@ directory.
 
 If you see an error such as `Unable to acquire lock on session` and you are sure
 no RENEE run is still active in that directory, wait a few minutes and try again.
-If the error persists, [contact us](../general-questions.qmd#additional-support)
+If the error persists, [contact us](../help/getting-help.qmd)
 or your cluster's support team; do not delete the `.nextflow/` folder if you want
 to resume.

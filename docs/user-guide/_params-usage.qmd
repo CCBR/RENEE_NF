@@ -44,4 +44,4 @@ FASTQ list or import a legacy `.json` genome reference, use `--input` or
 resources. For site-specific scheduler settings or a per-process override,
 pass a Nextflow config with `-c my-site.config`. See
 [Nextflow configuration](https://www.nextflow.io/docs/latest/config.html) and
-[Troubleshooting](troubleshooting.qmd) before adjusting a failed task.
+[Troubleshooting](../help/troubleshooting.qmd) before adjusting a failed task.

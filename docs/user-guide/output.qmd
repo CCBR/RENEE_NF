@@ -188,7 +188,7 @@ pipeline_info/
 The log of the main pipeline job is **not** in `results/`. It is in the `log/`
 folder of the output directory (`log/slurm_JOBID.log`), next to the detailed
 `.nextflow.log`. These are the files to check if the pipeline fails; see
-[Troubleshooting](troubleshooting.qmd#which-log-should-i-open).
+[Troubleshooting](../help/troubleshooting.qmd#which-log-should-i-open).
 
 ### 8. `preseq`
 

@@ -4,7 +4,7 @@ aliases: [genomes/]
 jupyter: python3
 ---
 
-# Reference genomes
+# Reference genomes {#genomes}
 
 {{< include _genome-list.qmd >}}
 
@@ -79,9 +79,70 @@ directory. Newer annotation versions may be available upon request; contact
 [CCBR_Pipeliner@mail.nih.gov](mailto:CCBR_Pipeliner@mail.nih.gov).
 See [References](../theory.qmd#references) for the GENCODE citation.
 
-## Build a custom reference
+## Custom reference genomes {#build-a-custom-reference}
 
-If you do not have access to Biowulf or FRCE, or need an unavailable genome or
-annotation, build it with [`renee build`](../cli/build.qmd). See
-[Preparing input files](preparing-files.qmd) for pipeline inputs and
-[Parameters](params.qmd) for the `--genome` option.
+A **reference** combines a genome sequence (FASTA) with a matching gene
+annotation (GTF). On Biowulf and FRCE, check the
+[prebuilt references](#reference-genomes) first. You only need to build a custom
+reference if your genome and annotation combination is unavailable. If it would
+benefit other RENEE users, consider
+[requesting it on GitHub](https://github.com/CCBR/RENEE_NF/issues).
+
+### Download the genome and annotation
+
+This example shows how to build a reference from
+[GENCODE](https://www.gencodegenes.org/) on a Slurm cluster. GRCh38 with
+GENCODE release 36 is already available on Biowulf as `hg38_36`; use the
+example as a model for a combination that is not available. Choose the `PRI`
+genome FASTA and matching annotation, which contain the primary chromosomes
+and scaffolds, rather than the `CHR` files.
+
+On Biowulf, [start an interactive session](getting-started.qmd#22-grab-an-interactive-node)
+and move to a directory with enough space before building:
+
+```bash
+cd /data/$USER
+
+wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/GRCh38.primary_assembly.genome.fa.gz
+gzip -d GRCh38.primary_assembly.genome.fa.gz
+
+wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.primary_assembly.annotation.gtf.gz
+gzip -d gencode.v36.primary_assembly.annotation.gtf.gz
+```
+
+### Build the reference
+
+Load RENEE as described in [Getting started](getting-started.qmd). Preview the
+build, then submit it:
+
+```bash
+renee build --ref_fa GRCh38.primary_assembly.genome.fa \
+    --ref_name hg38 \
+    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf_ver 36 \
+    --output /data/$USER/hg38_36 \
+    --dry-run
+
+renee build --ref_fa GRCh38.primary_assembly.genome.fa \
+    --ref_name hg38 \
+    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf_ver 36 \
+    --output /data/$USER/hg38_36 \
+    --mode slurm
+```
+
+See [`renee build`](../cli/build.qmd) for options and examples for other systems.
+
+### Use the custom reference
+
+When the build finishes, pass the path to the generated `.config` file to
+`--genome` instead of a preset name:
+
+```bash
+renee run --input samplesheet.csv \
+    --genome /data/$USER/hg38_36/results/genome/hg38_36.config \
+    --output /data/$USER/my_rnaseq_project \
+    --mode slurm --dry-run
+```
+
+See [`renee run`](../cli/run.qmd) for additional options.

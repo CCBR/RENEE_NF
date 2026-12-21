@@ -35,7 +35,7 @@ renee run --input "/data/$USER/renee-test/assets/samplesheet_biowulf.csv" \
 
 The first command previews the workflow; it does not run the analysis.
 The second submits it and waits for the SLURM driver to finish. If it fails,
-see [Troubleshooting](troubleshooting.qmd).
+see [Troubleshooting](../help/troubleshooting.qmd).
 
 ## 3. Find the results
 

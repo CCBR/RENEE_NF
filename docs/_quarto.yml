@@ -34,7 +34,9 @@ website:
           - href: user-guide/genomes.qmd
             text: Reference genomes
           - href: user-guide/output.qmd
+          - href: user-guide/monitoring-runs.qmd
           - href: user-guide/gui.qmd
+          - href: user-guide/migrating-from-renee-2.qmd
       - section: CLI reference
         contents:
           - href: cli/index.qmd
@@ -44,11 +46,11 @@ website:
           - href: cli/build.qmd
           - href: cli/cache.qmd
           - href: cli/unlock.qmd
-      - section: FAQ
+      - section: Help
         contents:
-          - href: general-questions.qmd
-          - href: user-guide/troubleshooting.qmd
-          - href: snakemake-backward-compatibility.qmd
+          - href: help/faq.qmd
+          - href: help/troubleshooting.qmd
+          - href: help/getting-help.qmd
       - section: About
         contents:
           - href: citation.qmd
