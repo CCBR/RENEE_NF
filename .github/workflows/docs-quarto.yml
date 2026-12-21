@@ -77,53 +77,10 @@ jobs:
           activate-environment: docs
       # deploy-version sets up its own Python, so point Quarto at the pixi environment.
       - run: echo "QUARTO_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
-      - name: Render Quarto and resolve the version
-        id: render-docs
-        uses: CCBR/quarto-version-selector/.github/actions/deploy-version@v1.0.0
+      - uses: CCBR/quarto-version-selector/.github/actions/deploy-version@v1.0.0
         env:
           GH_TOKEN: ${{ github.token }} # contributors page queries the GitHub API
         with:
           github-token: ${{ github.token }}
           version-selector-version: v1.0.0
           path: docs
-          # Publish the Nextflow docs and legacy redirects in the same Pages build.
-          dry-run: "true"
-      - name: Deploy Nextflow docs and legacy redirects
-        shell: bash
-        env:
-          VERSION: ${{ steps.render-docs.outputs.version }}
-          ALIAS: ${{ steps.render-docs.outputs.alias }}
-        run: |
-          args=(--version "$VERSION" --site-dir docs/_site)
-          if [[ -n "$ALIAS" ]]; then
-            args+=(--alias "$ALIAS")
-          fi
-          if [[ "$ALIAS" == latest ]]; then
-            args+=(--set-default latest)
-          fi
-          quarto-version-selector deploy "${args[@]}"
-
-          redirect_dir="$(mktemp -d)"
-          trap 'rm -f -- "$redirect_dir/index.html"; rmdir -- "$redirect_dir"' EXIT
-          # These are the version series published by the Snakemake docs site.
-          for legacy in 2.5 2.6 2.7; do
-            url="https://ccbr.github.io/RENEE/$legacy/"
-            cat > "$redirect_dir/index.html" <<EOF
-          <!doctype html>
-          <html lang="en">
-          <head>
-            <meta charset="utf-8">
-            <title>RENEE $legacy documentation</title>
-            <meta http-equiv="refresh" content="0; url=$url">
-            <link rel="canonical" href="$url">
-          </head>
-          <body><a href="$url">RENEE $legacy documentation</a></body>
-          </html>
-          EOF
-            quarto-version-selector deploy --version "$legacy" --title "$legacy (legacy)" --site-dir "$redirect_dir"
-          done
-          git push origin gh-pages
-      - name: Request GitHub Pages build
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
