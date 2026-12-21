@@ -69,4 +69,41 @@ nextflow_workflow {
         }
     }
 
+    test("decompresses custom FASTA and GTF before staging them") {
+        config "./nextflow.config"
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = Channel.value([])
+                """
+            }
+            params {
+                genome = null
+                genome_fasta = "${outputDir}/genome.fasta.gz"
+                genes_gtf = "${outputDir}/genome.gtf.gz"
+                rename_contigs = null
+
+                new File(outputDir.toString()).mkdirs()
+                new File(genome_fasta.toString()).withOutputStream { stream ->
+                    new java.util.zip.GZIPOutputStream(stream).withWriter("UTF-8") { writer ->
+                        writer.write(">chr1\nACGT\n")
+                    }
+                }
+                new File(genes_gtf.toString()).withOutputStream { stream ->
+                    new java.util.zip.GZIPOutputStream(stream).withWriter("UTF-8") { writer ->
+                        writer.write('chr1\ttest\texon\t1\t4\t.\t+\t.\tgene_id "gene"; transcript_id "tx";\n')
+                    }
+                }
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert file(workflow.out.fasta[0][1]).name == "genome.fasta"
+            assert file(workflow.out.genes_gtf[0][1]).name == "genome.gtf"
+        }
+    }
+
 }
