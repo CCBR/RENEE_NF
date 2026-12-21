@@ -1,5 +1,6 @@
 ## RENEE development version
 
+- Fix `CollectRnaSeqMetrics` failures when a STAR BAM contains contigs absent from the configured FASTA, as with `mm10_M25`. (#127, @kelly-sovacool)
 - Accept legacy hyphenated flags in `renee run` and `renee build`. (#125, @kelly-sovacool)
 - Accept RENEE 2 FASTQ naming conventions in `--input`, including lane-suffixed Illumina names. (#125, @kelly-sovacool)
 - Default to 2 local CPUs and a SLURM queue limit of 100 jobs. (#125, @kelly-sovacool)

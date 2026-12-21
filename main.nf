@@ -124,7 +124,6 @@ workflow {
                 PREPARE_GENOME.out.bed_ref,
                 PREPARE_GENOME.out.tin_ref,
                 PREPARE_GENOME.out.refflat,
-                PREPARE_GENOME.out.fasta,
                 PREPARE_GENOME.out.rrna_list,
                 PREPARE_GENOME.out.genes_gtf
             )

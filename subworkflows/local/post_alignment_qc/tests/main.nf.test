@@ -26,12 +26,8 @@ nextflow_workflow {
                 input[2] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/genes.ref.bed", checkIfExists: true))
                 input[3] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/transcripts.protein_coding_only.bed12", checkIfExists: true))
                 input[4] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/refFlat.txt", checkIfExists: true))
-                input[5] = Channel.value([
-                    [ id:'hg38_stub' ],
-                    file("${projectDir}/tests/test_data/hg38_stub/genome.fa", checkIfExists: true)
-                ])
-                input[6] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/hg38_stub.rRNA_interval_list", checkIfExists: true))
-                input[7] = Channel.value([
+                input[5] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/hg38_stub.rRNA_interval_list", checkIfExists: true))
+                input[6] = Channel.value([
                     [ id:'hg38_stub' ],
                     file("${projectDir}/tests/test_data/hg38_stub/genes.gtf", checkIfExists: true)
                 ])
@@ -78,12 +74,8 @@ nextflow_workflow {
                 input[2] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/genes.ref.bed", checkIfExists: true))
                 input[3] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/transcripts.protein_coding_only.bed12", checkIfExists: true))
                 input[4] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/refFlat.txt", checkIfExists: true))
-                input[5] = Channel.value([
-                    [ id:'hg38_stub' ],
-                    file("${projectDir}/tests/test_data/hg38_stub/genome.fa", checkIfExists: true)
-                ])
-                input[6] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/hg38_stub.rRNA_interval_list", checkIfExists: true))
-                input[7] = Channel.value([
+                input[5] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/hg38_stub.rRNA_interval_list", checkIfExists: true))
+                input[6] = Channel.value([
                     [ id:'hg38_stub' ],
                     file("${projectDir}/tests/test_data/hg38_stub/genes.gtf", checkIfExists: true)
                 ])
