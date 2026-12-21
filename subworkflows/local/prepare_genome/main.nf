@@ -3,6 +3,7 @@ include { RENAME_DELIM_CONTIGS } from "../../../modules/local/rename_delim_conti
 include { WRITE_GENOME_CONFIG  } from "../../../modules/local/write_genome_config/main.nf"
 
 include { STAR_GENOMEGENERATE } from "../../../modules/nf-core/star/genomegenerate/main.nf"
+include { GUNZIP as GUNZIP_FASTA; GUNZIP as GUNZIP_GTF } from "../../../modules/nf-core/gunzip/main.nf"
 
 // Custom-genome-build helpers -- port of RENEE (classic) workflow/rules/build.smk's
 // remaining rules, so a custom `--build` produces the same reference files a
@@ -29,12 +30,30 @@ workflow PREPARE_GENOME {
 
         ch_genome_conf = Channel.empty()
 
-        if (!params.genome_fasta && params.genome && params.genomes && params.genomes[ params.genome ]) {
+        def g = !params.genome_fasta && params.genome && params.genomes ? params.genomes[params.genome] : null
+        if (!g && !(params.genome_fasta && params.genes_gtf)) {
+            error """
+            Either specify a genome in `conf/genomes.conf`,
+            or specify both `--genome_fasta` and `--genes_gtf`
+            to build a custom STAR reference for bulk RNA-seq.
+            """
+        }
 
-            def g = params.genomes[ params.genome ]
+        def ref_meta = [id: g ? params.genome : 'reference']
+        def fasta_path = file(g ? g.fasta : params.genome_fasta, checkIfExists: true)
+        def gtf_path = file(g ? (params.star_gtf ?: g.genes_gtf) : params.genes_gtf, checkIfExists: true)
+        def fasta_file = Channel.value(tuple(ref_meta, fasta_path))
+        def gtf_file = Channel.value(tuple(ref_meta, gtf_path))
+        if (fasta_path.extension == 'gz') {
+            fasta_file = GUNZIP_FASTA(fasta_file).gunzip.first()
+        }
+        if (gtf_path.extension == 'gz') {
+            gtf_file = GUNZIP_GTF(gtf_file).gunzip.first()
+        }
 
-            ch_fasta     = Channel.value( [[id: params.genome], file( g.fasta, checkIfExists: true )] )
-            ch_genes_gtf = Channel.value( [[id: params.genome], file( (params.star_gtf ?: g.genes_gtf), checkIfExists: true )] )
+        if (g) {
+            ch_fasta     = fasta_file
+            ch_genes_gtf = gtf_file
             ch_gene_info = Channel.value( file( g.gene_info, checkIfExists: true ) )
 
             def star_index_path = params.star_index ?: g.star_index
@@ -69,11 +88,7 @@ workflow PREPARE_GENOME {
             // fusion channel will often be empty, but will terminate the process if not a value channel
             ch_fusion_known_fusions = g.fusion_known_fusions ? Channel.value( file( g.fusion_known_fusions, checkIfExists: true ) ) : Channel.value([])
 
-        } else if (params.genome_fasta && params.genes_gtf) {
-            // If no genome config is provided, fall back to user-specified FASTA and GTF files.
-            fasta_file = Channel.value( [[id: 'reference'], file( params.genome_fasta, checkIfExists: true )] )
-            gtf_file   = Channel.value( [[id: 'reference'], file( params.genes_gtf, checkIfExists: true )] )
-
+        } else {
             if (params.rename_contigs) {
 
                 contig_map = file( params.rename_contigs, checkIfExists: true )
@@ -224,13 +239,6 @@ workflow PREPARE_GENOME {
                 WRITE_GENOME_CONFIG.out.files
             )
 
-        } else {
-
-            error """
-            Either specify a genome in `conf/genomes.conf`,
-            or specify both `--genome_fasta` and `--genes_gtf`
-            to build a custom STAR reference for bulk RNA-seq.
-            """
         }
 
 
