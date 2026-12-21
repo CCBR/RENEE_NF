@@ -502,7 +502,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="at">--mode</span> slurm <span class="at">--star_2_pass_basic</span> <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>New working directories are initialized automatically. Existing configuration files are not overwritten by <code>run</code>. However, you’re encouraged to initialize the project directory explicitly with <code>renee init --output analysis</code> or <code>renee run --output analysis --runmode init</code>. Initialization only copies configuration; it does not save the other invocation parameters. Supply analysis parameters when running, or save them in a Nextflow params file and pass <code>-params-file params.yml</code>.</p>
-<p>Pipeline parameters use <strong>double dashes and underscores</strong>. Nextflow engine options use <strong>single dashes</strong>, such as <code>-profile</code>, <code>-resume</code>, <code>-params-file</code>, <code>-c</code>, and <code>-work-dir</code>. The RENEE launcher options retain their existing spelling, including <code>--output</code>, <code>--mode</code>, <code>--dry-run</code>, and <code>--wait</code>. The launcher passes additional Nextflow options through without flattening quoted arguments or discarding repeated configuration options.</p>
+<p>Native pipeline parameters use <strong>double dashes and underscores</strong>. The <code>renee run</code> and <code>renee build</code> launchers also accept the legacy hyphenated spellings in the tables below. Keep underscores in Nextflow config and params files and when invoking <code>nextflow run</code> directly. Nextflow engine options use <strong>single dashes</strong>, such as <code>-profile</code>, <code>-resume</code>, <code>-params-file</code>, <code>-c</code>, and <code>-work-dir</code>. The RENEE launcher options retain their existing spelling, including <code>--output</code>, <code>--mode</code>, <code>--dry-run</code>, and <code>--wait</code>. The launcher passes additional Nextflow options through without flattening quoted arguments or discarding repeated configuration options.</p>
+<p>Use launcher flags for <code>--time</code> and <code>--wait</code> when submitting the driver with SLURM. Select the partition with a profile: on Biowulf, <code>-profile student</code> submits the driver and tasks to the student partition, caps tasks at 8 hours and 32 CPUs, and limits the queue to 10 jobs. A Nextflow params file is read by the workflow, not by the launcher that submits the driver. Set <code>--max_jobs</code> and <code>--threads</code> on the command line or in a params file; a late <code>-c</code> override can be read after the executor settings have already been calculated.</p>
 </section>
 <section id="complete-option-mapping" class="level2">
 <h2 class="anchored" data-anchor-id="complete-option-mapping">Complete option mapping</h2>
@@ -629,12 +630,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>--shared-resources DIR</code></td>
 <td><code>--shared_resources DIR</code></td>
-<td>Shared database root, reusable across output directories; explicit per-tool database/config parameters take precedence.</td>
+<td>Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site’s default. An explicit <code>--kraken2_db_dir</code> takes precedence.</td>
 </tr>
 <tr class="even">
 <td><code>--singularity-cache DIR</code></td>
-<td>Same; <code>--singularity_cache</code> also accepted</td>
-<td>Private download cache. Sets <code>SINGULARITY_CACHEDIR</code> and <code>APPTAINER_CACHEDIR</code>; the directory must be owned by you.</td>
+<td>Removed; configure the engine environment</td>
+<td>Export <code>SINGULARITY_CACHEDIR</code> or <code>APPTAINER_CACHEDIR</code> for the container engine’s download cache. This does not change Nextflow’s image cache.</td>
 </tr>
 <tr class="odd">
 <td><code>--sif-cache DIR</code></td>
@@ -658,8 +659,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>--partition NAME</code></td>
-<td>Unchanged</td>
-<td>Applies to both the SLURM driver and tasks. Profile defaults apply when omitted.</td>
+<td><code>-profile student</code></td>
+<td>Removed. On Biowulf, <code>-profile student</code> sends tasks and the SLURM driver to the student partition with its limits. Use <code>-c</code> with <code>process.queue</code> for other partitions.</td>
 </tr>
 <tr class="even">
 <td><code>--time TIME</code></td>
@@ -669,12 +670,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>--max-jobs N</code></td>
 <td><code>--max_jobs N</code></td>
-<td>Positive integer executor queue size; no automatic Snakemake student-partition 10-job default.</td>
+<td>Positive integer SLURM executor queue size. Defaults to 100, or 10 with the <code>student</code> profile.</td>
 </tr>
 <tr class="even">
 <td><code>--threads N</code></td>
 <td>Unchanged</td>
-<td>Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. This replaces Snakemake’s local <code>--cores</code> budget. Nextflow profile defaults apply when omitted.</td>
+<td>Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. Defaults to 2, matching Snakemake’s local <code>--cores</code> budget.</td>
 </tr>
 <tr class="odd">
 <td>Not available</td>
@@ -698,12 +699,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="reference-building-build" class="level3">
 <h3 class="anchored" data-anchor-id="reference-building-build">Reference building (<code>build</code>)</h3>
-<p>All orchestration flags in the legacy <code>build</code> command remain available: <code>--output</code>, <code>--dry-run</code>, <code>--wait</code>, <code>--partition</code>, <code>--time</code>, <code>--singularity-cache</code>, plus underscore versions of <code>--sif-cache</code> and <code>--tmp-dir</code>. <code>--mode local</code> is additionally supported.</p>
+<p><code>build</code> supports <code>--output</code>, <code>--dry-run</code>, <code>--wait</code>, <code>--time</code>, <code>--sif-cache</code>, and <code>--tmp-dir</code>. <code>--mode local</code> is additionally supported. As with <code>run</code>, use the container engine’s environment variable instead of <code>--singularity-cache</code>.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 10%">
-<col style="width: 11%">
-<col style="width: 77%">
+<col style="width: 13%">
+<col style="width: 14%">
+<col style="width: 71%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -736,7 +737,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tr class="odd">
 <td><code>--small-genome</code></td>
 <td><code>--small_genome</code></td>
-<td>Accepted for compatibility, but no longer necessary: the nf-core STAR module automatically chooses a genome-size-dependent <code>genomeSAindexNbases</code> for every custom reference.</td>
+<td>Scale STAR’s <code>genomeSAindexNbases</code> to <code>min(14, int(log2(genome size)/2 - 1))</code>. A reference build without this flag uses 14.</td>
 </tr>
 <tr class="even">
 <td><code>--shared-resources DIR</code></td>
@@ -765,12 +766,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> samplesheet.csv <span class="at">--output</span> analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Use <code>renee cache</code> to prepare container images before a run. RENEE reuses shared images when available and saves downloads to your cluster’s default cache: <code>/data/$USER/nxf_singularity_cache</code> on Biowulf or <code>/scratch/cluster_scratch/$USER/nxf_singularity_cache</code> on FRCE. To use a different directory, set <code>--sif-cache DIR</code> and pass the same directory to <code>renee run</code>. Use <code>--dry-run</code> to list the images without downloading them.</p>
 <p><code>cache</code> also accepts <code>--sif_cache</code> and <code>--dry_run</code>.</p>
+<p>The container engine’s download cache is separate from Nextflow’s cache of finished images. To change the engine’s cache, export <code>SINGULARITY_CACHEDIR</code> for Singularity or <code>APPTAINER_CACHEDIR</code> for Apptainer before launching RENEE. Nextflow uses <code>NXF_SINGULARITY_CACHEDIR</code> for finished Singularity images only when <code>singularity.cacheDir</code> is unset. The Biowulf and FRCE profiles set <code>singularity.cacheDir</code>; use <code>--sif_cache DIR</code> to override the profile’s image cache.</p>
 </section>
 </section>
 <section id="input-and-sample-identity" class="level2">
 <h2 class="anchored" data-anchor-id="input-and-sample-identity">Input and sample identity</h2>
-<p>Legacy inputs must use <code>sample.R1.fastq.gz</code> / <code>sample.R2.fastq.gz</code> naming (<code>.fq.gz</code> is also accepted). Expanded shell globs and quoted glob patterns both work. Single-end runs supply only R1 files. Duplicates, missing mates, and mixed single-/paired-end FASTQ lists are rejected before launch, matching the legacy list-input restrictions.</p>
-<p>The launcher writes <code>log/launcher_samplesheet.csv</code> with absolute FASTQ paths. Each legacy basename becomes <code>sample</code>, with an empty <code>replicate</code>, preserving the basename in result names. Explicit samplesheet rows with a replicate use the existing Nextflow identity <code>sample_replicate</code>. Use a samplesheet for explicit sample and replicate metadata, arbitrary FASTQ filenames, or mixed single-/paired-end experiments:</p>
+<p>Legacy FASTQ lists accept RENEE 2 naming conventions, including <code>sample.R1.fastq.gz</code>, <code>sample_R1_001.fastq.gz</code>, and <code>sample_1.fq.gz</code>. Expanded shell globs and quoted glob patterns both work. Single-end runs supply only R1 files. Duplicates, missing mates, and mixed single-/paired-end FASTQ lists are rejected before launch, matching the legacy list-input restrictions.</p>
+<p>The launcher writes <code>log/launcher_samplesheet.csv</code> with absolute FASTQ paths. Each normalized legacy basename becomes <code>sample</code>, with an empty <code>replicate</code>. For example, <code>sample_R1_001.fastq.gz</code> becomes <code>sample_001</code>, as in RENEE 2. Explicit samplesheet rows with a replicate use the existing Nextflow identity <code>sample_replicate</code>. Use a samplesheet for explicit sample and replicate metadata, arbitrary FASTQ filenames, or mixed single-/paired-end experiments:</p>
 <pre class="csv"><code>sample,replicate,fastq_1,fastq_2
 tumor,1,/path/to/tumor_R1.fastq.gz,/path/to/tumor_R2.fastq.gz
 control,1,/path/to/control.fastq.gz,</code></pre>
