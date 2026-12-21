@@ -22,30 +22,9 @@ nextflow_workflow {
                     ]
                 )
                 input[1] = Channel.empty()
-                input[2] = Channel.value('/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/rsemref/hg38_36')
+                input[2] = Channel.value("${projectDir}/tests/test_data/hg38_stub/rsemref/hg38_stub")
                 input[3] = Channel.value(file("${projectDir}/tests/test_data/hg38_stub/annotate.genes.txt", checkIfExists: true))
                 """
-                test("rejects a missing RSEM prefix even when another index exists") {
-                    config "./nextflow.config"
-                    options "-stub"
-
-                    when {
-                        workflow {
-                            """
-                            input[0] = Channel.empty()
-                            input[1] = Channel.empty()
-                            input[2] = Channel.value("\${projectDir}/tests/test_data/hg38_stub/rsemref/missing")
-                            input[3] = Channel.value([])
-                            """
-                        }
-                    }
-
-                    then {
-                        assert !workflow.success
-                        assert workflow.stdout.any { it.contains("missing.grp") }
-                    }
-                }
-
             }
         }
 
@@ -62,6 +41,27 @@ nextflow_workflow {
                     workflow.out.findAll { key, val -> key.startsWith('versions') }
                 ).match() }
             )
+        }
+    }
+
+    test("rejects a missing RSEM prefix even when another index exists") {
+        config "./nextflow.config"
+        options "-stub"
+
+        when {
+            workflow {
+                """
+                input[0] = Channel.empty()
+                input[1] = Channel.empty()
+                input[2] = Channel.value("${projectDir}/tests/test_data/hg38_stub/rsemref/missing")
+                input[3] = Channel.value([])
+                """
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.stdout.any { it.contains("missing.grp") }
         }
     }
 
