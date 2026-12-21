@@ -16,9 +16,9 @@ nextflow_workflow {
             params {
                 // These are loaded before  test_data.config so the paths must be hard coded.
                 genome         = null
-                genome_fasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
-                genes_gtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
-                rename_contigs = null
+                genomeFasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
+                genesGtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
+                renameContigs = null
             }
         }
 
@@ -45,9 +45,9 @@ nextflow_workflow {
             }
             params {
                 genome         = null
-                genome_fasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
-                genes_gtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
-                rename_contigs = null
+                genomeFasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
+                genesGtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
+                renameContigs = null
             }
         }
 
@@ -81,9 +81,9 @@ nextflow_workflow {
             }
             params {
                 genome = null
-                genome_fasta = "${outputDir}/genome.fasta.gz"
-                genes_gtf = "${outputDir}/genome.gtf.gz"
-                rename_contigs = null
+                genomeFasta = "${outputDir}/genome.fasta.gz"
+                genesGtf = "${outputDir}/genome.gtf.gz"
+                renameContigs = null
 
                 new File(outputDir.toString()).mkdirs()
                 new File(genome_fasta.toString()).withOutputStream { stream ->

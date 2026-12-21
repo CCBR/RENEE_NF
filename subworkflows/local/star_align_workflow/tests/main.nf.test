@@ -27,8 +27,8 @@ nextflow_workflow {
         }
         when {
             params {
-                sjdb_placeholder_tab = "${projectDir}/assets/sjdb_placeholder.SJ.out.tab"
-                star_2_pass_basic    = false
+                sjdbPlaceholderTab = "${projectDir}/assets/sjdb_placeholder.SJ.out.tab"
+                star2PassBasic    = false
             }
             workflow {
                 """
@@ -91,8 +91,8 @@ nextflow_workflow {
 
         when {
             params {
-                sjdb_placeholder_tab = "${projectDir}/assets/sjdb_placeholder.SJ.out.tab"
-                star_2_pass_basic    = true
+                sjdbPlaceholderTab = "${projectDir}/assets/sjdb_placeholder.SJ.out.tab"
+                star2PassBasic    = true
             }
             workflow {
                 """
@@ -152,9 +152,9 @@ nextflow_workflow {
 
         when {
             params {
-                sjdb_placeholder_tab = "${projectDir}/assets/sjdb_placeholder.SJ.out.tab"
-                star_2_pass_basic    = false
-                small_rna            = true
+                sjdbPlaceholderTab = "${projectDir}/assets/sjdb_placeholder.SJ.out.tab"
+                star2PassBasic    = false
+                smallRna            = true
             }
             workflow {
                 """

@@ -3,15 +3,15 @@ import nextflow.Nextflow
 
 class Utils {
     public static String genomeName(params) {
-        return params.ref_name
-            ? "${params.ref_name}_${params.gtf_ver ?: 'custom'}"
+        return params.refName
+            ? "${params.refName}_${params.gtfVer ?: 'custom'}"
             : (params.genome ?: 'custom_genome')
     }
 
     // Shared download destination and analysis lookup directory.
     public static String sharedResourcesDir(params) {
-        return params.shared_resources
-            ? Nextflow.file(params.shared_resources).toAbsolutePath().toString()
+        return params.sharedResources
+            ? Nextflow.file(params.sharedResources).toAbsolutePath().toString()
             : "${Nextflow.file(params.outputDir).toAbsolutePath()}/shared_resources"
     }
 

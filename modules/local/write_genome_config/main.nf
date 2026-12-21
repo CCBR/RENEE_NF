@@ -70,7 +70,7 @@ process WRITE_GENOME_CONFIG {
               "${fusion_known_fusions}"):
         stage_path(f, genome_name)
 
-    idx = "\${params.index_dir}"
+    idx = "\${params.indexDir}"
     genome = {
         "fasta":      f'"{idx}/{genome_name}/${fasta}"',
         "genes_gtf":  f'"{idx}/{genome_name}/${genes_gtf}"',

@@ -10,7 +10,7 @@ workflow DOWNLOAD_DATABASES {
 
         // Kraken and FastQ have different file structures, so we need to untar them separately to format results correctly
         ch_all = Channel
-            .fromList(params.database_urls.collect { db_name, url -> tuple(db_name, url) })
+            .fromList(params.databaseUrls.collect { db_name, url -> tuple(db_name, url) })
 
         ch_fastq_archives = ch_all
             .filter { db_name, url -> db_name != '20180907_standard_kraken2' }
@@ -34,8 +34,8 @@ workflow DOWNLOAD_DATABASES {
         ARRIBA_DOWNLOAD('')
 
         // Params config a later analysis run can `-c` in directly, instead of
-        // passing --kraken2_db_dir/--fastq_screen_conf/--fastq_screen_conf2/
-        // --arriba_db_dir by hand -- mirrors WRITE_GENOME_CONFIG's
+        // passing --kraken2-db-dir/--fastq-screen-conf/--fastq-screen-conf2/
+        // --arriba-db-dir by hand -- mirrors WRITE_GENOME_CONFIG's
         // <genome name>.config.
         WRITE_SHARED_RESOURCES_CONFIG(
             UNTAR_KRAKEN_DB.out.untar.map { meta, dir -> dir },

@@ -12,9 +12,9 @@ workflow STAR_ALIGN_WF {
         ch_star_gtf    // channel: path
 
     main:
-        ch_sjdb_placeholder = Channel.value(file(params.sjdb_placeholder_tab, checkIfExists: true))
+        ch_sjdb_placeholder = Channel.value(file(params.sjdbPlaceholderTab, checkIfExists: true))
 
-        if (params.small_rna) {
+        if (params.smallRna) {
             // Single-pass alignment following the RENEE `star_small` rule, which uses
             // ENCODE's recommendations for small RNA. STAR emits an unsorted BAM that is
             // sorted with samtools (lower memory than --outSAMtype BAM SortedByCoordinate).
@@ -42,7 +42,7 @@ workflow STAR_ALIGN_WF {
             ch_pass2_reads_per_gene = STAR_ALIGN_SMALL.out.read_per_gene_tab
             ch_pass2_bam            = SAMTOOLS_SORT_SMALL.out.bam.map { meta, bam, bai -> tuple(meta, bam) }
             ch_pass2_transcript_bam = STAR_ALIGN_SMALL.out.bam_transcript
-        } else if (params.star_2_pass_basic) {
+        } else if (params.star2PassBasic) {
             // Per-sample two-pass: STAR handles both passes internally via --twopassMode Basic
             STAR_ALIGN_BASIC(ch_reads, ch_star_index, ch_star_gtf, false, ch_sjdb_placeholder)
 

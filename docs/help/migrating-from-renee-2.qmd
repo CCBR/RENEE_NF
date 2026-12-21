@@ -23,7 +23,7 @@ across versions.
 | Dry run lists jobs Snakemake plans to execute.                            | `--mode local -preview` shows the workflow without executing tasks. Use `--mode local -stub` for an optional test with placeholder outputs.       |
 | The master log and per-rule SLURM logs explain failures.                  | Start with `log/slurm_JOB_ID.log` or `.nextflow.log`, then open the failed task's `.command.err` and `.command.out` in its `Work dir`.             |
 | Restart after fixing the error; unlock stale Snakemake state when needed. | Rerun after fixing the error. RENEE uses `-resume` by default; keep `.nextflow/` and the task work directory. No manual unlock is normally needed. |
-| Most pipeline flags use hyphens, e.g. `--small-rna`.                      | Pipeline flags use underscores, e.g. `--small_rna`. Launcher options such as `--dry-run` retain their spelling.                                    |
+| Most pipeline flags use hyphens, e.g. `--small-rna`.                      | Matching flags keep their hyphens. Use camelCase in Nextflow parameter files, e.g. `smallRna`.                                                        |
 
 See [Troubleshooting](../help/troubleshooting.qmd) for a step-by-step guide and
 [Expected output](../user-guide/output.qmd) before updating any scripts that read
@@ -110,38 +110,34 @@ hidden `.nextflow/` folder if you want to resume a run.
 Note that an output directory created by RENEE 2 cannot be resumed by RENEE 3.
 Use a new `--output` directory when you switch to RENEE 3.
 
-## Parameter names: kebab-case to snake_case
+## Parameter names on the CLI and in files
 
-RENEE 2 options were written in "kebab-case", with hyphens between words
-(`--small-rna`). RENEE 3 pipeline options are written in "snake_case", with
-underscores (`--small_rna`). The [complete option mapping](#complete-option-mapping)
-below lists every option. A few launcher options keep their old spelling
-(for example `--dry-run`, `--singularity-cache`), and some accept both spellings.
+Use hyphenated pipeline flags such as `--small-rna` with `renee run`,
+`renee build`, or `nextflow run`. [Nextflow maps hyphenated flags to
+camelCase](https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251),
+so `--small-rna` and `--smallRna` set the same parameter. The
+[complete option mapping](#complete-option-mapping) below shows which RENEE 2
+options still need manual changes, including `--partition`, `--singularity-cache`,
+and `--forceall`.
 
 ::: {.callout-warning}
-If you use the old spelling for a pipeline option (for example `--small-rna`),
-RENEE stops before running any analysis tasks. [Nextflow converts hyphenated
-pipeline flags to camel case](https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251)
-before validation, so the error may show
-`--smallRna`. Neither spelling sets the `small_rna` parameter. Use
-`--small_rna` instead. For a SLURM submission without `--wait`, check the
-driver log for the validation error.
+Snake_case pipeline parameters from earlier RENEE 3 alphas are no longer
+accepted. Replace `--small_rna` with `--small-rna` in commands and
+`small_rna` with `smallRna` in YAML or JSON parameter files and in top-level
+`params` settings in Nextflow configs. For example, use `smallRna: true` in
+YAML or `{"smallRna": true}` in JSON. Validation reports the retired key as
+invalid; for a SLURM submission without `--wait`, check the driver log.
+This does not change nested `params.genomes` preset keys, sample sheet columns,
+or launcher options such as `--dry_run` and `renee cache --sif_cache`.
 :::
 
 ## Quick start
 
-An old paired-end command:
+This paired-end command works in both RENEE 2 and RENEE 3:
 
 ```bash
 renee run --input reads/*.R?.fastq.gz --output analysis \
     --genome hg38_36 --mode slurm --star-2-pass-basic --wait
-```
-
-now becomes:
-
-```bash
-renee run --input reads/*.R?.fastq.gz --output analysis \
-    --genome hg38_36 --mode slurm --star_2_pass_basic --wait
 ```
 
 New working directories are initialized automatically. Existing configuration
@@ -151,10 +147,8 @@ Initialization only copies configuration; it does not save the other invocation
 parameters. Supply analysis parameters when running, or save them in a Nextflow
 params file and pass `-params-file params.yml`.
 
-Native pipeline parameters use **double dashes and underscores**. The `renee run`
-and `renee build` launchers also accept the legacy hyphenated spellings in the
-tables below. Keep underscores in Nextflow config and params files and when
-invoking `nextflow run` directly.
+Native pipeline flags use **double dashes**. Use **camelCase** keys without
+dashes in parameter files and for top-level pipeline parameters in Nextflow configs.
 Nextflow engine options use **single dashes**, such as `-profile`, `-resume`,
 `-params-file`, `-c`, and `-work-dir`. The RENEE launcher options retain their existing
 spelling, including `--output`, `--mode`, `--dry-run`, and `--wait`.
@@ -165,7 +159,7 @@ Use launcher flags for `--time` and `--wait` when submitting the driver with
 SLURM. Select the partition with a profile: on Biowulf, `-profile student`
 submits the driver and tasks to the student partition, caps tasks at 8 hours
 and 32 CPUs, and limits the queue to 10 jobs. A Nextflow params file is read by the workflow, not by
-the launcher that submits the driver. Set `--max_jobs` and `--threads` on
+the launcher that submits the driver. Set `--max-jobs` and `--threads` on
 the command line or in a params file; a late `-c` override can be read after
 the executor settings have already been calculated.
 
@@ -192,20 +186,20 @@ the executor settings have already been calculated.
 | `--input FILE [FILE ...]` | Same, or `--input samplesheet.csv`        | Legacy FASTQ lists are converted to a samplesheet automatically. See input details below.                                                                                                                                             |
 | `--output DIR`            | Unchanged                                 | Working/launch directory, not the published-results directory. Defaults to the current directory; see directory layout below.                                                                                                         |
 | `--genome NAME`           | Unchanged                                 | Default is `hg38_36`; available presets depend on the profile. A legacy JSON or a generated Nextflow genome config path is also accepted by the launcher.                                                                             |
-| `--small-rna`             | `--small_rna`                             | Single-end small RNA analysis. Cannot be combined with `--star_2_pass_basic`.                                                                                                                                                         |
-| `--star-2-pass-basic`     | `--star_2_pass_basic`                     | Per-sample STAR two-pass mode rather than pooled splice junctions.                                                                                                                                                                    |
+| `--small-rna`             | `--small-rna`                             | Single-end small RNA analysis. Cannot be combined with `--star-2-pass-basic`.                                                                                                                                                         |
+| `--star-2-pass-basic`     | `--star-2-pass-basic`                     | Per-sample STAR two-pass mode rather than pooled splice junctions.                                                                                                                                                                    |
 | `--dry-run`               | `-preview`; `--dry-run` and `--dry_run` still accepted | Use `--mode local -preview` to see the workflow without executing tasks. It does not list the exact jobs Snakemake would run. The legacy flag maps to `-preview`. |
 | `--runmode {init,run}`    | Unchanged                                 | `init` only initializes; `run` executes. Default: `run`.                                                                                                                                                                              |
 | `--mode {slurm,local}`    | Unchanged                                 | Default: `slurm`. SLURM submits a driver with `sbatch`; local runs the driver in the foreground. HPC profiles are detected on supported clusters.                                                                                     |
-| `--shared-resources DIR`  | `--shared_resources DIR`                  | Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site's default. An explicit `--kraken2_db_dir` takes precedence.                                                                 |
+| `--shared-resources DIR`  | `--shared-resources DIR`                  | Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site's default. An explicit `--kraken2-db-dir` takes precedence.                                                                 |
 | `--singularity-cache DIR` | Removed; configure the engine environment | Export `SINGULARITY_CACHEDIR` or `APPTAINER_CACHEDIR` for the container engine's download cache. This does not change Nextflow's image cache.                                                                                         |
-| `--sif-cache DIR`         | `--sif_cache DIR`                         | Nextflow image cache; supports Singularity and Apptainer. Image names differ from the old Snakemake cache.                                                                                                                            |
-| `--create-nidap-folder`   | `--create_nidap_folder`                   | Copies the RNA report, MultiQC report, gene FPKM table, and isoform FPKM table into `NIDAP/` under the published-results directory. Copies are portable and do not depend on work-directory links.                                    |
+| `--sif-cache DIR`         | `--sif-cache DIR`                         | Nextflow image cache; supports Singularity and Apptainer. Image names differ from the old Snakemake cache.                                                                                                                            |
+| `--create-nidap-folder`   | `--create-nidap-folder`                   | Copies the RNA report, MultiQC report, gene FPKM table, and isoform FPKM table into `NIDAP/` under the published-results directory. Copies are portable and do not depend on work-directory links.                                    |
 | `--wait`                  | Unchanged                                 | Adds `sbatch --wait` so the launcher waits for the SLURM driver and reports its failure. Local execution always waits.                                                                                                                |
-| `--tmp-dir DIR`           | `--tmp_dir DIR`                           | Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with `-work-dir DIR`; do not delete it if you want to resume.                                                                                 |
+| `--tmp-dir DIR`           | `--tmp-dir DIR`                           | Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with `-work-dir DIR`; do not delete it if you want to resume.                                                                                 |
 | `--partition NAME`        | `-profile student`                        | Removed. On Biowulf, `-profile student` sends tasks and the SLURM driver to the student partition with its limits. Use `-c` with `process.queue` for other partitions.                                                                |
 | `--time TIME`             | Unchanged                                 | SLURM walltime for the driver and maximum task walltime. Use `D-HH:MM:SS` or `HH:MM:SS` with the launcher. Direct Nextflow use also accepts durations such as `12 h` for tasks. Existing resource limits can further constrain tasks. |
-| `--max-jobs N`            | `--max_jobs N`                            | Positive integer SLURM executor queue size. Defaults to 100, or 10 with the `student` profile.                                                                                                                                        |
+| `--max-jobs N`            | `--max-jobs N`                            | Positive integer SLURM executor queue size. Defaults to 100, or 10 with the `student` profile.                                                                                                                                        |
 | `--threads N`             | Unchanged                                 | Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. Defaults to 2, matching Snakemake's local `--cores` budget.                                                                                 |
 | Not available             | `--forceall`, `-F`                        | Start without Nextflow `-resume`, forcing new task execution.                                                                                                                                                                         |
 
@@ -251,16 +245,16 @@ As with `run`, use the container engine's environment variable instead of
 
 | Snakemake option         | Native Nextflow parameter | Notes                                                                                                                       |
 | ------------------------ | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `--ref-fa FASTA`         | `--ref_fa FASTA`          | Alias for `--genome_fasta`.                                                                                                 |
-| `--ref-gtf GTF`          | `--ref_gtf GTF`           | Alias for `--genes_gtf`.                                                                                                    |
-| `--ref-name NAME`        | `--ref_name NAME`         | Combined with annotation version to produce `NAME_VERSION`.                                                                 |
-| `--gtf-ver VERSION`      | `--gtf_ver VERSION`       | Used in the built genome name.                                                                                              |
-| `--small-genome`         | `--small_genome`          | Scale STAR's `genomeSAindexNbases` to `min(14, int(log2(genome size)/2 - 1))`. A reference build without this flag uses 14. |
-| `--shared-resources DIR` | `--shared_resources DIR`  | In build mode, also enables shared database downloads to this directory. In analysis mode, reuses those databases.          |
+| `--ref-fa FASTA`         | `--ref-fa FASTA`          | Alias for `--genome-fasta`.                                                                                                 |
+| `--ref-gtf GTF`          | `--ref-gtf GTF`           | Alias for `--genes-gtf`.                                                                                                    |
+| `--ref-name NAME`        | `--ref-name NAME`         | Combined with annotation version to produce `NAME_VERSION`.                                                                 |
+| `--gtf-ver VERSION`      | `--gtf-ver VERSION`       | Used in the built genome name.                                                                                              |
+| `--small-genome`         | `--small-genome`          | Scale STAR's `genomeSAindexNbases` to `min(14, int(log2(genome size)/2 - 1))`. A reference build without this flag uses 14. |
+| `--shared-resources DIR` | `--shared-resources DIR`  | In build mode, also enables shared database downloads to this directory. In analysis mode, reuses those databases.          |
 
 ```bash
-renee build --ref_fa references/genome.fa \
-    --ref_gtf references/genes.gtf --ref_name hg38 --gtf_ver 47 \
+renee build --ref-fa references/genome.fa \
+    --ref-gtf references/genes.gtf --ref-name hg38 --gtf-ver 47 \
     --output reference-build --mode slurm --wait
 
 renee run --input reads/*.R?.fastq.gz --output analysis \
@@ -268,7 +262,7 @@ renee run --input reads/*.R?.fastq.gz --output analysis \
 ```
 
 The equivalent native build invocation is `renee run --build` with the same
-parameters. Advanced `--genome_fasta`/`--genes_gtf` spelling remains supported.
+parameters. Advanced `--genome-fasta`/`--genes-gtf` spelling remains supported.
 If both a native parameter and its legacy alias are given, the native value
 takes precedence. Built reference descriptions are now Nextflow `.config`
 files rather than Snakemake `.json` files.
@@ -276,19 +270,19 @@ files rather than Snakemake `.json` files.
 To download databases without building a reference:
 
 ```bash
-renee run --build_shared_resources_only --shared_resources shared-databases \
+renee run --build-shared-resources-only --shared-resources shared-databases \
     --output database-build --mode slurm --wait
 ```
 
 The shared root contains `fastq_screen_db/`, `20180907_standard_kraken2/`,
 and `arriba_v2.5.0/database/`. Builds also write `shared_resources.config`
 under the published-results directory. Old shared resources can be reused
-when their layout matches; otherwise supply `--fastq_screen_conf`,
-`--fastq_screen_conf2`, `--fastq_screen_db_dir`, `--kraken2_db_dir`, and/or
-`--arriba_db_dir` explicitly.
+when their layout matches; otherwise supply `--fastq-screen-conf`,
+`--fastq-screen-conf2`, `--fastq-screen-db-dir`, `--kraken2-db-dir`, and/or
+`--arriba-db-dir` explicitly.
 
 For custom FastQ Screen configs, write `DATABASE` prefixes relative to the
-Nextflow task directory, using the basename of `--fastq_screen_db_dir` as the
+Nextflow task directory, using the basename of `--fastq-screen-db-dir` as the
 first path component (for example, `fastq_screen_db/hg19/hg19`). The bundled
 configs expect that directory to be named `fastq_screen_db`. The pipeline
 defaults to the same bundled configs that shared-resource builds publish.
@@ -319,7 +313,7 @@ finished images. To change the engine's cache, export `SINGULARITY_CACHEDIR`
 for Singularity or `APPTAINER_CACHEDIR` for Apptainer before launching RENEE.
 Nextflow uses `NXF_SINGULARITY_CACHEDIR` for finished Singularity images only
 when `singularity.cacheDir` is unset. The Biowulf and FRCE profiles set
-`singularity.cacheDir`; use `--sif_cache DIR` to override the profile's image cache.
+`singularity.cacheDir`; use `--sif-cache DIR` to override the profile's image cache.
 
 ## Input and sample identity
 

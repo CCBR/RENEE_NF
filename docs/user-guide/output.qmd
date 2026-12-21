@@ -39,7 +39,7 @@ renee_output/
     ├── Reports/
     ├── RSeQC/
     ├── STAR_files/
-    └── NIDAP/         # only with --create_nidap_folder
+    └── NIDAP/         # only with --create-nidap-folder
 ```
 
 ::: {.callout-note}
@@ -77,7 +77,7 @@ files (the reports and the counts tables) have the same names as before.
 
 ## Keep `work/` if you plan to resume
 
-By default (`--publish_dir_mode link`), Nextflow publishes files as **hard
+By default (`--publish-dir-mode link`), Nextflow publishes files as **hard
 links**. After the run finishes, the published files in `results/` remain
 readable if you remove `work/`, but Nextflow needs both `work/` and `.nextflow/`
 to resume without repeating completed tasks.
@@ -283,7 +283,7 @@ cutadapt/
 ### `NIDAP`
 
 Only created with
-[`--create_nidap_folder`](../cli/run.qmd#analysis-options). Contains
+[`--create-nidap-folder`](../cli/run.qmd#analysis-options). Contains
 copies of the files needed to continue the analysis on NIDAP: the RNA report,
 the MultiQC report, and the gene and isoform FPKM tables.
 
@@ -291,5 +291,5 @@ the MultiQC report, and the gene and isoform FPKM tables.
 
 When you [build a reference genome](../cli/build.qmd), `results/` instead contains
 `genome/` (the new reference files and the `.config` file to give to
-`renee run --genome`) and, with `--shared_resources`, the downloaded shared
+`renee run --genome`) and, with `--shared-resources`, the downloaded shared
 databases.

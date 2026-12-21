@@ -17,7 +17,7 @@ nextflow_workflow {
 
         when {
             workflow {
-                // No declared inputs -- driven entirely by params.database_urls
+                // No declared inputs -- driven entirely by params.databaseUrls
                 // and Utils.sharedResourcesDir(params), both set in ./nextflow.config.
                 ""
             }
@@ -52,11 +52,11 @@ nextflow_workflow {
                     'fastq_screen_db/UniVec_vectors/UniVec_vectors',
                     'fastq_screen_db/rRNA/rRNA'
                 ] },
-                { assert sharedResourcesConfig.contains('kraken2_db_dir     = "') },
-                { assert sharedResourcesConfig.contains('fastq_screen_db_dir = "') },
-                { assert sharedResourcesConfig.contains('fastq_screen_conf  = "') },
-                { assert sharedResourcesConfig.contains('fastq_screen_conf2 = "') },
-                { assert sharedResourcesConfig.contains('arriba_db_dir      = "') },
+                { assert sharedResourcesConfig.contains('kraken2DbDir     = "') },
+                { assert sharedResourcesConfig.contains('fastqScreenDbDir = "') },
+                { assert sharedResourcesConfig.contains('fastqScreenConf  = "') },
+                { assert sharedResourcesConfig.contains('fastqScreenConf2 = "') },
+                { assert sharedResourcesConfig.contains('arribaDbDir      = "') },
                 { assert sharedResourcesConfig.contains('/shared_resources/20180907_standard_kraken2"') },
                 { assert sharedResourcesConfig.contains('/shared_resources/fastq_screen_db/fastq_screen_p1.conf"') },
                 { assert sharedResourcesConfig.contains('/shared_resources/fastq_screen_db/fastq_screen_p2.conf"') },

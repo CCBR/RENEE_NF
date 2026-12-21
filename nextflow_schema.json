@@ -9,39 +9,39 @@
             "title": "Snakemake compatibility options",
             "type": "object",
             "properties": {
-                "ref_fa": {
+                "refFa": {
                     "type": "string",
                     "format": "file-path",
                     "exists": true,
-                    "description": "Legacy-compatible alias for genome_fasta."
+                    "description": "Legacy-compatible alias for genomeFasta."
                 },
-                "ref_gtf": {
+                "refGtf": {
                     "type": "string",
                     "format": "file-path",
                     "exists": true,
-                    "description": "Legacy-compatible alias for genes_gtf."
+                    "description": "Legacy-compatible alias for genesGtf."
                 },
-                "ref_name": {
+                "refName": {
                     "type": "string",
                     "pattern": "^[a-zA-Z0-9_][a-zA-Z0-9_.-]*$",
-                    "description": "Reference name; combined with gtf_ver to name the built genome."
+                    "description": "Reference name; combined with gtfVer to name the built genome."
                 },
-                "gtf_ver": {
+                "gtfVer": {
                     "type": ["string", "integer", "number"],
                     "pattern": "^[a-zA-Z0-9_.-]+$",
-                    "description": "Annotation version used with ref_name."
+                    "description": "Annotation version used with refName."
                 },
-                "small_genome": {
+                "smallGenome": {
                     "type": "boolean",
                     "default": false,
                     "description": "During a reference build, scale STAR genomeSAindexNbases to the genome size instead of using 14."
                 },
-                "shared_resources": {
+                "sharedResources": {
                     "type": "string",
                     "format": "directory-path",
                     "description": "Shared database root. Build mode downloads databases here; analysis reuses FastQ Screen, Kraken2 and Arriba resources here."
                 },
-                "create_nidap_folder": {
+                "createNidapFolder": {
                     "type": "boolean",
                     "default": false,
                     "description": "Copy RNA and MultiQC reports and gene/isoform FPKM tables into a portable NIDAP directory."
@@ -50,7 +50,7 @@
                     "type": "string",
                     "description": "Task walltime limit, accepting SLURM D-HH:MM:SS or HH:MM:SS and Nextflow durations. The launcher also applies it to the SLURM driver."
                 },
-                "max_jobs": {
+                "maxJobs": {
                     "type": "integer",
                     "minimum": 1,
                     "description": "Maximum tasks queued by the executor. Defaults to 100 on SLURM, or 10 with the student profile."
@@ -61,17 +61,17 @@
                     "default": 2,
                     "description": "Total local executor CPUs and per-task CPU cap."
                 },
-                "tmp_dir": {
+                "tmpDir": {
                     "type": "string",
                     "format": "directory-path",
                     "description": "Task scratch directory. Nextflow's persistent work directory is controlled separately with -work-dir."
                 },
-                "sif_cache": {
+                "sifCache": {
                     "type": "string",
                     "format": "directory-path",
                     "description": "Nextflow Singularity/Apptainer image cache directory."
                 },
-                "site_kraken2_db_dir": {
+                "siteKraken2DbDir": {
                     "type": "string",
                     "hidden": true,
                     "description": "Site profile's fallback Kraken2 database directory."
@@ -97,36 +97,36 @@
                     "type": "string",
                     "description": "Genome and annotation preset available for your site profile (e.g. hg38_36 on Biowulf), or a custom preset loaded through Nextflow configuration."
                 },
-                "star_index": {
+                "starIndex": {
                     "type": "string",
                     "format": "directory-path",
                     "description": "Path to STAR genome index directory. If unset, the pipeline attempts params.genomes[genome].star_index."
                 },
-                "star_gtf": {
+                "starGtf": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.gtf(\\.gz)?$",
                     "description": "Path to GTF annotation for STAR. If unset, the pipeline attempts params.genomes[genome].genes_gtf."
                 },
-                "star_pass1_args": {
+                "starPass1Args": {
                     "type": "string",
                     "description": "Additional command-line arguments passed to nf-core STAR_ALIGN in pass 1."
                 },
-                "star_pass2_args": {
+                "starPass2Args": {
                     "type": "string",
                     "description": "Additional command-line arguments appended to STAR in pass 2."
                 },
-                "star_2_pass_basic": {
+                "star2PassBasic": {
                     "type": "boolean",
                     "default": false,
                     "description": "Run STAR in per-sample two-pass basic mode (--twopassMode Basic) instead of the default multi-sample two-pass alignment."
                 },
-                "small_rna": {
+                "smallRna": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Use ENCODE's recommendations for single-end small RNA libraries (rRNA-depleted and size-selected below 200 bp). Reads are trimmed to a minimum length of 16 bp and aligned in a single STAR pass. Cannot be combined with star_2_pass_basic."
+                    "description": "Use ENCODE's recommendations for single-end small RNA libraries (rRNA-depleted and size-selected below 200 bp). Reads are trimmed to a minimum length of 16 bp and aligned in a single STAR pass. Cannot be combined with star2PassBasic."
                 },
-                "picard_strand_specificity": {
+                "picardStrandSpecificity": {
                     "type": "string",
                     "default": "SECOND_READ_TRANSCRIPTION_STRAND",
                     "enum": [
@@ -148,7 +148,7 @@
                     "fa_icon": "fas fa-folder",
                     "hidden": true
                 },
-                "publish_dir_mode": {
+                "publishDirMode": {
                     "type": "string",
                     "default": "link",
                     "enum": [
@@ -169,19 +169,19 @@
             "fa_icon": "fas fa-dna",
             "description": "Options for supplying or building a custom reference genome.",
             "properties": {
-                "genome_fasta": {
+                "genomeFasta": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.(fa|fasta)(\\.gz)?$",
-                    "description": "Path to reference genome FASTA file. Required when building a custom reference with --genes_gtf."
+                    "description": "Path to reference genome FASTA file. Required when building a custom reference with --genes-gtf."
                 },
-                "genes_gtf": {
+                "genesGtf": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.gtf(\\.gz)?$",
-                    "description": "Path to gene annotation GTF file. Required when building a custom reference with --genome_fasta."
+                    "description": "Path to gene annotation GTF file. Required when building a custom reference with --genome-fasta."
                 },
-                "rename_contigs": {
+                "renameContigs": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+$",
@@ -195,24 +195,24 @@
                 "annotate": {
                     "type": "string",
                     "format": "file-path",
-                    "description": "Path to annotate.genes.txt for a custom genome. Used when supplying a custom genome via --genome_fasta/--genes_gtf."
+                    "description": "Path to annotate.genes.txt for a custom genome. Used when supplying a custom genome via --genome-fasta/--genes-gtf."
                 },
-                "annotate_isoforms": {
+                "annotateIsoforms": {
                     "type": "string",
                     "format": "file-path",
-                    "description": "Path to annotate.isoforms.txt for a custom genome. Used when supplying a custom genome via --genome_fasta/--genes_gtf."
+                    "description": "Path to annotate.isoforms.txt for a custom genome. Used when supplying a custom genome via --genome-fasta/--genes-gtf."
                 },
                 "refflat": {
                     "type": "string",
                     "format": "file-path",
-                    "description": "Path to refFlat.txt for a custom genome. Used when supplying a custom genome via --genome_fasta/--genes_gtf."
+                    "description": "Path to refFlat.txt for a custom genome. Used when supplying a custom genome via --genome-fasta/--genes-gtf."
                 },
-                "bed_ref": {
+                "bedRef": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to genes.ref.bed for RSeQC when using a custom genome."
                 },
-                "qualimap_info": {
+                "qualimapInfo": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to qualimap_info.txt for a custom genome."
@@ -227,41 +227,41 @@
                     "format": "file-path",
                     "description": "Path to karyoplot gene coordinates for a custom genome."
                 },
-                "rsem_ref": {
+                "rsemRef": {
                     "type": "string",
-                    "description": "Path prefix to a pre-built RSEM reference (e.g. /path/to/rsemref/hg38_30). Used when supplying a custom genome via --genome_fasta/--genes_gtf."
+                    "description": "Path prefix to a pre-built RSEM reference (e.g. /path/to/rsemref/hg38_30). Used when supplying a custom genome via --genome-fasta/--genes-gtf."
                 },
-                "rrna_list": {
+                "rrnaList": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to an rRNA interval list for a custom genome."
                 },
-                "tin_ref": {
+                "tinRef": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to transcripts.protein_coding_only.bed12 for RSeQC TIN when using a custom genome."
                 },
-                "fusion_blacklist": {
+                "fusionBlacklist": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to an Arriba fusion blacklist file for a custom genome."
                 },
-                "fusion_cytoband": {
+                "fusionCytoband": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to an Arriba cytobands file for a custom genome."
                 },
-                "fusion_protdomain": {
+                "fusionProtdomain": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to an Arriba protein domains GFF3 file for a custom genome."
                 },
-                "fusion_known_fusions": {
+                "fusionKnownFusions": {
                     "type": "string",
                     "format": "file-path",
                     "description": "Path to an Arriba known fusions file for a custom genome."
                 },
-                "index_dir": {
+                "indexDir": {
                     "type": "string",
                     "format": "directory-path",
                     "description": "Root directory containing pre-built genome indices. Used by HPC profiles (biowulf, frce) to locate references when --genome is set."
@@ -271,21 +271,21 @@
                     "default": false,
                     "description": "When true, the pipeline stops after building the custom genome reference without proceeding to alignment."
                 },
-                "build_shared_resources_only": {
+                "buildSharedResourcesOnly": {
                     "type": "boolean",
                     "default": false,
                     "description": "When true, download and publish only the shared FastQ Screen and Kraken2 databases without preparing a genome or analyzing samples."
                 },
-                "download_shared_resources": {
+                "downloadSharedResources": {
                     "type": "boolean",
                     "default": false,
-                    "description": "With --build, also download and publish the shared FastQ Screen, Kraken2, and Arriba databases to <outputDir>/shared_resources, alongside a shared_resources.config a later analysis run can `-c` in directly. Has no effect with --build_shared_resources_only, which always downloads them."
+                    "description": "With --build, also download and publish the shared FastQ Screen, Kraken2, and Arriba databases to <outputDir>/shared_resources, alongside a shared_resources.config a later analysis run can `-c` in directly. Has no effect with --build-shared-resources-only, which always downloads them."
                 },
-                "kraken2_db_dir": {
+                "kraken2DbDir": {
                     "type": "string",
                     "description": "Path to an existing Kraken2 database directory. Takes precedence over the default <outputDir>/shared_resources/20180907_standard_kraken2; Kraken2 is skipped when neither exists."
                 },
-                "database_urls": {
+                "databaseUrls": {
                     "type": "object",
                     "description": "Map of database names to archive URLs consumed by the DOWNLOAD_DATABASES subworkflow.",
                     "additionalProperties": {
@@ -300,7 +300,7 @@
                             "build": {
                                 "const": false
                             },
-                            "build_shared_resources_only": {
+                            "buildSharedResourcesOnly": {
                                 "const": false
                             }
                         }
@@ -319,27 +319,27 @@
             "fa_icon": "fas fa-microscope",
             "description": "Options for FastQ Screen contamination screening.",
             "properties": {
-                "fastq_screen_conf": {
+                "fastqScreenConf": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.conf$",
                     "description": "Path to the primary FastQ Screen configuration file. Defaults to the bundled primary panel."
                 },
-                "fastq_screen_conf2": {
+                "fastqScreenConf2": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.conf$",
                     "description": "Path to the secondary FastQ Screen configuration file. Defaults to the bundled second panel."
                 },
-                "fastq_screen_db_dir": {
+                "fastqScreenDbDir": {
                     "type": "string",
                     "format": "directory-path",
                     "description": "Path to the FastQ Screen database directory. Set automatically by HPC profiles (biowulf, frce)."
                 },
-                "arriba_db_dir": {
+                "arribaDbDir": {
                     "type": "string",
                     "format": "directory-path",
-                    "description": "Directory containing Arriba's blacklist/cytobands/protein_domains/known_fusions files for all genome builds (e.g. <outputDir>/shared_resources/arriba_v<version>/database/ from --build --download_shared_resources). Used to auto-detect fusion_* references for a custom genome build by matching --genome against known assembly names."
+                    "description": "Directory containing Arriba's blacklist/cytobands/protein_domains/known_fusions files for all genome builds (e.g. <outputDir>/shared_resources/arriba_v<version>/database/ from --build --download-shared-resources). Used to auto-detect fusion_* references for a custom genome build by matching --genome against known assembly names."
                 }
             }
         },
@@ -349,7 +349,7 @@
             "fa_icon": "fas fa-align-left",
             "description": "Options controlling the two-pass STAR alignment workflow.",
             "properties": {
-                "sjdb_placeholder_tab": {
+                "sjdbPlaceholderTab": {
                     "type": "string",
                     "format": "file-path",
                     "pattern": "^\\S+\\.tab$",
@@ -364,18 +364,18 @@
             "fa_icon": "fas fa-microchip",
             "description": "Set the top limit for requested compute resources. These values cap the per-process resource labels defined in conf/base.config.",
             "properties": {
-                "max_cpus": {
+                "maxCpus": {
                     "type": "integer",
                     "default": 32,
                     "description": "Maximum number of CPUs that can be requested for any single job."
                 },
-                "max_memory": {
+                "maxMemory": {
                     "type": "string",
                     "default": "224 GB",
                     "pattern": "^\\d+(\\.\\d+)?\\.?\\s*(K|M|G|T)?B$",
                     "description": "Maximum amount of memory that can be requested for any single job (e.g. '224 GB')."
                 },
-                "max_time": {
+                "maxTime": {
                     "type": "string",
                     "default": "72 h",
                     "pattern": "^\\d+(\\.\\d+)?\\.?\\s*(s|m|h|d)$",
