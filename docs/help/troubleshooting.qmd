@@ -1,0 +1,106 @@
+---
+title: Troubleshooting
+aliases:
+  - /user-guide/troubleshooting/index.html
+  - /user-guide/troubleshooting.html
+  - /troubleshooting/index.html
+---
+
+Use this page when a run fails or RENEE reports an error. To check on a run that
+is still going, or to cancel or resume one, see
+[Monitoring runs](../user-guide/monitoring-runs.qmd). If your problem is not
+covered here, see [Getting help](getting-help.qmd).
+
+## Diagnose a failed run {#q-failed}
+
+In case there was an error during the run, the easiest way to diagnose
+the problem is to go to the RENEE output directory (set by `--output`) and look at
+the end of the main log file, `log/slurm_JOB_ID.log`.
+
+```bash
+# Go to the renee output directory (set by the --output option)
+cd /path/to/output/dir
+
+# Look at the end of the main log file
+tail -n 50 log/slurm_*.log
+```
+
+If one of the steps failed, the log contains a message like
+`ERROR ~ Error executing process > 'STAR_ALIGN_WF:STAR_ALIGN_PASS2 (WT_S1)'`. This tells
+you which step (**process**) failed and for which sample. Below it you will find:
+
+- `Command exit status`: the error code of the failed step.
+- `Command error`: the last lines of the error message from the tool.
+- `Work dir`: the folder where the step ran. It contains the full error message
+  (`.command.err`), the output (`.command.out`), and the exact command that was
+  run (`.command.sh`).
+
+```bash
+# Look at the full error message of the failed step
+# (copy the "Work dir" path from the log)
+cat /path/to/output/dir/work/ab/cdef1234.../.command.err
+```
+
+Many failures are caused by temporary filesystem or network issues on the
+cluster, and in such cases, simply
+[re-running the pipeline](../user-guide/monitoring-runs.qmd#resume-or-restart-a-run) should resolve the issue.
+RENEE automatically determines which steps have already been completed and only
+runs the steps that still need to be run. If you are still running into problems
+after re-running the pipeline, see [Which log should I open?](#which-log-should-i-open)
+and the [common errors](#job-errors) below, or [get help](getting-help.qmd).
+
+## Which log should I open? {#which-log-should-i-open}
+
+Start in the directory you passed to `--output`. If your failure happened before
+submission, start with the error shown in your terminal.
+
+| Where                               | What to look for                                                                                                                                                                                                    |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `log/slurm_JOB_ID.log`              | Output of the main (driver) job. Search for `Error executing process`, an exit status, or a scheduler error. A local run instead prints its progress in your terminal.                                              |
+| `.nextflow.log`                     | Nextflow's detailed log. The leading dot makes it hidden in ordinary `ls` output (use `ls -a`). Check this for startup, configuration, and workflow errors.                                                         |
+| The `Work dir` in the error message | `.command.err` and `.command.out` contain the tool's error and output. `.command.sh` shows the command and `.exitcode` the exit status. Use the exact path from the error; these folders have random-looking names. |
+| `results/pipeline_info/`            | Execution report, timeline, and trace. The trace lists every task with its status, work folder, and resource use (time and memory).                                                                                 |
+
+A **process** is a named pipeline step (similar to a **rule** in RENEE 2); a
+**task** is one run of that step, usually for one sample. Copy both the process
+name and the sample name when reporting a failure. See the
+[migration guide](migrating-from-renee-2.qmd#debugging-a-failed-run)
+for how this compares to debugging RENEE 2.
+
+## Common errors {#job-errors}
+
+| Symptom                                          | First check                                                                                                                                                                                                                                                          |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Missing FASTQ, validation error, or missing mate | Check the spelling and case of paths, CSV commas, R1/R2 pairing, file permissions, and whether the files can be read from the compute nodes. See [Preparing input files](../user-guide/preparing-files.qmd).                                                                        |
+| Unknown or missing reference genome or database  | Check the `--genome` name and that it is available on your cluster: a genome available on Biowulf may not be available on FRCE. See [Reference genomes](../user-guide/genomes.qmd#reference-genomes).                                                                         |
+| Container download, cache, or mount error        | Check your container software, network access, and cache permissions; the `--singularity-cache` folder must be owned by you. Make sure the input and output folders can be seen inside the container. See [renee cache](../cli/cache.qmd).                                  |
+| `OUT_OF_MEMORY`, `TIMEOUT`, or no space left     | Check the failed step's job with `sacct`, and the free space in the work, scratch, and output folders. RENEE automatically retries steps that run out of memory or time (up to two more times, with more resources). If a step still fails, [get help](getting-help.qmd). |
+| Unrecognized parameter, such as `--smallRna`     | Nextflow translates `--small-rna` to `--smallRna`, which fails validation. Use `--small_rna` instead. See the [migration guide](migrating-from-renee-2.qmd#complete-option-mapping).                                                                     |
+
+### `sbatch: command not found`
+
+Are you running `renee` on `helix.nih.gov` by mistake?
+[Helix](https://hpc.nih.gov/systems/) does not have a job scheduler. To submit
+jobs, log into `biowulf` using `ssh -Y username@biowulf.nih.gov`. To preview the
+workflow on Biowulf, start an interactive compute session and use
+`--mode local -preview`.
+On another computer without SLURM, see
+[running RENEE locally](../cli/run.qmd#local-execution).
+
+### `Unable to acquire lock on session`
+
+If you see `Unable to acquire lock on session`, another RENEE run may
+still be running in the same output directory. Check with `squeue -u $USER` and
+wait for it to finish, or [cancel it](../user-guide/monitoring-runs.qmd#cancel). Do not start two runs in the
+same output directory at the same time.
+
+### `Directory cannot be locked` or `MissingInputException`
+
+These messages come from Snakemake, which was used by RENEE 2. You are probably
+still running RENEE 2; check with `renee --version`. See
+[RENEE 2 error messages](migrating-from-renee-2.qmd#renee-2-errors).
+
+## Get help {#get-help}
+
+If your problem is not listed here, see [Getting help](getting-help.qmd) for how
+to report it and what to include.

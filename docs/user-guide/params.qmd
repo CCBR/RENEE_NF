@@ -1,11 +1,11 @@
 ---
-pagetitle: Pipeline Parameters
+title: Pipeline Parameters
 aliases: [params/]
 ---
 
-# How to set pipeline parameters
+## How to set pipeline parameters
 
-{{< include _params-usage.md >}}
+{{< include _params-usage.qmd >}}
 
 {{< include _params-table.qmd >}}
 

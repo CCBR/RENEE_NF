@@ -1,0 +1,51 @@
+---
+title: Run RENEE with test data
+aliases:
+  - /user-guide/test-info/index.html
+---
+
+This example uses four subsampled paired-end libraries (two `WT` and two `KO`)
+and the prebuilt `hg38_36` reference.
+
+## Set up a test run on Biowulf
+
+Follow [Getting started](getting-started.qmd) to start an interactive session and
+load RENEE 3. Then initialize a new run directory to copy the bundled Biowulf
+samplesheet into it (see [`renee init`](../cli/init.qmd)):
+
+```bash
+renee init --output "/data/$USER/renee-test"
+```
+
+The file `assets/samplesheet_biowulf.csv` in that directory points to shared
+Biowulf test FASTQs. On other systems, use the bundled `assets/samplesheet.csv`
+with a reference and QC databases accessible at your site; the Biowulf CSV's
+absolute FASTQ paths will not work there.
+
+## Optional: Run a local stub test
+
+Unlike `-preview`, which does not execute tasks, `-stub` executes stub scripts
+where defined and runs the normal script for any process without a stub. This
+exercises more of the workflow. Use a separate output directory, and don't
+use stub results for analysis.
+
+```bash
+renee run --input "/data/$USER/renee-test/assets/samplesheet_biowulf.csv" \
+    --genome hg38_36 --output "/data/$USER/renee-test-stub" --mode local -stub
+```
+
+## Submit the analysis
+
+```bash
+renee run --input "/data/$USER/renee-test/assets/samplesheet_biowulf.csv" \
+    --genome hg38_36 --output "/data/$USER/renee-test" --mode slurm --wait
+```
+
+This submits the full analysis and waits for the SLURM driver to finish. If it fails,
+see [Troubleshooting](../help/troubleshooting.qmd).
+
+## Find the results
+
+Look in `/data/$USER/renee-test/results/Reports/` for the HTML QC reports and
+`results/DEG_ALL/` under the same run directory for expression tables. See
+[Expected output](output.qmd) to learn what the files mean.

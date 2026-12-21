@@ -1,0 +1,28 @@
+---
+title: Getting help
+---
+
+Before contacting us, check the [FAQ](faq.qmd) and
+[Troubleshooting](troubleshooting.qmd); many common questions and errors are
+answered there.
+
+{{< include ../_help.qmd >}}
+
+## What to include {#what-to-include}
+
+To help us reproduce your problem, please include:
+
+- the RENEE version (`renee --version`),
+- the command you ran,
+- the cluster you used, and the job ID, if any,
+- the failed process and sample name, and
+- the relevant part of the error message.
+
+See [Which log should I open?](troubleshooting.qmd#which-log-should-i-open) for
+where to find this information.
+
+::: {.callout-warning}
+GitHub issues are public. Remove patient identifiers, sensitive
+paths, and passwords before posting, and email us instead if your question
+involves non-public data.
+:::

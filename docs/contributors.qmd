@@ -10,10 +10,29 @@ aliases: [contributors/]
 ```{python}
 #| echo: false
 #| output: asis
-from ccbr_tools.github import print_contributor_images
-print_contributor_images(repo="RENEE_NF", org="CCBR")
+from ccbr_tools.github import get_contrib_html
+from ccbr_tools.pkg_util import get_url_json
+
+# Combine contributors from the Nextflow rewrite and the legacy Snakemake repo
+contribs = {}
+for repo in ("RENEE_NF", "RENEE"):
+    url = f"https://api.github.com/repos/CCBR/{repo}/contributors?per_page=100"
+    for contrib in get_url_json(url):
+        if contrib["html_url"].startswith("https://github.com/apps/"):
+            continue
+        login = contrib["login"]
+        if login in contribs:
+            contribs[login]["contributions"] += contrib["contributions"]
+        else:
+            contribs[login] = dict(contrib)
+
+for contrib in sorted(contribs.values(), key=lambda c: -c["contributions"]):
+    print(get_contrib_html(contrib))
 ```
 
 :::
 
-View the [contributors graph on GitHub](https://github.com/CCBR/RENEE_NF/graphs/contributors) for more details.
+View the contributors graphs on GitHub for
+[RENEE_NF](https://github.com/CCBR/RENEE_NF/graphs/contributors) and the legacy
+[RENEE](https://github.com/CCBR/RENEE/graphs/contributors) repository for more
+details.

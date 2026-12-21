@@ -1,0 +1,92 @@
+---
+title: "renee unlock"
+aliases:
+  - /user-guide/unlock.html
+  - /RNA-seq/unlock/index.html
+---
+
+## About
+
+The `renee` executable is composed of several inter-related sub commands. Run
+`renee -h` to see all of them.
+
+In RENEE 2 (Snakemake), the **`unlock`** sub command removed a lock from a
+pipeline output directory after a run stopped unexpectedly. Snakemake told you
+when this was needed with the error message `Error: Directory cannot be locked`.
+
+**In RENEE 3 (Nextflow), you normally do not need to unlock anything.** Nextflow
+releases its lock automatically when the pipeline stops, whether it finished,
+failed, or was cancelled. To continue a run that stopped, simply run the same
+`renee run` command again in the same `--output` directory; RENEE automatically
+**resumes**, reusing every step that already finished successfully.
+
+<code>renee <b>unlock</b></code> is still available so that existing scripts keep
+working, but it only prints this advice. It does not remove a lock, cancel a job,
+or delete any files.
+
+## Synopsis
+
+```text
+$ renee unlock [-h] --output OUTPUT
+```
+
+The synopsis for this command shows its options and their usage. Optional
+options are shown in square brackets.
+
+### Required arguments
+
+`--output OUTPUT`
+
+> **Output directory of a previous run.**
+>
+> _type: path_
+>
+> Path to a previous run's output directory.
+>
+> **_Example:_** `--output /data/$USER/RENEE_hg38`
+
+### Options
+
+`-h, --help`
+
+> **Display help.**
+>
+> _type: boolean_
+>
+> Shows the command's synopsis, help message, and an example command.
+>
+> **_Example:_** `--help`
+
+## Resuming a stopped run
+
+1. **Make sure the previous run is no longer running.** Do NOT start a second
+   run in the same output directory while the first is still running. See
+   [how to check the status of your run](../user-guide/monitoring-runs.qmd#job-status), and
+   [how to cancel it](../user-guide/monitoring-runs.qmd#cancel) if needed.
+2. **Find and fix the cause** of the failure. See
+   [Troubleshooting](../help/troubleshooting.qmd#job-errors).
+3. **Run the same command again**, with the same `--output`:
+
+   ```bash
+   # Step 0.) Grab an interactive node (do not run on head node)
+   sinteractive --time=12:00:00 --mem=8g --cpus-per-task=4 --gres=lscratch:20
+   module purge
+   module load ccbrpipeliner/9
+
+   # Step 1.) Re-run the same command; finished steps are reused
+   renee run --input samplesheet.csv \
+       --output /data/$USER/RENEE_hg38 \
+       --genome hg38_36 \
+       --mode slurm
+   ```
+
+For resuming to work, keep the hidden `.nextflow/` folder and the `work/` folder
+inside your output directory. Deleting them means the next run starts over from
+the beginning. To intentionally start over, use `--forceall` or a new `--output`
+directory.
+
+If you see an error such as `Unable to acquire lock on session` and you are sure
+no RENEE run is still active in that directory, wait a few minutes and try again.
+If the error persists, [contact us](../help/getting-help.qmd)
+or your cluster's support team; do not delete the `.nextflow/` folder if you want
+to resume.

@@ -1,0 +1,75 @@
+---
+title: FAQ
+aliases:
+  - /general-questions/index.html
+  - /general-questions.html
+---
+
+Answers to the most common questions about RENEE. If a run failed, see
+[Troubleshooting](troubleshooting.qmd). If your question is not answered here,
+see [Getting help](getting-help.qmd).
+
+## Getting started
+
+**Q. I have never used the command line or a cluster. Where do I start?**
+
+**A.** Follow [Getting started](../user-guide/getting-started.qmd) step by step; it
+shows every command you need to type. If you prefer not to type commands, you can
+use the [graphical interface](../cli/gui.qmd) for most analyses. Biowulf also
+offers [training and online classes](https://hpc.nih.gov/training/) on using the
+cluster.
+
+**Q. Can I run RENEE outside Biowulf or FRCE?**
+
+**A.** Yes. See [Running RENEE in other environments](../user-guide/other-environments.qmd)
+for installation, reference setup, and examples for other clusters or local
+execution.
+
+**Q. I used RENEE 2 before. What do I need to change?**
+
+**A.** For most people, very little. Load the latest module
+(`module load ccbrpipeliner/9`), write pipeline options with underscores instead
+of hyphens (`--small_rna` instead of `--small-rna`), and use a **new output
+directory**. Your results are now in the `results/` folder of the output
+directory. See [Migrating from RENEE 2](migrating-from-renee-2.qmd)
+for details.
+
+**Q. Do I have to rerun my old RENEE 2 projects?**
+
+**A.** No. Results from RENEE 2 are still valid. However, if you add new samples
+to an old project, process all of the samples with the same RENEE version and
+reference genome so that they can be compared fairly.
+
+**Q. Which reference genome should I use?**
+
+**A.** Use the same assembly as any other data you want to compare with, and
+usually the newest annotation available for it. See
+[Reference genomes](../user-guide/genomes.qmd#reference-genomes).
+
+**Q. How do I know whether my run finished?**
+
+**A.** On Biowulf, you get an email when the main `RENEE` job ends. You can also
+check its status with `sjobs` or the Biowulf dashboard. See
+[Monitoring runs](../user-guide/monitoring-runs.qmd).
+
+**Q. Does RENEE find differentially expressed genes?**
+
+**A.** No. RENEE stops at the counts table
+(`results/DEG_ALL/RSEM.genes.expected_count.all_samples.txt`) and quality-control
+reports. Use the counts table as the input for differential expression analysis,
+for example on [NIDAP](../cli/run.qmd#analysis-options) or with an R package
+such as DESeq2, edgeR, or limma-voom. See [Expected output](../user-guide/output.qmd).
+
+## Contribute {#contribute}
+
+**Q. I would like to contribute to RENEE. How do I get involved?**
+
+**A.** See [How to contribute](../contributing.qmd) for the developer guide, and
+the [issue tracker](https://github.com/CCBR/RENEE_NF/issues) for open issues. You
+can also ⭐ the project on [GitHub](https://github.com/CCBR/RENEE_NF)!
+
+## Additional support {#additional-support}
+
+**Q. I have a question that is not answered here. How can I reach you?**
+
+**A.** See [Getting help](getting-help.qmd).

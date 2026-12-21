@@ -1,37 +1,22 @@
 project:
   type: website
   output-dir: _site
-  render:
-    - "*.md"
-    - "*.qmd"
-    - "user-guide/*.md"
-    - "user-guide/*.qmd"
-    - "!_*.md"
-    - "!**/_*.qmd"
+  pre-render: cp ../CITATION.cff CITATION.cff
   resources:
-    - "_extensions/CCBR/LICENSE.md"
+    - CITATION.cff
 
 website:
   title: RENEE
-  description: Bulk RNA-seq pipeline in Nextflow
-  site-url: https://ccbr.github.io/RENEE_NF/
+  description: Bulk RNA-seq analysis with Nextflow
+  site-url: https://ccbr.github.io/RENEE_NF
   repo-url: https://github.com/CCBR/RENEE_NF
   repo-subdir: docs
   repo-branch: main
   repo-actions: [edit, issue]
   page-navigation: true
   search:
-    location: sidebar
+    location: navbar
   navbar:
-    left:
-      - href: index.md
-        text: Background
-      - href: user-guide/getting-started.md
-        text: Usage
-      - href: contributing.md
-        text: FAQ
-      - href: changelog.md
-        text: Changelog
     right:
       - icon: github
         href: https://github.com/CCBR/RENEE_NF
@@ -39,55 +24,62 @@ website:
   sidebar:
     style: docked
     contents:
-      - href: index.md
-        text: Background
-      - section: Usage
+      - href: index.qmd
+        text: Home
+      - href: theory.qmd
+      - section: User guide
+        href: user-guide/getting-started.qmd
         contents:
-          - href: user-guide/getting-started.md
-            text: 1. Getting Started
-          - href: user-guide/preparing-files.md
-            text: 2. Preparing Files
-          - href: user-guide/run.md
-            text: 3. Running the Pipeline
-          - href: user-guide/output.md
-            text: 4. Expected Output
-          - href: user-guide/test-info.md
-            text: 5. Running Test Data
+          - href: user-guide/getting-started.qmd
+          - href: user-guide/test-data.qmd
+          - href: user-guide/preparing-files.qmd
           - href: user-guide/params.qmd
-            text: Pipeline Parameters
           - href: user-guide/genomes.qmd
-            text: Reference Genomes
-          - href: user-guide/troubleshooting.md
-            text: Troubleshooting
-          - href: snakemake-backward-compatibility.md
-            text: Migrating from Snakemake
-      - section: FAQ
+          - href: user-guide/output.qmd
+          - href: user-guide/monitoring-runs.qmd
+      - section: Command line
+        href: cli/index.qmd
         contents:
-          - href: contributing.md
-            text: How to contribute
+          - href: cli/init.qmd
+            text: init
+          - href: cli/run.qmd
+            text: run
+          - href: cli/build.qmd
+            text: build
+          - href: cli/cache.qmd
+            text: cache
+          - href: cli/gui.qmd
+            text: gui
+      - section: Help
+        href: help/faq.qmd
+        contents:
+          - href: help/faq.qmd
+          - href: help/troubleshooting.qmd
+          - href: help/migrating-from-renee-2.qmd
+          - href: help/getting-help.qmd
+      - section: About
+        href: citation.qmd
+        contents:
+          - href: citation.qmd
           - href: contributors.qmd
-            text: Contributors
-      - href: changelog.md
-        text: Changelog
+          - href: contributing.qmd
+            text: How to contribute
+          - href: license.qmd
+          - href: changelog.qmd
   page-footer:
     left: |
       Copyright &copy; 2023
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
     right:
-      - text: RENEE License
-        href: https://github.com/CCBR/RENEE_NF/blob/main/LICENSE
-      - text: CCBR
-        href: https://bioinformatics.cancer.gov/
-      - text: Docker Hub
-        href: https://hub.docker.com/orgs/nciccbr/repositories
+      - text: bioinformatics.ccr.cancer.gov
+        href: https://bioinformatics.ccr.cancer.gov/
+
+format:
+  fnl-html:
+    toc: true
+    code-copy: true
 
 filters:
   - version-selector
 version-selector:
   placement: navbar-left
-
-format:
-  fnl-html:
-    from: markdown+alerts+gfm_auto_identifiers
-    toc: true
-    code-copy: true

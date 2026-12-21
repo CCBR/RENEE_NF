@@ -1,0 +1,5 @@
+Come across a **bug**? Open an [issue](https://github.com/CCBR/RENEE_NF/issues) and include a minimal reproducible example.
+
+Have a **question**? Open an [issue](https://github.com/CCBR/RENEE_NF/issues) or email [CCBR_Pipeliner@mail.nih.gov](mailto:CCBR_Pipeliner@mail.nih.gov), especially if your question involves non-public data.
+
+Want to **contribute** to this project? Check out the [contributing guidelines](https://github.com/CCBR/RENEE_NF/blob/main/.github/CONTRIBUTING.md).

@@ -1,0 +1,77 @@
+---
+title: RENEE
+subtitle: "**R**na s**E**quencing a**N**alysis pip**E**lin**E**"
+aliases:
+  - /RNA-seq/index.html
+---
+
+An open-source, reproducible, and scalable solution for analyzing RNA-seq data.
+
+::: {.callout-note}
+
+## Using RENEE 2 or earlier?
+
+Starting with version 3.0.0, RENEE runs on [Nextflow](https://www.nextflow.io/)
+instead of Snakemake. You still use the same `renee` command, and most of your
+commands only need small changes. See
+[Migrating from RENEE 2](help/migrating-from-renee-2.qmd) for what
+changed, and the [legacy documentation](https://ccbr.github.io/RENEE/) for
+RENEE 2 and earlier.
+:::
+
+## Introduction
+
+{{< include _overview.qmd >}}
+
+## RENEE pipeline
+
+{{< include _pipeline.qmd >}}
+
+To learn more about RNA-seq experimental design, quality control, and how these
+steps work, see [Theory](theory.qmd). Full references for each tool are listed on
+the [Tools and references](theory.qmd#tools-used) section.
+
+### Reference genomes
+
+Pre-built reference genomes are provided on Biowulf and FRCE for a number of
+different annotation versions. View the list here:
+[Reference genomes](user-guide/genomes.qmd#reference-genomes).
+
+If you would like to use a custom reference that is not already listed, you can
+prepare it with the [`renee build`](cli/build.qmd) command.
+
+### Dependencies
+
+**Requires:** [Nextflow](https://www.nextflow.io/) and a container engine:
+[Singularity/Apptainer](https://apptainer.org/) or
+[Docker](https://www.docker.com/).
+
+> **NOTE:**
+>
+> <ins>Biowulf and FRCE users</ins>: everything you need is already installed.
+> Please skip this step, as `module load ccbrpipeliner/9` loads RENEE together with
+> Nextflow and a container engine (Apptainer on Biowulf, Singularity on FRCE).
+
+Nextflow orchestrates the execution of each step in the pipeline. To guarantee
+reproducibility, each step relies on pre-built container images from
+[DockerHub](https://hub.docker.com/orgs/nciccbr/repositories). Nextflow downloads
+these images and saves them onto the local filesystem prior to job execution,
+and as such, Nextflow and a container engine are the only two dependencies. See
+[Other environments](user-guide/other-environments.qmd) for how to install
+RENEE outside Biowulf and FRCE.
+
+## Quickstart
+
+A typical run on Biowulf looks like this:
+
+{{< include _quickstart.qmd >}}
+
+View the [user guide](./user-guide/getting-started.qmd) for more detailed
+information on how to run RENEE.
+
+## Help and citation
+
+If you run into a problem, see [Troubleshooting](help/troubleshooting.qmd),
+the [FAQ](help/faq.qmd), and [Getting help](help/getting-help.qmd). See [Citation](citation.qmd) for
+how to cite RENEE and acknowledge Biowulf, and the [changelog](changelog.qmd)
+for version notes.

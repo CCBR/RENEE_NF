@@ -1,0 +1,58 @@
+---
+format:
+  gfm:
+    wrap: preserve
+---
+
+<!-- README.md is generated from README.qmd. Edit the source and run `quarto render README.qmd`. -->
+
+# RENEE
+
+**R**na s**E**quencing a**N**alysis pip**E**lin**E** in Nextflow
+
+[![build](https://github.com/CCBR/RENEE_NF/actions/workflows/build-nextflow.yml/badge.svg)](https://github.com/CCBR/RENEE_NF/actions/workflows/build-nextflow.yml)
+[![docs](https://github.com/CCBR/RENEE_NF/actions/workflows/docs-quarto.yml/badge.svg)](https://github.com/CCBR/RENEE_NF/actions/workflows/docs-quarto.yml)
+
+::: {.callout-warning}
+This pipeline is under active development. We are accepting beta testers! Please report any issues you encounter (see [Help & contributing](#help--contributing)).
+:::
+
+See the [documentation site](https://ccbr.github.io/RENEE_NF/) for the full user guide.
+
+Starting with v3.0.0, RENEE uses Nextflow and is run with the `renee` CLI.
+Versions below v3.0.0 use Snakemake ([legacy documentation](https://ccbr.github.io/RENEE/)).
+If you used RENEE 2 before, see [Migrating from RENEE 2](docs/help/migrating-from-renee-2.qmd).
+
+## Introduction
+
+{{< include docs/_overview.qmd >}}
+
+## Overview
+
+{{< include docs/_pipeline.qmd >}}
+
+To learn more about RNA-seq experimental design, quality control, and the tools RENEE uses, see [Theory](docs/theory.qmd).
+
+## Quick start
+
+RENEE is installed on Biowulf and FRCE.
+A typical run on Biowulf looks like this:
+
+{{< include docs/_quickstart.qmd >}}
+
+See [Getting started](docs/user-guide/getting-started.qmd) for a step-by-step walkthrough,
+[Reference genomes](docs/user-guide/genomes.qmd) for the prebuilt genomes and how to build your own,
+and [Other environments](docs/user-guide/other-environments.qmd) to run RENEE outside Biowulf and FRCE.
+
+## Help & contributing
+
+{{< include docs/_help.qmd >}}
+
+## Citation
+
+See [Citation](docs/citation.qmd) for how to cite RENEE and acknowledge Biowulf.
+
+## About
+
+This repo was originally generated from the [CCBR Nextflow Template](https://github.com/CCBR/CCBR_NextflowTemplate).
+The template takes inspiration from [nektool](https://github.com/beardymcjohnface/nektool) and the [nf-core](https://nf-co.re/) template, and relies on [nf-core](https://github.com/nf-core/modules) and [custom](https://github.com/CCBR/nf-modules) modules.

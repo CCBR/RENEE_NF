@@ -90,13 +90,12 @@
                     "exists": true,
                     "mimetype": "text/csv",
                     "pattern": "^.+\\.csv$",
-                    "description": "Path to comma-separated file containing information about the samples in the experiment.",
-                    "help_text": "You will need to create a design file with information about the samples in your experiment before running the pipeline. Use this parameter to specify its location. It has to be a comma-separated file with 3 columns, and a header row.",
+                    "description": "Path to a CSV with the header columns sample, replicate, fastq_1, and fastq_2 and one row per library. Leave fastq_2 empty for single-end libraries. A nonempty replicate label is appended to the sample name in outputs.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "genome": {
                     "type": "string",
-                    "description": "Reference genome (e.g. hg38, mm10). This can be a genome in conf/genomes.config, or see 'Custom genome options' to build a custom reference from a fasta & gtf file."
+                    "description": "Genome and annotation preset available for your site profile (e.g. hg38_36 on Biowulf), or a custom preset loaded through Nextflow configuration."
                 },
                 "star_index": {
                     "type": "string",
@@ -125,8 +124,7 @@
                 "small_rna": {
                     "type": "boolean",
                     "default": false,
-                    "description": "Use ENCODE's recommendations for small RNA libraries.",
-                    "help_text": "Use this option with rRNA-depleted libraries that have been size selected to be shorter than 200bp, which enriches for small RNA species such as miRNAs, siRNAs, or piRNAs. Reads are trimmed to a minimum length of 16 bp and aligned with STAR in a single pass, matching the `star_small` rule in RENEE, which follows ENCODE's recommendations for small RNA. This option is only supported with single-end data and cannot be combined with star_2_pass_basic."
+                    "description": "Use ENCODE's recommendations for single-end small RNA libraries (rRNA-depleted and size-selected below 200 bp). Reads are trimmed to a minimum length of 16 bp and aligned in a single STAR pass. Cannot be combined with star_2_pass_basic."
                 },
                 "picard_strand_specificity": {
                     "type": "string",
@@ -161,7 +159,7 @@
                         "rellink",
                         "symlink"
                     ],
-                    "description": "How to publish files to the results directory. This parameter sets Nextflow's workflow.output.mode configuration option."
+                    "description": "How to publish results. The default (link) creates hard links, which remain readable after work/ is removed. Keep work/ to resume a run. Use copy when the work and results directories are on different filesystems."
                 }
             }
         },

@@ -1,0 +1,39 @@
+---
+title: Running RENEE in other environments
+---
+
+On Biowulf or FRCE, [load RENEE from the `ccbrpipeliner` module](getting-started.qmd)
+instead of installing it yourself. Use these instructions for other clusters or
+workstations.
+
+## Set up the environment
+
+Ask your system administrator which modules provide the following, or install
+them yourself:
+
+- [Nextflow](https://www.nextflow.io/docs/latest/install.html) 25.10 or later
+- A container engine: Singularity/Apptainer (most clusters) or Docker
+- Python 3.11 or later, for the `renee` command
+
+Install the `renee` command in a dedicated Python environment:
+
+```bash
+python3 -m venv ~/renee-env
+source ~/renee-env/bin/activate
+python -m pip install git+https://github.com/CCBR/RENEE_NF
+renee --version
+```
+
+For reproducibility, append `@TAG` to the installation URL, replacing `TAG`
+with the tag of a specific [release](https://github.com/CCBR/RENEE_NF/releases).
+
+## Prepare resources and run
+
+The prebuilt references and shared resources on Biowulf and FRCE are not
+available on other systems. Before running your samples,
+[build a custom reference](genomes.qmd#build-a-custom-reference) and
+[download the shared screening databases](../cli/build.qmd#shared-resources).
+
+See the [`renee run` examples for a Slurm cluster](../cli/run.qmd#generic-slurm-cluster)
+or [local execution](../cli/run.qmd#local-execution) to choose a container
+profile and pass the paths to those resources.

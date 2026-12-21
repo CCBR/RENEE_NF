@@ -1,0 +1,111 @@
+---
+title: Monitoring runs
+---
+
+After you [submit a run](getting-started.qmd), use this page to check on it,
+cancel it, or resume it. If a run failed, see
+[Troubleshooting](../help/troubleshooting.qmd).
+
+## Check the status of a run {#job-status}
+
+When you submit RENEE with `--mode slurm` (the default), it prints a
+**job ID**. This is the main (driver) job, named `RENEE`, which runs the
+pipeline and submits a separate job for each step. On Biowulf, you will receive
+an email when this job starts and when it ends, with a header like
+
+`Slurm Job_id=xxxx Name=RENEE Ended, Run time xx:xx:xx, COMPLETED, ExitCode 0`
+
+`COMPLETED` with `ExitCode 0` means the pipeline finished successfully. Any other
+status (for example `FAILED`) means something went wrong; see
+[Troubleshooting](../help/troubleshooting.qmd#q-failed).
+
+To check on a run while it is going, use any of the methods below.
+
+### Biowulf dashboard
+
+You can check the status of Biowulf jobs through your
+[user dashboard](https://hpc.nih.gov/dashboard/).
+
+The main job is named `RENEE`. The jobs it submits for each step are named
+`nf-` followed by the step name and the sample, for example
+`nf-STAR_ALIGN_WF_STAR_ALIGN_PASS2_(WT_S1)`.
+
+### Query the job scheduler
+
+SLURM has built-in commands that allow a user to view the status of jobs
+submitted to the cluster.
+
+**Method 1:** To see what jobs you have running, run the following command:
+
+```bash
+squeue -u $USER
+```
+
+**Method 2:** You can also run this alternative command (on Biowulf) to check the
+status of your running jobs:
+
+```bash
+sjobs
+```
+
+**Method 3:** To see the status of a job that has already finished, use
+`sacct` with the job ID printed when you submitted the run:
+
+```bash
+sacct -j JOB_ID --format=JobID,JobName,State,ExitCode,Elapsed
+```
+
+### Log file
+
+The progress of the pipeline is written to `log/slurm_JOB_ID.log` inside your
+output directory. It lists each step as it is submitted, for example:
+
+```text
+[e5/f6a7b8] Submitted process > STAR_ALIGN_WF:STAR_ALIGN_PASS2 (WT_S1)
+```
+
+When the run finishes, the end of the log shows a summary, including the number
+of tasks that `Succeeded` (and `Failed`, if any).
+
+::: {.callout-tip}
+A successful submission does not mean the analysis finished. If you want the
+`renee run` command to wait until the pipeline is done and report whether it
+succeeded, add `--wait`.
+:::
+
+## Cancel a run {#cancel}
+
+Sometimes, you might need to manually stop a RENEE run prematurely,
+perhaps because the run was configured incorrectly or a job is stalled.
+
+To stop a RENEE run, cancel the main job. Find its job ID with `sjobs` or
+`squeue -u $USER` (it is named `RENEE`), then use
+[`scancel`](https://hpc.nih.gov/docs/userguide.html#delete):
+
+```bash
+scancel JOB_ID
+```
+
+Nextflow then tries to cancel the jobs it submitted for each step. After a minute
+or two, check that no jobs from this run are left with `squeue -u $USER` (their
+names start with `nf-`). If some are still running, cancel them individually with
+`scancel`, after checking that they belong to the run you want to stop.
+
+For a local run (`--mode local`), press `Ctrl+C` in the terminal where it is
+running. Closing the terminal or the GUI does **not** cancel jobs that were
+submitted to SLURM.
+
+Unlike RENEE 2, you do **not** need to unlock the output directory after
+cancelling a run.
+
+## Resume or restart a run
+
+First fix the cause of the problem, then run the **same command** again
+with the same `--output` directory. RENEE automatically resumes the run: steps
+that already finished successfully are reused, and only the remaining steps are
+run.
+
+For this to work, do not delete the hidden `.nextflow/` folder or the `work/`
+folder in your output directory. If you have changed your inputs or options,
+the steps affected by the change are re-run automatically. To start over from
+the beginning, use a new `--output` directory or add `--forceall`.

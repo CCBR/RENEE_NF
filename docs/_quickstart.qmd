@@ -1,0 +1,24 @@
+```bash
+# Grab an interactive node (do not run on the head node!)
+sinteractive --time=12:00:00 --mem=8g --cpus-per-task=4 --gres=lscratch:20
+module load ccbrpipeliner/9
+
+# Initialize the output directory (recommended)
+renee init --output /data/$USER/RENEE_hg38
+
+# Preview locally without executing tasks
+renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
+    --output /data/$USER/RENEE_hg38 \
+    --genome hg38_36 \
+    --mode local -preview
+
+# Submit the full analysis to the cluster
+renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
+    --output /data/$USER/RENEE_hg38 \
+    --genome hg38_36 \
+    --mode slurm
+```
+
+On a Biowulf student account, add `-profile student` to the `renee run` command.
+It submits the SLURM driver and tasks to the student partition, caps tasks at
+8 hours and 32 CPUs, and limits the queue to 10 jobs.
