@@ -5,7 +5,7 @@ aliases: [params/]
 
 # How to set pipeline parameters
 
-{{< include _params-usage.md >}}
+{{< include _params-usage.qmd >}}
 
 {{< include _params-table.qmd >}}
 

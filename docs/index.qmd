@@ -14,7 +14,7 @@ An open-source, reproducible, and scalable solution for analyzing RNA-seq data.
 Starting with version 3.0.0, RENEE runs on [Nextflow](https://www.nextflow.io/)
 instead of Snakemake. You still use the same `renee` command, and most of your
 commands only need small changes. See
-[Migrating from Snakemake RENEE](snakemake-backward-compatibility.md) for what
+[Migrating from Snakemake RENEE](snakemake-backward-compatibility.qmd) for what
 changed, and the [legacy documentation](https://ccbr.github.io/RENEE/) for
 RENEE 2 and earlier.
 :::
@@ -162,23 +162,23 @@ reproducibility, each step relies on pre-built container images from
 [DockerHub](https://hub.docker.com/orgs/nciccbr/repositories). Nextflow downloads
 these images and saves them onto the local filesystem prior to job execution,
 and as such, Nextflow and a container engine are the only two dependencies. See
-[Getting started](user-guide/getting-started.md#other-systems) for how to install
+[Getting started](user-guide/getting-started.qmd#other-systems) for how to install
 RENEE on other systems.
 
 ## 3. Run the RENEE pipeline
 
 New to RENEE? Follow these pages in order:
 
-1. **[Getting started](user-guide/getting-started.md):** log in to Biowulf, load
+1. **[Getting started](user-guide/getting-started.qmd):** log in to Biowulf, load
    RENEE, and run your first analysis step by step.
-2. **[Preparing input files](user-guide/preparing-files.md):** name your FASTQ
+2. **[Preparing input files](user-guide/preparing-files.qmd):** name your FASTQ
    files or write a samplesheet.
-3. **[Try the test data](user-guide/test-info.md):** a small example dataset to
+3. **[Try the test data](user-guide/test-data.qmd):** a small example dataset to
    check that everything works.
-4. **[renee run](user-guide/run.md)** or the
+4. **[renee run](user-guide/run.qmd)** or the
    **[graphical interface](user-guide/gui.qmd):** all of the options for running
    the pipeline.
-5. **[Expected output](user-guide/output.md):** what each output file is and
+5. **[Expected output](user-guide/output.qmd):** what each output file is and
    where to start.
 
 A typical run on Biowulf looks like this:
@@ -201,7 +201,7 @@ renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
 
 ## 4. Help and citation
 
-If you run into a problem, see [Troubleshooting](user-guide/troubleshooting.md)
-and [General questions](general-questions.qmd). To cite RENEE, run `renee cite`,
-and please also [acknowledge Biowulf](resources.qmd#acknowledgements) if you used
-it. See the [changelog](changelog.md) for version notes.
+If you run into a problem, see [Troubleshooting](user-guide/troubleshooting.qmd)
+and [General questions](general-questions.qmd). See [Citation](cite.qmd) for
+how to cite RENEE and acknowledge Biowulf, and the [changelog](changelog.qmd)
+for version notes.

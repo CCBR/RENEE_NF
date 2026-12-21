@@ -60,10 +60,10 @@ options are shown in square brackets.
 
 1. **Make sure the previous run is no longer running.** Do NOT start a second
    run in the same output directory while the first is still running. See
-   [how to check the status of your run](troubleshooting.md#job-status), and
-   [how to cancel it](troubleshooting.md#cancel) if needed.
+   [how to check the status of your run](troubleshooting.qmd#job-status), and
+   [how to cancel it](troubleshooting.qmd#cancel) if needed.
 2. **Find and fix the cause** of the failure. See
-   [Troubleshooting](troubleshooting.md#job-errors).
+   [Troubleshooting](troubleshooting.qmd#job-errors).
 3. **Run the same command again**, with the same `--output`:
 
    ```bash

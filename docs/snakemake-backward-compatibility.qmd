@@ -1,5 +1,6 @@
 ---
-title: Migrating from Snakemake RENEE
+title: Migrating from RENEE 2
+description: RENEE 2 uses Snakemake; RENEE >= 3 uses Nextflow.
 aliases:
   - /snakemake-backward-compatibility/index.html
 ---
@@ -24,8 +25,8 @@ across versions.
 | Restart after fixing the error; unlock stale Snakemake state when needed. | Rerun after fixing the error. RENEE uses `-resume` by default; keep `.nextflow/` and the task work directory. No manual unlock is normally needed. |
 | Most pipeline flags use hyphens, e.g. `--small-rna`.                      | Pipeline flags use underscores, e.g. `--small_rna`. Launcher options such as `--dry-run` retain their spelling.                                    |
 
-See [Troubleshooting](user-guide/troubleshooting.md) for a step-by-step guide and
-[Expected output](user-guide/output.md) before updating any scripts that read
+See [Troubleshooting](user-guide/troubleshooting.qmd) for a step-by-step guide and
+[Expected output](user-guide/output.qmd) before updating any scripts that read
 result paths.
 
 ## Rules, processes, and tasks
@@ -85,7 +86,7 @@ cat .command.err   # full error message
 cat .command.sh    # the command that was run
 ```
 
-See [Troubleshooting](user-guide/troubleshooting.md#q-failed) for more help.
+See [Troubleshooting](user-guide/troubleshooting.qmd#q-failed) for more help.
 
 ## Parameter names: kebab-case to snake_case
 

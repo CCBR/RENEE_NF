@@ -12,9 +12,9 @@ RENEE is an open-source, reproducible, and scalable pipeline for analyzing RNA-s
 Starting with v3.0.0, RENEE uses Nextflow and is run with the `renee` CLI.
 Versions below v3.0.0 use Snakemake ([see legacy Snakemake pipeline here](https://ccbr.github.io/RENEE/latest)).
 For CLI option mappings and migration examples, see the
-[Snakemake backward-compatibility guide](https://github.com/CCBR/RENEE_NF/blob/main/docs/snakemake-backward-compatibility.md).
+[Snakemake backward-compatibility guide](https://github.com/CCBR/RENEE_NF/blob/main/docs/snakemake-backward-compatibility.qmd).
 See the [documentation site](https://ccbr.github.io/RENEE_NF/) for the full guide,
-or start with [setup and test data](docs/user-guide/getting-started.md).
+or start with [setup and test data](docs/user-guide/getting-started.qmd).
 
 ## Introduction
 

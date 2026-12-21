@@ -71,7 +71,7 @@ file (ref.fa) and a GTF file (genes.gtf), `renee build` creates all of the
 reference files needed to run the RENEE pipeline. Once the build pipeline
 completes, you can supply the newly generated `.config` file to the `--genome`
 option of `renee run`. For more information, please see the help pages for the
-[run](user-guide/run.md) and [build](user-guide/build.qmd) sub commands.
+[run](user-guide/run.qmd) and [build](user-guide/build.qmd) sub commands.
 
 ## 2. Tools
 
@@ -125,8 +125,7 @@ This work utilized the computational resources of the NIH HPC Biowulf cluster. (
 
 ### 3.2 RENEE
 
-Please also cite RENEE itself. Run `renee cite` to print the citation, or see
-the [citation file](https://github.com/CCBR/RENEE_NF/blob/main/CITATION.cff).
+Please also [cite RENEE](cite.qmd).
 RENEE is maintained by the
 [CCR Collaborative Bioinformatics Resource](https://bioinformatics.ccr.cancer.gov/ccbr/);
 see the [contributors](contributors.qmd).

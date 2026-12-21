@@ -20,7 +20,7 @@ If you are planning an experiment or are new to RNA-seq, start with the
 
 Here is a list of the available `renee` sub commands:
 
-- [**`run`**](run.md): run the RNA-seq pipeline
+- [**`run`**](run.qmd): run the RNA-seq pipeline
 - [**`build`**](build.qmd): build reference files for a new genome or annotation
 - [**`cache`**](cache.qmd): cache software containers locally
 - [**`unlock`**](unlock.qmd): explains how to restart a stopped run
@@ -37,7 +37,7 @@ RENEE 3 runs on Nextflow instead of Snakemake. The `renee` command is the same,
 but pipeline options now use underscores instead of hyphens (for example,
 `--star_2_pass_basic` instead of `--star-2-pass-basic`) and you will find logs
 and results in different places. See
-[Migrating from Snakemake](../snakemake-backward-compatibility.md) for a
+[Migrating from Snakemake](../snakemake-backward-compatibility.qmd) for a
 side-by-side comparison.
 :::
 
@@ -183,8 +183,8 @@ the new reference is described by
 ## 4. Running RENEE
 
 Before running your own data, we recommend running the small
-[test dataset](test-info.md) once to make sure everything works. To analyze your
-own samples, first [prepare your files](preparing-files.md): you will need a
+[test dataset](test-data.qmd) once to make sure everything works. To analyze your
+own samples, first [prepare your files](preparing-files.qmd): you will need a
 **samplesheet**, a small spreadsheet (CSV file) that lists each sample and the
 location of its FASTQ files.
 
@@ -230,8 +230,8 @@ renee run \
 
 RENEE prints a SLURM **job ID** and you will receive an email when the pipeline
 starts and ends. You can close your terminal; the pipeline keeps running on the
-cluster. See [Troubleshooting](troubleshooting.md#job-status) to check on your
-run, and [Expected output](output.md) to explore your results, starting with
+cluster. See [Troubleshooting](troubleshooting.qmd#job-status) to check on your
+run, and [Expected output](output.qmd) to explore your results, starting with
 the QC reports.
 
 Prefer pointing and clicking? See the [graphical interface](gui.qmd).

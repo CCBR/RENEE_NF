@@ -26,7 +26,7 @@ gene and transcript levels.
 ::: {.callout-note}
 RENEE produces quality-control reports and expression tables. It does **not**
 test which genes are differentially expressed between your conditions; that is
-a separate, downstream statistical analysis. See [Expected output](user-guide/output.md)
+a separate, downstream statistical analysis. See [Expected output](user-guide/output.qmd)
 for the files to use as a starting point.
 :::
 
@@ -174,7 +174,7 @@ There are many open-source tools for assessing data quality, and you need to
 know which to use and when. This section covers QC checks at different stages of
 an RNA-seq analysis, based on the tools RENEE runs for you. Most results are
 summarized in the MultiQC and RNA reports described in
-[Expected output](user-guide/output.md).
+[Expected output](user-guide/output.qmd).
 
 ### 3.1 Pre-alignment
 
@@ -305,7 +305,7 @@ By default, RENEE uses a multi-sample two-pass approach: splice junctions found
 in all samples during the first pass are provided to the second pass. With
 `--star_2_pass_basic`, each sample is instead aligned in its own two-pass mode,
 which is recommended for sets of unrelated samples (see
-[Run RENEE](user-guide/run.md#analysis-options)). For suitable paired-end data,
+[Run RENEE](user-guide/run.qmd#analysis-options)). For suitable paired-end data,
 RENEE also runs **Arriba** to predict gene fusions.
 
 #### 4.1.3 Quantification {#quantification}
@@ -320,5 +320,5 @@ TPM and FPKM tables are provided for exploration, but count-based differential
 expression tools (such as DESeq2, edgeR, or limma-voom) expect the
 **expected counts** table and apply their own normalization.
 
-See [Expected output](user-guide/output.md) for what to open first and
+See [Expected output](user-guide/output.qmd) for what to open first and
 [Resources](resources.qmd) for references and tool documentation.

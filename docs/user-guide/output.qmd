@@ -188,7 +188,7 @@ pipeline_info/
 The log of the main pipeline job is **not** in `results/`. It is in the `log/`
 folder of the output directory (`log/slurm_JOBID.log`), next to the detailed
 `.nextflow.log`. These are the files to check if the pipeline fails; see
-[Troubleshooting](troubleshooting.md#which-log-should-i-open).
+[Troubleshooting](troubleshooting.qmd#which-log-should-i-open).
 
 ### 8. `preseq`
 
@@ -282,7 +282,7 @@ cutadapt/
 
 ### 16. `NIDAP`
 
-Only created with [`--create_nidap_folder`](run.md#analysis-options). Contains
+Only created with [`--create_nidap_folder`](run.qmd#analysis-options). Contains
 copies of the files needed to continue the analysis on NIDAP: the RNA report,
 the MultiQC report, and the gene and isoform FPKM tables.
 

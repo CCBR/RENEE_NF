@@ -25,7 +25,7 @@ Pipeline options now use **underscores** instead of hyphens (for example
 `--star_2_pass_basic`, `--small_rna`, `--shared_resources`, `--sif_cache`,
 `--tmp_dir`). Options that belong to the `renee` launcher itself, such as
 `--output`, `--mode`, and `--dry-run`, keep their original spelling. See
-[Migrating from Snakemake](../snakemake-backward-compatibility.md#complete-option-mapping)
+[Migrating from Snakemake](../snakemake-backward-compatibility.qmd#complete-option-mapping)
 for the complete list.
 :::
 
@@ -77,7 +77,7 @@ argument will result in an error.
 > _type: file_
 >
 > The recommended input is a **samplesheet**: a CSV file listing each sample and
-> the full path to its FASTQ files. See [Preparing files](preparing-files.md)
+> the full path to its FASTQ files. See [Preparing files](preparing-files.qmd)
 > for how to create one.
 >
 > For compatibility with RENEE 2, you can instead give one or more gzipped FASTQ
@@ -396,7 +396,7 @@ Each of the following arguments is optional.
 On Biowulf, getting started with the pipeline is fast and easy! The pipeline
 comes with prebuilt human and mouse reference genomes. In the example below, we
 use the prebuilt human reference genome. Replace `samplesheet.csv` with the path
-to your [samplesheet](preparing-files.md).
+to your [samplesheet](preparing-files.qmd).
 
 ```bash
 # Step 0.) Grab an interactive node (do not run on head node)
@@ -488,8 +488,8 @@ renee run --input samplesheet.csv \
 
 ## 4. After you submit
 
-- **Check progress:** see [Troubleshooting](troubleshooting.md#job-status).
-- **Find your results:** see [Expected output](output.md). Results are in
+- **Check progress:** see [Troubleshooting](troubleshooting.qmd#job-status).
+- **Find your results:** see [Expected output](output.qmd). Results are in
   `results/` inside your `--output` directory.
 - **Something failed?** Fix the problem and run the **same command** again. RENEE
   resumes from where it stopped; see [Unlock and resume](unlock.qmd).

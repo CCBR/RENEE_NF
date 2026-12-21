@@ -1,15 +1,6 @@
 project:
   type: website
   output-dir: _site
-  render:
-    - "*.md"
-    - "*.qmd"
-    - "user-guide/*.md"
-    - "user-guide/*.qmd"
-    - "!_*.md"
-    - "!**/_*.qmd"
-  resources:
-    - "_extensions/CCBR/LICENSE.md"
 
 website:
   title: RENEE
@@ -23,17 +14,6 @@ website:
   search:
     location: sidebar
   navbar:
-    left:
-      - text: About
-        href: index.md
-      - text: Getting started
-        href: user-guide/getting-started.md
-      - text: Expected output
-        href: user-guide/output.md
-      - text: Troubleshooting
-        href: user-guide/troubleshooting.md
-      - text: Migrating from RENEE 2
-        href: snakemake-backward-compatibility.md
     right:
       - icon: github
         href: https://github.com/CCBR/RENEE_NF
@@ -41,63 +21,50 @@ website:
   sidebar:
     style: docked
     contents:
-      - href: index.md
-        text: About
+      - href: index.qmd
+        text: Home
       - href: theory.qmd
         text: Theory
       - section: Getting started
         contents:
-          - href: user-guide/getting-started.md
-            text: Getting started
-          - href: user-guide/preparing-files.md
-            text: Preparing input files
-          - href: user-guide/test-info.md
-            text: Test data
+          - href: user-guide/getting-started.qmd
+          - href: user-guide/preparing-files.qmd
+          - href: user-guide/test-data.qmd
       - section: Command line
         contents:
-          - href: user-guide/run.md
-            text: renee run
-          - href: user-guide/build.qmd
-            text: renee build
-          - href: user-guide/cache.qmd
-            text: renee cache
-          - href: user-guide/unlock.qmd
-            text: renee unlock
+          - href: user-guide/run.qmd
           - href: user-guide/params.qmd
-            text: All pipeline parameters
+          - href: user-guide/build.qmd
+          - href: user-guide/cache.qmd
+          - href: user-guide/unlock.qmd
       - href: user-guide/gui.qmd
-        text: Graphical interface
-      - href: user-guide/output.md
-        text: Expected output
+      - href: user-guide/output.qmd
       - section: Resources
         contents:
           - href: resources.qmd
-            text: Resources
           - href: user-guide/genomes.qmd
             text: Genome preset details
       - section: FAQ
         contents:
           - href: general-questions.qmd
-            text: General questions
-          - href: user-guide/troubleshooting.md
-            text: Troubleshooting
-          - href: snakemake-backward-compatibility.md
-            text: Migrating from RENEE 2
-          - href: contributing.md
+          - href: user-guide/troubleshooting.qmd
+          - href: snakemake-backward-compatibility.qmd
+      - section: About
+        contents:
+          - href: cite.qmd
+          - href: contributing.qmd
             text: How to contribute
           - href: contributors.qmd
-            text: Contributors
-      - href: changelog.md
-        text: Changelog
+          - text: License
+            href: https://github.com/CCBR/RENEE_NF/blob/main/LICENSE
+          - href: changelog.qmd
   page-footer:
     left: |
       Copyright &copy; 2023
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
     right:
-      - text: RENEE License
-        href: https://github.com/CCBR/RENEE_NF/blob/main/LICENSE
       - text: CCBR
-        href: https://bioinformatics.cancer.gov/
+        href: https://bioinformatics.ccr.cancer.gov/
       - text: Docker Hub
         href: https://hub.docker.com/r/nciccbr/repositories
 

@@ -10,13 +10,13 @@ contacting our team.
 We have compiled this FAQ from the most common questions. If you have a question
 that is not on this page, please feel free to
 [reach out to our team](#additional-support). For problems with a run, see
-[Troubleshooting](user-guide/troubleshooting.md).
+[Troubleshooting](user-guide/troubleshooting.qmd).
 
 ## Getting started
 
 **Q. I have never used the command line or a cluster. Where do I start?**
 
-**A.** Follow [Getting started](user-guide/getting-started.md) step by step; it
+**A.** Follow [Getting started](user-guide/getting-started.qmd) step by step; it
 shows every command you need to type. If you prefer not to type commands, you can
 use the [graphical interface](user-guide/gui.qmd) for most analyses. Biowulf also
 offers [training and online classes](https://hpc.nih.gov/training/) on using the
@@ -28,7 +28,7 @@ cluster.
 (`module load ccbrpipeliner/9`), write pipeline options with underscores instead
 of hyphens (`--small_rna` instead of `--small-rna`), and use a **new output
 directory**. Your results are now in the `results/` folder of the output
-directory. See [Migrating from Snakemake RENEE](snakemake-backward-compatibility.md)
+directory. See [Migrating from Snakemake RENEE](snakemake-backward-compatibility.qmd)
 for details.
 
 **Q. Do I have to rerun my old RENEE 2 projects?**
@@ -48,8 +48,8 @@ usually the newest annotation available for it. See
 **A.** No. RENEE stops at the counts table
 (`results/DEG_ALL/RSEM.genes.expected_count.all_samples.txt`) and quality-control
 reports. Use the counts table as the input for differential expression analysis,
-for example on [NIDAP](user-guide/run.md#analysis-options) or with an R package
-such as DESeq2, edgeR, or limma-voom. See [Expected output](user-guide/output.md).
+for example on [NIDAP](user-guide/run.qmd#analysis-options) or with an R package
+such as DESeq2, edgeR, or limma-voom. See [Expected output](user-guide/output.qmd).
 
 ## Contribute
 
@@ -69,7 +69,7 @@ back to the original repository:
 5. Create a [pull request](https://help.github.com/en/articles/creating-a-pull-request)
    to this repository.
 
-See [How to contribute](contributing.md) for the full developer guide. If you
+See [How to contribute](contributing.qmd) for the full developer guide. If you
 would like to create or tackle an issue, please reference our
 [issue tracker](https://github.com/CCBR/RENEE_NF/issues) on GitHub.
 

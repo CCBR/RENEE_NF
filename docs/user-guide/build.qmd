@@ -240,7 +240,7 @@ provided once. This downloads reference files that are shared across genomes.
 
 > **SLURM options.**
 >
-> Same as for [`renee run`](run.md#orchestration-options): wait for the job to
+> Same as for [`renee run`](run.qmd#orchestration-options): wait for the job to
 > finish, choose the SLURM partition, and set the walltime.
 >
 > **_Example:_** `--partition norm --time 12:00:00`
@@ -251,7 +251,7 @@ provided once. This downloads reference files that are shared across genomes.
 
 > **Container and scratch locations.**
 >
-> Same as for [`renee run`](run.md#orchestration-options).
+> Same as for [`renee run`](run.qmd#orchestration-options).
 >
 > **_Example:_** `--sif_cache /data/$USER/SIFs`
 

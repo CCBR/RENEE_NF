@@ -1,5 +1,5 @@
 ---
-title: Try RENEE with test data
+title: Run RENEE with test data
 aliases:
   - /user-guide/test-info/index.html
 ---
@@ -10,7 +10,7 @@ not for drawing biological conclusions.
 
 ## 1. Set up a test run on Biowulf
 
-Follow [Getting started](getting-started.md) to start an interactive session and
+Follow [Getting started](getting-started.qmd) to start an interactive session and
 load RENEE 3. Then copy the bundled Biowulf samplesheet into a new run directory
 by initializing it:
 
@@ -35,10 +35,10 @@ renee run --input "/data/$USER/renee-test/assets/samplesheet_biowulf.csv" \
 
 The first command previews the workflow; it does not run the analysis.
 The second submits it and waits for the SLURM driver to finish. If it fails,
-see [Troubleshooting](troubleshooting.md).
+see [Troubleshooting](troubleshooting.qmd).
 
 ## 3. Find the results
 
 Look in `/data/$USER/renee-test/results/Reports/` for the HTML QC reports and
 `results/DEG_ALL/` under the same run directory for expression tables. See
-[Expected output](output.md) to learn what the files mean.
+[Expected output](output.qmd) to learn what the files mean.
