@@ -121,8 +121,8 @@ options still need manual changes, including `--partition`, `--singularity-cache
 and `--forceall`.
 
 ::: {.callout-warning}
-Snake_case pipeline parameters from earlier RENEE 3 alphas are no longer
-accepted. Replace `--small_rna` with `--small-rna` in commands and
+Snake_case pipeline parameter names are not supported. Replace `--small_rna`
+with `--small-rna` in commands and
 `small_rna` with `smallRna` in YAML or JSON parameter files and in top-level
 `params` settings in Nextflow configs. For example, use `smallRna: true` in
 YAML or `{"smallRna": true}` in JSON. Validation reports the retired key as
