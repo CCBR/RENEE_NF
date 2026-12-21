@@ -1,6 +1,7 @@
 ## RENEE development version
 
 - Use hyphenated pipeline flags such as `--small-rna` on the command line and camelCase keys such as `smallRna` in parameter files; reject retired snake_case spellings. (#131, @kelly-sovacool)
+- Use `indexDir` in generated genome configs so they can be reused with `renee run --genome`. (#131, @kelly-sovacool)
 - Open the legacy Snakemake documentation when selecting RENEE 2 in the docs version menu. (#130, @kelly-sovacool)
 - Fix `CollectRnaSeqMetrics` failures when a STAR BAM contains contigs absent from the configured FASTA, as with `mm10_M25`. (#127, @kelly-sovacool)
 - Accept legacy hyphenated flags in `renee run` and `renee build`. (#125, @kelly-sovacool)

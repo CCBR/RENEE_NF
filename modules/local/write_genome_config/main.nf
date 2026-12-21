@@ -112,7 +112,7 @@ process WRITE_GENOME_CONFIG {
 
     with open(f"{genome_name}.config", "w") as out:
         out.write("params {\\n")
-        out.write('\\tindex_dir = "${index_dir}"\\n')
+        out.write('\\tindexDir = "${index_dir}"\\n')
         out.write("\\tgenomes {\\n")
         out.write(f"\\t\\t'{genome_name}' {{\\n")
         for k, v in genome.items():

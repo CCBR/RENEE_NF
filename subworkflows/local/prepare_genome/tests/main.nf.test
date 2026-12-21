@@ -28,7 +28,16 @@ nextflow_workflow {
                 { assert snapshot(
                     file(workflow.out.star_index[0][1]).listFiles().collect { it.getName() }.sort().toString(),
                     workflow.out.findAll { key, val -> key.startsWith('versions') }
-                ).match() }
+                ).match() },
+                {
+                    def configFile = file(workflow.out.conf.find { it.endsWith(".config") })
+                    def configParams = new ConfigSlurper().parse(configFile.text).params
+                    assert !configParams.containsKey("index_dir")
+                    def bundle = path(configParams.indexDir).resolve("custom_genome")
+                    assert bundle.isAbsolute()
+                    assert path(configParams.genomes.custom_genome.fasta) == bundle.resolve("genome.fasta")
+                    assert path(configParams.genomes.custom_genome.genes_gtf) == bundle.resolve("genome.gtf")
+                }
             )
         }
     }

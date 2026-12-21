@@ -143,4 +143,9 @@ renee run --input samplesheet.csv \
     --mode local -preview
 ```
 
+If your `.config` came from an older Nextflow build, rename the top-level
+`index_dir` setting to `indexDir` and update any `${params.index_dir}`
+references to `${params.indexDir}`. Leave keys inside `params.genomes`, such as
+`genes_gtf`, unchanged.
+
 See [`renee run`](../cli/run.qmd) for additional options.
