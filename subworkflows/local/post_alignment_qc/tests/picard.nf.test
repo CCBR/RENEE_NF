@@ -1,0 +1,46 @@
+nextflow_process {
+
+    name "Test Picard RNA metrics without a reference FASTA"
+    script "../../../../modules/nf-core/picard/collectrnaseqmetrics/main.nf"
+    process "PICARD_COLLECTRNASEQMETRICS"
+    config "../../../../modules/nf-core/picard/collectrnaseqmetrics/tests/nextflow.config"
+
+    tag "picard/collectrnaseqmetrics"
+    tag "subworkflows/post_alignment_qc"
+
+    setup {
+        run("SAMTOOLS_SORT") {
+            script "../../../../modules/CCBR/samtools/sort/main.nf"
+            process {
+                """
+                def reads = file("${projectDir}/subworkflows/local/post_alignment_qc/tests/extra_contig.sam", checkIfExists: true)
+                input[0] = Channel.value(tuple([id: 'extra_contig', single_end: true], reads))
+                """
+            }
+        }
+    }
+
+    test("counts aligned bases on a contig only in the BAM dictionary") {
+        when {
+            process {
+                """
+                input[0] = SAMTOOLS_SORT.out.bam.map { meta, bam, bai -> tuple(meta, bam) }
+                input[1] = file("${projectDir}/subworkflows/local/post_alignment_qc/tests/extra_contig.refFlat", checkIfExists: true)
+                input[2] = []
+                input[3] = []
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            def lines = file(process.out.metrics[0][1]).readLines()
+            def header_index = lines.findIndexOf { it.startsWith("PF_BASES\t") }
+            assert header_index >= 0
+            def header = lines[header_index].split("\t").toList()
+            def values = lines[header_index + 1].split("\t")
+            assert values[header.indexOf("PF_ALIGNED_BASES")] == "10"
+            assert values[header.indexOf("CODING_BASES")] == "10"
+        }
+    }
+}
