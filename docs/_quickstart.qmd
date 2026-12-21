@@ -18,3 +18,7 @@ renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
     --genome hg38_36 \
     --mode slurm
 ```
+
+On a Biowulf student account, add `-profile student` to the `renee run` command.
+It submits the SLURM driver and tasks to the student partition, caps tasks at
+8 hours and 32 CPUs, and limits the queue to 10 jobs.

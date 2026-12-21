@@ -21,7 +21,7 @@ See the [documentation site](https://ccbr.github.io/RENEE_NF/) for the full user
 
 Starting with v3.0.0, RENEE uses Nextflow and is run with the `renee` CLI.
 Versions below v3.0.0 use Snakemake ([legacy documentation](https://ccbr.github.io/RENEE/)).
-If you used RENEE 2 before, see [Migrating from RENEE 2](docs/user-guide/migrating-from-renee-2.qmd).
+If you used RENEE 2 before, see [Migrating from RENEE 2](docs/help/migrating-from-renee-2.qmd).
 
 ## Introduction
 

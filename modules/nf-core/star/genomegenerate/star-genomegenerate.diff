@@ -1,6 +1,11 @@
 Changes in component 'nf-core/star/genomegenerate'
 'modules/nf-core/star/genomegenerate/environment.yml' is unchanged
-'modules/nf-core/star/genomegenerate/main.nf' is unchanged
+Changes in 'star/genomegenerate/main.nf':
+--- modules/nf-core/star/genomegenerate/main.nf
++++ modules/nf-core/star/genomegenerate/main.nf
+@@ -43 +43 @@
+-        NUM_BASES=`gawk '{sum = sum + \$2}END{if ((log(sum)/log(2))/2 - 1 > 14) {printf "%.0f", 14} else {printf "%.0f", (log(sum)/log(2))/2 - 1}}' ${fasta}.fai`
++        NUM_BASES=\$(gawk '{sum += \$2} END {bases = int(log(sum)/log(2)/2 - 1); print (bases < 14 ? bases : 14)}' ${fasta}.fai)
 'modules/nf-core/star/genomegenerate/meta.yml' is unchanged
 Changes in 'star/genomegenerate/tests/main.nf.test':
 --- modules/nf-core/star/genomegenerate/tests/main.nf.test

@@ -26,11 +26,13 @@ input:
         ontologies:
           - edam: http://edamontology.org/format_3989 # GZIP format
           - edam: http://edamontology.org/format_2572 # BAM format
-  - index:
-      type: file
-      description: RSEM index
-      pattern: "rsem/*"
-      ontologies: []
+  - - index_name:
+        type: string
+        description: Basename of the requested RSEM reference prefix
+    - index:
+        type: directory
+        description: Directory containing the RSEM reference files
+        ontologies: []
 output:
   counts_gene:
     - - meta:

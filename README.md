@@ -15,7 +15,7 @@ See the [documentation site](https://ccbr.github.io/RENEE_NF/) for the full user
 
 Starting with v3.0.0, RENEE uses Nextflow and is run with the `renee` CLI.
 Versions below v3.0.0 use Snakemake ([legacy documentation](https://ccbr.github.io/RENEE/)).
-If you used RENEE 2 before, see [Migrating from RENEE 2](docs/user-guide/migrating-from-renee-2.qmd).
+If you used RENEE 2 before, see [Migrating from RENEE 2](docs/help/migrating-from-renee-2.qmd).
 
 ## Introduction
 
@@ -155,6 +155,10 @@ renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
     --genome hg38_36 \
     --mode slurm
 ```
+
+On a Biowulf student account, add `-profile student` to the `renee run` command.
+It submits the SLURM driver and tasks to the student partition, caps tasks at
+8 hours and 32 CPUs, and limits the queue to 10 jobs.
 
 See [Getting started](docs/user-guide/getting-started.qmd) for a step-by-step walkthrough,
 [Reference genomes](docs/user-guide/genomes.qmd) for the prebuilt genomes and how to build your own,

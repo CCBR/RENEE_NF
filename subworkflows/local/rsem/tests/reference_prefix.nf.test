@@ -1,0 +1,33 @@
+nextflow_process {
+
+    name "Test the selected RSEM reference prefix"
+    script "../../../../modules/nf-core/rsem/calculateexpression/main.nf"
+    process "RSEM_CALCULATEEXPRESSION"
+    config "./reference_prefix.config"
+
+    test("passes one reference when two indexes share a directory") {
+        when {
+            process {
+                """
+                def index_dir = file("${outputDir}/indexes")
+                index_dir.mkdirs()
+                index_dir.resolve("selected.grp").text = ""
+                index_dir.resolve("other.grp").text = ""
+                def rsem_shim = index_dir.resolve("rsem-calculate-expression").toFile()
+                rsem_shim.text = file("${projectDir}/subworkflows/local/rsem/tests/rsem-calculate-expression.sh").text
+                assert rsem_shim.setExecutable(true)
+                def alignment = file("${outputDir}/reads.bam")
+                alignment.text = ""
+
+                input[0] = Channel.value(tuple([id: 'sample', single_end: true], alignment))
+                input[1] = Channel.value(tuple('selected', index_dir))
+                """
+            }
+        }
+
+        then {
+            assert process.success
+            assert file(process.out.counts_gene[0][1]).text.trim() == "indexes/selected"
+        }
+    }
+}
