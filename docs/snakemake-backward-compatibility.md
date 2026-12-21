@@ -236,14 +236,6 @@ must still be accessible, and container/tool-version compatibility is not
 guaranteed merely because the JSON can be imported. A generated Nextflow
 `--genome NAME.config` is shorthand for `-c NAME.config --genome NAME`.
 
-## RNA-seq alignment metrics
-
-As in RENEE v2, Picard `CollectRnaSeqMetrics` uses the BAM sequence dictionary
-instead of a separate reference FASTA. This lets it process STAR alignments
-whose BAM headers include contigs absent from the configured FASTA, as with
-`mm10_M25`. The refFlat annotation and any configured rRNA intervals still
-apply.
-
 ## Output, profiles, and resuming
 
 - `--output analysis` selects the launch directory. Published results default to
