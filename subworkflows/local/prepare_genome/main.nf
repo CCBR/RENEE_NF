@@ -30,8 +30,8 @@ workflow PREPARE_GENOME {
 
         ch_genome_conf = Channel.empty()
 
-        def g = !params.genome_fasta && params.genome && params.genomes ? params.genomes[params.genome] : null
-        if (!g && !(params.genome_fasta && params.genes_gtf)) {
+        def genome_config = !params.genome_fasta && params.genome && params.genomes ? params.genomes[params.genome] : null
+        if (!genome_config && !(params.genome_fasta && params.genes_gtf)) {
             error """
             Either specify a genome in `conf/genomes.conf`,
             or specify both `--genome_fasta` and `--genes_gtf`
@@ -39,9 +39,9 @@ workflow PREPARE_GENOME {
             """
         }
 
-        def ref_meta = [id: g ? params.genome : 'reference']
-        def fasta_path = file(g ? g.fasta : params.genome_fasta, checkIfExists: true)
-        def gtf_path = file(g ? (params.star_gtf ?: g.genes_gtf) : params.genes_gtf, checkIfExists: true)
+        def ref_meta = [id: genome_config ? params.genome : 'reference']
+        def fasta_path = file(genome_config ? genome_config.fasta : params.genome_fasta, checkIfExists: true)
+        def gtf_path = file(genome_config ? (params.star_gtf ?: genome_config.genes_gtf) : params.genes_gtf, checkIfExists: true)
         def fasta_file = Channel.value(tuple(ref_meta, fasta_path))
         def gtf_file = Channel.value(tuple(ref_meta, gtf_path))
         if (fasta_path.extension == 'gz') {
@@ -51,12 +51,12 @@ workflow PREPARE_GENOME {
             gtf_file = GUNZIP_GTF(gtf_file).gunzip.first()
         }
 
-        if (g) {
+        if (genome_config) {
             ch_fasta     = fasta_file
             ch_genes_gtf = gtf_file
-            ch_gene_info = Channel.value( file( g.gene_info, checkIfExists: true ) )
+            ch_gene_info = Channel.value( file( genome_config.gene_info, checkIfExists: true ) )
 
-            def star_index_path = params.star_index ?: g.star_index
+            def star_index_path = params.star_index ?: genome_config.star_index
             if (star_index_path) {
                 ch_star_index = Channel.value( [[id: params.genome],file( star_index_path, checkIfExists: true )] )
             } else {
@@ -66,27 +66,25 @@ workflow PREPARE_GENOME {
                 ).index
             }
 
-            // Utils.optionalPathParam(g, key) will create a value channel with a value from the dict g using the key
-            // or an empty channel when no key present
-            ch_organism          = Channel.value( g.organism )
-            ch_annotate          = Utils.optionalPathParam( g, 'annotate' )
-            ch_annotate_isoforms = Utils.optionalPathParam( g, 'annotate_isoforms' )
-            ch_refflat           = Utils.optionalPathParam( g, 'refflat' )
-            ch_bed_ref           = Utils.optionalPathParam( g, 'bed_ref' )
-            ch_qualimap_info     = Utils.optionalPathParam( g, 'qualimap_info' )
-            ch_karyobeds         = Utils.optionalPathParam( g, 'karyobeds' )
-            ch_karyoploter       = Utils.optionalPathParam( g, 'karyoploter' )
-            ch_rsem_ref          = Channel.value( g.rsem_ref )
-            ch_rrna_list         = Utils.optionalPathParam( g, 'rrna_list' )
-            ch_tin_ref           = Utils.optionalPathParam( g, 'tin_ref' )
+            ch_organism          = Channel.value( genome_config.organism )
+            ch_annotate          = Utils.optionalPathParam( genome_config, 'annotate' )
+            ch_annotate_isoforms = Utils.optionalPathParam( genome_config, 'annotate_isoforms' )
+            ch_refflat           = Utils.optionalPathParam( genome_config, 'refflat' )
+            ch_bed_ref           = Utils.optionalPathParam( genome_config, 'bed_ref' )
+            ch_qualimap_info     = Utils.optionalPathParam( genome_config, 'qualimap_info' )
+            ch_karyobeds         = Utils.optionalPathParam( genome_config, 'karyobeds' )
+            ch_karyoploter       = Utils.optionalPathParam( genome_config, 'karyoploter' )
+            ch_rsem_ref          = Channel.value( genome_config.rsem_ref )
+            ch_rrna_list         = Utils.optionalPathParam( genome_config, 'rrna_list' )
+            ch_tin_ref           = Utils.optionalPathParam( genome_config, 'tin_ref' )
 
             // arriba vars
-            ch_fusion_blacklist  = Utils.optionalPathParam( g, 'fusion_blacklist' )
-            ch_fusion_cytoband   = Utils.optionalPathParam( g, 'fusion_cytoband' )
-            ch_fusion_protdomain = Utils.optionalPathParam( g, 'fusion_protdomain' )
+            ch_fusion_blacklist  = Utils.optionalPathParam( genome_config, 'fusion_blacklist' )
+            ch_fusion_cytoband   = Utils.optionalPathParam( genome_config, 'fusion_cytoband' )
+            ch_fusion_protdomain = Utils.optionalPathParam( genome_config, 'fusion_protdomain' )
 
             // fusion channel will often be empty, but will terminate the process if not a value channel
-            ch_fusion_known_fusions = g.fusion_known_fusions ? Channel.value( file( g.fusion_known_fusions, checkIfExists: true ) ) : Channel.value([])
+            ch_fusion_known_fusions = genome_config.fusion_known_fusions ? Channel.value( file( genome_config.fusion_known_fusions, checkIfExists: true ) ) : Channel.value([])
 
         } else {
             if (params.rename_contigs) {
