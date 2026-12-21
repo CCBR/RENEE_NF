@@ -3,7 +3,7 @@ pagetitle: Pipeline Parameters
 aliases: [params/]
 ---
 
-# How to set pipeline parameters
+## How to set pipeline parameters
 
 {{< include _params-usage.qmd >}}
 

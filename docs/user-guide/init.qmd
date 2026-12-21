@@ -1,0 +1,37 @@
+---
+title: "renee init"
+---
+
+We recommend using `renee init` to prepare a new output directory before
+running RENEE. It creates a `log/` directory and copies the default
+`nextflow.config`, `conf/`, and `assets/` into the output directory. This
+includes sample sheets you can use as starting points for a run.
+
+Initialization lets you inspect or customize the configuration before running
+the pipeline. The explicit step is optional: `renee run` initializes the
+output directory automatically if it does not already contain `nextflow.config`.
+
+## Synopsis
+
+```text
+$ renee init [-h] [--output OUTPUT]
+```
+
+`--output OUTPUT`
+
+> **Directory to initialize.** Defaults to the current working directory.
+>
+> **_Example:_** `--output /data/$USER/RNA_hg38`
+
+`-h, --help`
+
+> Display the command's help message.
+
+## Example
+
+```bash
+renee init --output "/data/$USER/RNA_hg38"
+```
+
+Then edit the configuration as needed and run the pipeline with
+[`renee run`](run.qmd).

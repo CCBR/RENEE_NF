@@ -188,6 +188,9 @@ A typical run on Biowulf looks like this:
 sinteractive --time=12:00:00 --mem=8g --cpus-per-task=4 --gres=lscratch:20
 module load ccbrpipeliner/9
 
+# Initialize the output directory (recommended)
+renee init --output /data/$USER/RNA_hg38
+
 # Dry run to check your inputs, then submit the pipeline to the cluster
 renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
     --output /data/$USER/RNA_hg38 \

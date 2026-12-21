@@ -32,8 +32,10 @@ website:
           - href: user-guide/test-data.qmd
       - section: Command line
         contents:
+          - href: user-guide/init.qmd
           - href: user-guide/run.qmd
           - href: user-guide/params.qmd
+            text: parameters
           - href: user-guide/build.qmd
           - href: user-guide/cache.qmd
           - href: user-guide/unlock.qmd
@@ -63,10 +65,8 @@ website:
       Copyright &copy; 2023
       [CCR Collaborative Bioinformatics Resource](https://github.com/CCBR)
     right:
-      - text: CCBR
+      - text: bioinformatics.ccr.cancer.gov
         href: https://bioinformatics.ccr.cancer.gov/
-      - text: Docker Hub
-        href: https://hub.docker.com/r/nciccbr/repositories
 
 format:
   fnl-html:

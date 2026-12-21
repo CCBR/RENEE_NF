@@ -96,9 +96,10 @@ argument will result in an error.
 > _type: path_
 >
 > This location is where the pipeline will create all of its files, also known as
-> the pipeline's run (launch) directory. If the directory does not exist, it is
-> created and initialized automatically. Results are written to the `results/`
-> folder inside it; logs are written to `log/`.
+> the pipeline's run (launch) directory. We recommend preparing it with
+> [`renee init`](init.qmd) first. If you skip that step, `renee run` initializes
+> the directory automatically if it does not contain `nextflow.config`.
+> Results are written to `results/`; logs are written to `log/`.
 >
 > **_Example:_** `--output /data/$USER/RNA_hg38`
 

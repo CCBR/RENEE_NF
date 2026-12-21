@@ -1,6 +1,5 @@
 ---
 title: Migrating from RENEE 2
-description: RENEE 2 uses Snakemake; RENEE >= 3 uses Nextflow.
 aliases:
   - /snakemake-backward-compatibility/index.html
 ---

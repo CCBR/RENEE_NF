@@ -20,13 +20,13 @@ If you are planning an experiment or are new to RNA-seq, start with the
 
 Here is a list of the available `renee` sub commands:
 
+- [**`init`**](init.qmd): prepare an output directory with RENEE's default
+  configuration files (recommended, but optional)
 - [**`run`**](run.qmd): run the RNA-seq pipeline
 - [**`build`**](build.qmd): build reference files for a new genome or annotation
 - [**`cache`**](cache.qmd): cache software containers locally
 - [**`unlock`**](unlock.qmd): explains how to restart a stopped run
 - [**`gui`**](gui.qmd): run the pipeline from a graphical interface
-- **`init`**: copy the default configuration files into a new output directory
-  (optional; `renee run` does this automatically)
 - **`cite`**: print the citation for RENEE
 
 ::: {.callout-tip}
@@ -192,9 +192,10 @@ location of its FASTQ files.
 
 Dry-run the pipeline before submitting it. A dry run checks your inputs and
 shows which steps will run, without running any analysis. For a new dataset,
-you only need to change the values passed to `--input` and `--output` (and
-maybe `--genome`). If this is the first time running RENEE for a dataset, the
-`--output` directory should not exist yet; RENEE creates it.
+change the values passed to `--input` and `--output` (and maybe `--genome`).
+We recommend preparing the output directory with [`renee init`](init.qmd)
+before the dry run so you can review or customize the configuration. If you skip
+this step, `renee run` initializes the directory automatically.
 
 ```bash
 # Run Step 0.) Please do not run RENEE on the head node!
@@ -204,7 +205,10 @@ maybe `--genome`). If this is the first time running RENEE for a dataset, the
 module purge
 module load ccbrpipeliner/9
 
-# Run Step 2.) Dry-run the pipeline with your samplesheet
+# Run Step 2.) Initialize the output directory (recommended)
+renee init --output /data/$USER/my_rnaseq_project
+
+# Run Step 3.) Dry-run the pipeline with your samplesheet
 # and a prebuilt reference genome (or the .config file built above)
 renee run \
     --input samplesheet.csv \
@@ -220,7 +224,7 @@ Start the pipeline by submitting it to the cluster. It is the same command as
 above, without `--dry-run`.
 
 ```bash
-# Run Step 3.) Submit the pipeline to the cluster
+# Run Step 4.) Submit the pipeline to the cluster
 renee run \
     --input samplesheet.csv \
     --output /data/$USER/my_rnaseq_project \
@@ -233,5 +237,19 @@ starts and ends. You can close your terminal; the pipeline keeps running on the
 cluster. See [Troubleshooting](troubleshooting.qmd#job-status) to check on your
 run, and [Expected output](output.qmd) to explore your results, starting with
 the QC reports.
+
+### 4.3 Set pipeline parameters
+
+Pipeline parameters control the analysis. In the examples above, `--input`
+selects the samplesheet and `--genome` selects the reference. Parameter names
+use two hyphens and usually contain underscores. For example, add
+`--create_nidap_folder` to the dry run to request a portable NIDAP output
+directory. A boolean flag like this is set to `true` when passed on its own.
+
+Launcher options such as `--output`, `--mode`, and `--dry-run` control how RENEE
+starts the run; they are not pipeline parameters. To reuse analysis settings,
+[save them in a YAML file](params.qmd#save-choices-in-a-yaml-file) and pass it
+with `-params-file params.yml`. See the [full parameter reference](params.qmd)
+for available settings and defaults.
 
 Prefer pointing and clicking? See the [graphical interface](gui.qmd).

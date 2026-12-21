@@ -11,8 +11,8 @@ not for drawing biological conclusions.
 ## 1. Set up a test run on Biowulf
 
 Follow [Getting started](getting-started.qmd) to start an interactive session and
-load RENEE 3. Then copy the bundled Biowulf samplesheet into a new run directory
-by initializing it:
+load RENEE 3. Then initialize a new run directory to copy the bundled Biowulf
+samplesheet into it (see [`renee init`](init.qmd)):
 
 ```bash
 renee init --output "/data/$USER/renee-test"
