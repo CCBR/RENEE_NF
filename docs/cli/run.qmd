@@ -22,12 +22,8 @@ Setting up the RENEE pipeline is fast and easy! In its most basic form,
 
 ## Coming from RENEE 2?
 
-Matching pipeline flags still use **hyphens** (for example
-`--star-2-pass-basic`, `--small-rna`, `--shared-resources`, `--sif-cache`,
-`--tmp-dir`). Options that belong to the `renee` launcher itself, such as
-`--output`, `--mode`, and `--dry-run`, keep their original spelling. See
-[Migrating from RENEE 2](../help/migrating-from-renee-2.qmd#complete-option-mapping)
-for the complete list.
+See the [migration guide](../help/migrating-from-renee-2.qmd) for parameter
+changes and options that need manual migration.
 :::
 
 ## Synopsis
