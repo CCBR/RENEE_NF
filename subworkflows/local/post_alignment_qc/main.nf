@@ -14,7 +14,6 @@ workflow POST_ALIGNMENT_QC {
         ch_bed_ref     // channel: path (genes.ref.bed)
         ch_tin_ref     // channel: path (transcripts.protein_coding_only.bed12)
         ch_refflat     // channel: path
-        ch_fasta       // channel: [ meta, fasta ]
         ch_rrna_list   // channel: path
         ch_genes_gtf   // channel: [ meta, gtf ]
 
@@ -47,11 +46,11 @@ workflow POST_ALIGNMENT_QC {
         ch_preseq_nrf = PARSE_PRESEQ_LOG.out.nrf
             .concat(HANDLE_PRESEQ_ERROR.out.nrf)
 
-        // Picard RNA metrics
+        // Use the BAM dictionary: the configured FASTA can omit contigs in the STAR index.
         PICARD_COLLECTRNASEQMETRICS(
             ch_bam,
             ch_refflat,
-            ch_fasta.map { meta, fasta -> fasta },
+            [],
             ch_rrna_list.ifEmpty([])
         )
 
