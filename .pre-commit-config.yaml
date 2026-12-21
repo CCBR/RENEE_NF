@@ -9,6 +9,7 @@ exclude: |
       ^nextflow_schema.json|
       ^.*.svg |
       ^.github/CONTRIBUTING.md|
+      \.(?:diff|patch)$|  # Unified patches contain meaningful whitespace.
       ^tests/test_data/
    )
 repos:
@@ -18,6 +19,8 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=10240"]
       - id: end-of-file-fixer
+        # Match the pinned upstream snapshot so nf-core can apply the diff.
+        exclude: ^modules/nf-core/rsem/calculateexpression/tests/main\.nf\.test\.snap$
       - id: trailing-whitespace
       - id: check-json
   - repo: https://github.com/CCBR/Tools

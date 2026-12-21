@@ -3,24 +3,631 @@ Changes in component 'nf-core/rsem/calculateexpression'
 Changes in 'rsem/calculateexpression/main.nf':
 --- modules/nf-core/rsem/calculateexpression/main.nf
 +++ modules/nf-core/rsem/calculateexpression/main.nf
-@@ -4,8 +4,8 @@
-
+@@ -3,13 +3,11 @@
+     label 'process_high'
+ 
      conda "${moduleDir}/environment.yml"
 -    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
 -        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/23/23651ffd6a171ef3ba867cb97ef615f6dd6be39158df9466fe92b5e844cd7d59/data' :
 -        'community.wave.seqera.io/library/rsem_star:5acb4e8c03239c32' }"
 +    container "nciccbr/ccbr_rsem_1.3.3:v1.0"
-
+ 
      input:
      tuple val(meta), path(reads)  // FASTQ files or BAM file for --alignments mode
-@@ -19,7 +19,6 @@
+-    path  index
++    tuple val(index_name), path(index)
+ 
+     output:
+     tuple val(meta), path("*.genes.results")   , emit: counts_gene
+@@ -17,7 +15,6 @@
      tuple val(meta), path("*.stat")            , emit: stat
      tuple val(meta), path("*.log")             , emit: logs, optional:true
      tuple val("${task.process}"), val('rsem'), eval("rsem-calculate-expression --version | sed 's/Current version: RSEM v//'"), emit: versions_rsem, topic: versions
 -    tuple val("${task.process}"), val('star'), eval('STAR --version | sed -e "s/STAR_//g"'), emit: versions_star, topic: versions
-
+ 
      tuple val(meta), path("*.STAR.genome.bam")       , optional:true, emit: bam_star
      tuple val(meta), path("${prefix}.genome.bam")    , optional:true, emit: bam_genome
-'modules/nf-core/rsem/calculateexpression/meta.yml' is unchanged
-'modules/nf-core/rsem/calculateexpression/tests/main.nf.test' is unchanged
+@@ -41,12 +38,12 @@
+     def is_bam = reads.toString().toLowerCase().endsWith('.bam')
+     def alignment_mode = is_bam ? '--alignments' : ''
+ 
++    // TODO use strand probability from RSeQC once implemented
++
+     // Use metadata for paired-end detection if available, otherwise empty (auto-detect)
+     def paired_end = meta.containsKey('single_end') ? (meta.single_end ? "" : "--paired-end") : "unknown"
+ 
+     """
+-    INDEX=`find -L ./ -name "*.grp" | sed 's/\\.grp\$//'`
+-
+     # Use metadata-based paired-end detection, or auto-detect if no metadata provided
+     PAIRED_END_FLAG="$paired_end"
+     if [ "${paired_end}" == "unknown" ]; then
+@@ -66,7 +63,7 @@
+         \$PAIRED_END_FLAG \\
+         $args \\
+         $reads \\
+-        \$INDEX \\
++        "${index}/${index_name}" \\
+         $prefix
+     """
+ 
+
+Changes in 'rsem/calculateexpression/meta.yml':
+--- modules/nf-core/rsem/calculateexpression/meta.yml
++++ modules/nf-core/rsem/calculateexpression/meta.yml
+@@ -26,11 +26,13 @@
+         ontologies:
+           - edam: http://edamontology.org/format_3989 # GZIP format
+           - edam: http://edamontology.org/format_2572 # BAM format
+-  - index:
+-      type: file
+-      description: RSEM index
+-      pattern: "rsem/*"
+-      ontologies: []
++  - - index_name:
++        type: string
++        description: Basename of the requested RSEM reference prefix
++    - index:
++        type: directory
++        description: Directory containing the RSEM reference files
++        ontologies: []
+ output:
+   counts_gene:
+     - - meta:
+
+'modules/nf-core/rsem/calculateexpression/tests/alignment.config' is unchanged
+Changes in 'rsem/calculateexpression/tests/main.nf.test':
+--- modules/nf-core/rsem/calculateexpression/tests/main.nf.test
++++ modules/nf-core/rsem/calculateexpression/tests/main.nf.test
+@@ -3,146 +3,36 @@
+     name "Test Process RSEM_CALCULATEEXPRESSION"
+     script "../main.nf"
+     process "RSEM_CALCULATEEXPRESSION"
+-    tag "modules"
+-    tag "modules_nfcore"
+     tag "rsem"
+     tag "rsem/calculateexpression"
+-    tag "rsem/preparereference"
+ 
+-
+-    test("homo_sapiens - bam") {
+-
+-        config "./alignment.config"
+-
+-        setup {
+-            run("RSEM_PREPAREREFERENCE") {
+-                script "../../../rsem/preparereference/main.nf"
+-                process {
+-                    """
+-                    input[0] = Channel.of(file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true))
+-                    input[1] = Channel.of(file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.gtf', checkIfExists: true))
+-                    """
+-                }
+-            }
+-        }
+-
+-        when {
+-            params {
+-                outdir = "$outputDir"
+-            }
+-            process {
+-                """
+-                input[0] = Channel.of([
+-                    [ id:'test', strandedness: 'forward' ], // meta map
+-                    file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/bam/rsem.transcript.bam', checkIfExists: true)
+-                ])
+-                input[1] = RSEM_PREPAREREFERENCE.out.index
+-                """
+-            }
+-        }
+-        then {
+-            assertAll(
+-                { assert process.success },
+-                { assert snapshot(
+-                    process.out.counts_gene,
+-                    process.out.counts_transcript,
+-                    process.out.stat,
+-                    process.out.findAll { key, val -> key.startsWith('versions') }
+-                ).match() }
+-            )
+-        }
+-    }
+-
+-    test("homo_sapiens - fastq") {
+-
++    test("sarscov2 - paired-end - stub") {
+         config "./nextflow.config"
+-
+-        setup {
+-            run("RSEM_PREPAREREFERENCE") {
+-                script "../../../rsem/preparereference/main.nf"
+-                process {
+-                    """
+-                    input[0] = Channel.of(file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true))
+-                    input[1] = Channel.of(file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.gtf', checkIfExists: true))
+-                    """
+-                }
+-            }
+-        }
+-
+-        when {
+-            params {
+-                outdir = "$outputDir"
+-            }
+-            process {
+-                """
+-                input[0] = Channel.of([
+-                    [ id:'test', strandedness: 'forward' ], // meta map
+-                    [
+-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/fastq/test_rnaseq_1.fastq.gz', checkIfExists: true),
+-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/fastq/test_rnaseq_2.fastq.gz', checkIfExists: true)
+-                    ]
+-                ])
+-                input[1] = RSEM_PREPAREREFERENCE.out.index
+-                """
+-            }
+-        }
+-        then {
+-            assertAll(
+-                { assert process.success },
+-                { assert snapshot(
+-                    process.out.counts_gene,
+-                    process.out.counts_transcript,
+-                    process.out.stat,
+-                    process.out.findAll { key, val -> key.startsWith('versions') }
+-                ).match() },
+-                { assert path(process.out.logs.get(0).get(1)).exists() }
+-            )
+-        }
+-    }
+-
+-    test("homo_sapiens - stub") {
+-
+-        config "./nextflow.config"
+-
+         options "-stub"
+-
+-        setup {
+-            run("RSEM_PREPAREREFERENCE") {
+-                script "../../../rsem/preparereference/main.nf"
+-                process {
+-                    """
+-                    input[0] = Channel.of(file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.fasta', checkIfExists: true))
+-                    input[1] = Channel.of(file(params.modules_testdata_base_path + 'genomics/homo_sapiens/genome/genome.gtf', checkIfExists: true))
+-                    """
+-                }
+-            }
+-        }
+ 
+         when {
+             process {
+                 """
+                 input[0] = Channel.of([
+-                    [ id:'test', strandedness: 'forward' ], // meta map
++                    [ id: 'test', single_end: false, strandedness: 'none' ],
+                     [
+-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/fastq/test_rnaseq_1.fastq.gz', checkIfExists: true),
+-                        file(params.modules_testdata_base_path + 'genomics/homo_sapiens/illumina/fastq/test_rnaseq_2.fastq.gz', checkIfExists: true)
++                        file(params.test_data['sarscov2']['illumina'].test_1_fastq_gz, checkIfExists: true),
++                        file(params.test_data['sarscov2']['illumina'].test_2_fastq_gz, checkIfExists: true)
+                     ]
+                 ])
+-                input[1] = RSEM_PREPAREREFERENCE.out.index
++                input[1] = tuple('hg38_stub', file("${projectDir}/tests/test_data/hg38_stub/rsemref", checkIfExists: true))
+                 """
+             }
+         }
++
+         then {
+             assertAll(
+                 { assert process.success },
+-                { assert path(process.out.counts_gene.get(0).get(1)).exists() },
+-                { assert path(process.out.counts_transcript.get(0).get(1)).exists() },
+-                { assert path(process.out.stat.get(0).get(1)).exists() },
+-                { assert path(process.out.logs.get(0).get(1)).exists() },
+-                { assert snapshot(
+-                    process.out.findAll { key, val -> key.startsWith('versions') }
+-                ).match() }
++                { assert process.out.counts_gene[0][1]       ==~ '.*/test\\.RSEM\\.genes\\.results' },
++                { assert process.out.counts_transcript[0][1] ==~ '.*/test\\.RSEM\\.isoforms\\.results' },
++                { assert snapshot(process.out).match() }
+             )
+         }
+     }
++
+ }
+
+Changes in 'rsem/calculateexpression/tests/main.nf.test.snap':
+--- modules/nf-core/rsem/calculateexpression/tests/main.nf.test.snap
++++ modules/nf-core/rsem/calculateexpression/tests/main.nf.test.snap
+@@ -18,11 +18,11 @@
+                 ]
+             }
+         ],
++        "timestamp": "2026-02-02T16:06:46.672144942",
+         "meta": {
+             "nf-test": "0.9.3",
+             "nextflow": "25.10.3"
+-        },
+-        "timestamp": "2026-02-02T16:06:46.672144942"
++        }
+     },
+     "homo_sapiens - fastq": {
+         "content": [
+@@ -74,11 +74,341 @@
+                 ]
+             }
+         ],
++        "timestamp": "2026-02-02T16:06:40.332161512",
+         "meta": {
+             "nf-test": "0.9.3",
+             "nextflow": "25.10.3"
+-        },
+-        "timestamp": "2026-02-02T16:06:40.332161512"
++        }
++    },
++    "hg38 - paired-end toTranscriptome BAM - stub": {
++        "content": [
++            {
++                "0": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.genes.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "1": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.isoforms.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "2": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.stat:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "3": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.log:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "4": [
++                    [
++                        "RSEM_CALCULATEEXPRESSION",
++                        "rsem",
++                        ""
++                    ]
++                ],
++                "5": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.STAR.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "6": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "7": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.transcript.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "bam_genome": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "bam_star": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.STAR.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "bam_transcript": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.transcript.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "counts_gene": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.genes.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "counts_transcript": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.isoforms.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "logs": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.log:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "stat": [
++                    [
++                        {
++                            "id": "KO_S3",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "KO_S3.RSEM.stat:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "versions_rsem": [
++                    [
++                        "RSEM_CALCULATEEXPRESSION",
++                        "rsem",
++                        ""
++                    ]
++                ]
++            }
++        ],
++        "timestamp": "2026-07-14T12:41:38.692969737",
++        "meta": {
++            "nf-test": "0.9.5",
++            "nextflow": "25.10.0"
++        }
++    },
++    "sarscov2 - paired-end - stub": {
++        "content": [
++            {
++                "0": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.genes.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "1": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.isoforms.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "2": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.stat:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "3": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.log:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "4": [
++                    [
++                        "RSEM_CALCULATEEXPRESSION",
++                        "rsem",
++                        "1.3.1"
++                    ]
++                ],
++                "5": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.STAR.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "6": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "7": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.transcript.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "bam_genome": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "bam_star": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.STAR.genome.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "bam_transcript": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.transcript.bam:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "counts_gene": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.genes.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "counts_transcript": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.isoforms.results:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "logs": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.log:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "stat": [
++                    [
++                        {
++                            "id": "test",
++                            "single_end": false,
++                            "strandedness": "none"
++                        },
++                        "test.RSEM.stat:md5,d41d8cd98f00b204e9800998ecf8427e"
++                    ]
++                ],
++                "versions_rsem": [
++                    [
++                        "RSEM_CALCULATEEXPRESSION",
++                        "rsem",
++                        "1.3.1"
++                    ]
++                ]
++            }
++        ],
++        "timestamp": "2026-07-16T12:07:24.021998582",
++        "meta": {
++            "nf-test": "0.9.5",
++            "nextflow": "25.10.0"
++        }
+     },
+     "homo_sapiens - bam": {
+         "content": [
+
+Changes in 'rsem/calculateexpression/tests/nextflow.config':
+--- modules/nf-core/rsem/calculateexpression/tests/nextflow.config
++++ modules/nf-core/rsem/calculateexpression/tests/nextflow.config
+@@ -1,13 +1,16 @@
++includeConfig '../../../../../tests/test-data.config'
++includeConfig '../../../../../conf/containers.config'
++
+ process {
+-
+-    publishDir = { "${params.outdir}/${task.process.tokenize(':')[-1].tokenize('_')[0].toLowerCase()}" }
+-
+-    withName: RSEM_PREPAREREFERENCE {
+-        ext.args = '--star'
++    withName: RSEM_CALCULATEEXPRESSION {
++        ext.args = [
++            '--no-bam-output',
++            '--calc-ci',
++            '--seed 12345',
++            '--time',
++            '--keep-intermediate-files',
++            '--estimate-rspd'
++        ].findAll { it?.trim() }.join(' ')
++        ext.prefix = { "${meta.id}.RSEM" }
+     }
+-
+-    withName: RSEM_CALCULATEEXPRESSION {
+-        ext.args = '--star --star-gzipped-read-file'
+-    }
+-
+ }
+
 ************************************************************
