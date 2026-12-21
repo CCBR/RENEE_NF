@@ -5,18 +5,18 @@ Changes in 'rsem/calculateexpression/main.nf':
 +++ modules/nf-core/rsem/calculateexpression/main.nf
 @@ -3,13 +3,11 @@
      label 'process_high'
- 
+
      conda "${moduleDir}/environment.yml"
 -    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
 -        'https://community-cr-prod.seqera.io/docker/registry/v2/blobs/sha256/23/23651ffd6a171ef3ba867cb97ef615f6dd6be39158df9466fe92b5e844cd7d59/data' :
 -        'community.wave.seqera.io/library/rsem_star:5acb4e8c03239c32' }"
 +    container "nciccbr/ccbr_rsem_1.3.3:v1.0"
- 
+
      input:
      tuple val(meta), path(reads)  // FASTQ files or BAM file for --alignments mode
 -    path  index
 +    tuple val(index_name), path(index)
- 
+
      output:
      tuple val(meta), path("*.genes.results")   , emit: counts_gene
 @@ -17,7 +15,6 @@
@@ -24,18 +24,18 @@ Changes in 'rsem/calculateexpression/main.nf':
      tuple val(meta), path("*.log")             , emit: logs, optional:true
      tuple val("${task.process}"), val('rsem'), eval("rsem-calculate-expression --version | sed 's/Current version: RSEM v//'"), emit: versions_rsem, topic: versions
 -    tuple val("${task.process}"), val('star'), eval('STAR --version | sed -e "s/STAR_//g"'), emit: versions_star, topic: versions
- 
+
      tuple val(meta), path("*.STAR.genome.bam")       , optional:true, emit: bam_star
      tuple val(meta), path("${prefix}.genome.bam")    , optional:true, emit: bam_genome
 @@ -41,12 +38,12 @@
      def is_bam = reads.toString().toLowerCase().endsWith('.bam')
      def alignment_mode = is_bam ? '--alignments' : ''
- 
+
 +    // TODO use strand probability from RSeQC once implemented
 +
      // Use metadata for paired-end detection if available, otherwise empty (auto-detect)
      def paired_end = meta.containsKey('single_end') ? (meta.single_end ? "" : "--paired-end") : "unknown"
- 
+
      """
 -    INDEX=`find -L ./ -name "*.grp" | sed 's/\\.grp\$//'`
 -
@@ -50,7 +50,7 @@ Changes in 'rsem/calculateexpression/main.nf':
 +        "${index}/${index_name}" \\
          $prefix
      """
- 
+
 
 Changes in 'rsem/calculateexpression/meta.yml':
 --- modules/nf-core/rsem/calculateexpression/meta.yml
@@ -88,7 +88,7 @@ Changes in 'rsem/calculateexpression/tests/main.nf.test':
      tag "rsem"
      tag "rsem/calculateexpression"
 -    tag "rsem/preparereference"
- 
+
 -
 -    test("homo_sapiens - bam") {
 -
@@ -198,7 +198,7 @@ Changes in 'rsem/calculateexpression/tests/main.nf.test':
 -                }
 -            }
 -        }
- 
+
          when {
              process {
                  """
