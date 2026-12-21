@@ -43,8 +43,7 @@ side-by-side comparison.
 ## Setup RENEE
 
 On Biowulf, RENEE and everything it needs (Nextflow and Apptainer) are
-provided by the `ccbrpipeliner` module, so there is nothing to install. Follow
-the steps below to get started.
+provided by the `ccbrpipeliner` module, so there is nothing to install.
 
 ### Login to cluster
 

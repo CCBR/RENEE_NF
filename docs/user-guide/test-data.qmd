@@ -5,8 +5,7 @@ aliases:
 ---
 
 This example uses four subsampled paired-end libraries (two `WT` and two `KO`)
-and the prebuilt `hg38_36` reference. The reads are for learning the workflow,
-not for drawing biological conclusions.
+and the prebuilt `hg38_36` reference.
 
 ## Set up a test run on Biowulf
 
