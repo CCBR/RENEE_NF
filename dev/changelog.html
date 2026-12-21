@@ -475,6 +475,7 @@ ul.task-list li input[type="checkbox"] {
 <li>Honor the Kraken2 database specified by <code>--shared_resources</code> before the site’s default. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Remove <code>--singularity-cache</code> from <code>renee run</code> and <code>renee build</code>; use <code>SINGULARITY_CACHEDIR</code> or <code>APPTAINER_CACHEDIR</code> instead. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Fix <code>--star_2_pass_basic</code> mode to run STAR with <code>--alignEndsProtrude 10 ConcordantPair</code> and <code>--peOverlapNbasesMin 10</code>, matching the <code>star_basic</code> rule in RENEE v2.7.7. (#124, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Accept gzip-compressed reference FASTA and GTF files for STAR indexing and custom reference builds. (#129, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Fix fastq_screen configuration files to set database indexes as relative paths inside containers. (#113, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Use bundled FastQ Screen configs by default, with HPC profiles providing only the database directory. (#114, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Make <code>renee cache</code> use the detected HPC profile instead of assuming Biowulf. (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
