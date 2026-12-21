@@ -15,8 +15,8 @@ Starting with version 3.0.0, RENEE runs on [Nextflow](https://www.nextflow.io/)
 instead of Snakemake. You still use the same `renee` command, and most of your
 commands only need small changes. See
 [Migrating from RENEE 2](help/migrating-from-renee-2.qmd) for what
-changed, and the [legacy documentation](https://ccbr.github.io/RENEE/) for
-RENEE 2 and earlier.
+changed. To read the Snakemake docs, select 2.5, 2.6, or 2.7 in the version
+menu or visit the [legacy documentation](https://ccbr.github.io/RENEE/) directly.
 :::
 
 ## Introduction
