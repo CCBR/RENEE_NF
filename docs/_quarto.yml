@@ -15,7 +15,7 @@ website:
   repo-actions: [edit, issue]
   page-navigation: true
   search:
-    location: navbar
+    location: sidebar
   navbar:
     right:
       - icon: github
