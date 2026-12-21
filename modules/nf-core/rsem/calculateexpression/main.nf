@@ -7,7 +7,7 @@ process RSEM_CALCULATEEXPRESSION {
 
     input:
     tuple val(meta), path(reads)  // FASTQ files or BAM file for --alignments mode
-    path  index
+    tuple val(index_name), path(index)
 
     output:
     tuple val(meta), path("*.genes.results")   , emit: counts_gene
@@ -44,8 +44,6 @@ process RSEM_CALCULATEEXPRESSION {
     def paired_end = meta.containsKey('single_end') ? (meta.single_end ? "" : "--paired-end") : "unknown"
 
     """
-    INDEX=`find -L ./ -name "*.grp" | sed 's/\\.grp\$//'`
-
     # Use metadata-based paired-end detection, or auto-detect if no metadata provided
     PAIRED_END_FLAG="$paired_end"
     if [ "${paired_end}" == "unknown" ]; then
@@ -65,7 +63,7 @@ process RSEM_CALCULATEEXPRESSION {
         \$PAIRED_END_FLAG \\
         $args \\
         $reads \\
-        \$INDEX \\
+        "${index}/${index_name}" \\
         $prefix
     """
 
