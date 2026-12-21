@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Running Test Data – RENEE</title>
+<title>Getting help – RENEE</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,8 +36,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../user-guide/params.html" rel="next">
-<link href="../user-guide/output.html" rel="prev">
+<link href="../citation.html" rel="next">
+<link href="../help/migrating-from-renee-2.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -55,11 +55,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -271,24 +271,6 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
-<span class="menu-text">Background</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../user-guide/getting-started.html"> 
-<span class="menu-text">Usage</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../contributing.html"> 
-<span class="menu-text">FAQ</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../changelog.html"> 
-<span class="menu-text">Changelog</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CCBR/RENEE_NF"> <i class="bi bi-github" role="img" aria-label="CCBR/RENEE_NF on GitHub">
@@ -300,6 +282,7 @@ ul.task-list li input[type="checkbox"] {
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
@@ -307,12 +290,9 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/test-info.html">5. Running Test Data</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../help/faq.html">Help</a></li><li class="breadcrumb-item"><a href="../help/getting-help.html">Getting help</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
@@ -320,53 +300,45 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq theory</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: User guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1. Getting Started</span></a>
+ <span class="menu-text">Getting started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run RENEE with test data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2. Preparing Files</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Running the Pipeline</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Expected Output</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/test-info.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">5. Running Test Data</span></a>
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -383,28 +355,107 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Troubleshooting</span></a>
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../snakemake-backward-compatibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating from Snakemake</span></a>
+  <a href="../user-guide/monitoring-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monitoring runs</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Command line</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Command line">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How to contribute</span></a>
+  <a href="../cli/init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">init</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/build.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">build</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/cache.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cache</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/gui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">gui</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Help</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Help">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/migrating-from-renee-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating from RENEE 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/getting-help.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Getting help</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -413,14 +464,26 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Contributors</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -431,84 +494,63 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#5-pipeline-tutorial" id="toc-5-pipeline-tutorial" class="nav-link active" data-scroll-target="#5-pipeline-tutorial">5. Pipeline Tutorial</a>
-  <ul class="collapse">
-  <li><a href="#51-getting-started" id="toc-51-getting-started" class="nav-link" data-scroll-target="#51-getting-started">5.1 Getting Started</a></li>
-  <li><a href="#52-about-the-test-data" id="toc-52-about-the-test-data" class="nav-link" data-scroll-target="#52-about-the-test-data">5.2 About the test data</a></li>
-  <li><a href="#53-submit-the-test-data" id="toc-53-submit-the-test-data" class="nav-link" data-scroll-target="#53-submit-the-test-data">5.3 Submit the test data</a></li>
-  <li><a href="#54-review-outputs" id="toc-54-review-outputs" class="nav-link" data-scroll-target="#54-review-outputs">5.4 Review outputs</a></li>
-  </ul></li>
+  <li><a href="#what-to-include" id="toc-what-to-include" class="nav-link active" data-scroll-target="#what-to-include">What to include</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/test-info.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/help/getting-help.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/test-info.html">5. Running Test Data</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../help/faq.html">Help</a></li><li class="breadcrumb-item"><a href="../help/getting-help.html">Getting help</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Getting help</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
-<p>This should walk the user through the steps of running the pipeline using test data</p>
-<section id="5-pipeline-tutorial" class="level1">
-<h1>5. Pipeline Tutorial</h1>
-<p>Welcome to the CARLISLE Pipeline Tutorial!</p>
-<section id="51-getting-started" class="level2">
-<h2 class="anchored" data-anchor-id="51-getting-started">5.1 Getting Started</h2>
-<p>Review the information on the <a href="https://ccbr.github.io/CARLISLE/user-guide/getting-started/">Getting Started</a> for a complete overview the pipeline. The tutorial below will use test data available on NIH Biowulf HPC only. All example code will assume you are running v1.0 of the pipeline, using test data available on GitHub.</p>
-<p>A. Change working directory to the CARLISLE repository</p>
-<p>B. Initialize Pipeline</p>
-<pre><code>bash ./path/to/dir/carlisle --runmode=init --workdir=/path/to/output/dir</code></pre>
-</section>
-<section id="52-about-the-test-data" class="level2">
-<h2 class="anchored" data-anchor-id="52-about-the-test-data">5.2 About the test data</h2>
-<p>This test data consists of sub-sampled inputs, consisting of two pairs of two replicate samples and one control. The reference to be used is hg38.</p>
-</section>
-<section id="53-submit-the-test-data" class="level2">
-<h2 class="anchored" data-anchor-id="53-submit-the-test-data">5.3 Submit the test data</h2>
-<p>Test data is included in the .test directory as well as the config directory.</p>
-<p>A Run the test command to prepare the data, perform a dry-run and submit to the cluster</p>
-<pre><code>bash ./path/to/dir/carlisle --runmode=testrun --workdir=/path/to/output/dir
-</code></pre>
+</header>
+
+
+<p>Before contacting us, check the <a href="../help/faq.html">FAQ</a> and <a href="../help/troubleshooting.html">Troubleshooting</a>; many common questions and errors are answered there.</p>
+<p>Come across a <strong>bug</strong>? Open an <a href="https://github.com/CCBR/RENEE_NF/issues">issue</a> and include a minimal reproducible example.</p>
+<p>Have a <strong>question</strong>? Open an <a href="https://github.com/CCBR/RENEE_NF/issues">issue</a> or email <a href="mailto:CCBR_Pipeliner@mail.nih.gov">CCBR_Pipeliner@mail.nih.gov</a>, especially if your question involves non-public data.</p>
+<p>Want to <strong>contribute</strong> to this project? Check out the <a href="https://github.com/CCBR/RENEE_NF/blob/main/.github/CONTRIBUTING.md">contributing guidelines</a>.</p>
+<section id="what-to-include" class="level2">
+<h2 class="anchored" data-anchor-id="what-to-include">What to include</h2>
+<p>To help us reproduce your problem, please include:</p>
 <ul>
-<li>An expected output for the <code>testrun</code> is as follows:</li>
+<li>the RENEE version (<code>renee --version</code>),</li>
+<li>the command you ran,</li>
+<li>the cluster you used, and the job ID, if any,</li>
+<li>the failed process and sample name, and</li>
+<li>the relevant part of the error message.</li>
 </ul>
-<pre><code>Job stats:
-job                              count    min threads    max threads
------------------------------  -------  -------------  -------------
-DESeq                                  24              1              1
-align                                   9             56             56
-alignstats                              9              2              2
-all                                     1              1              1
-bam2bg                                  9              4              4
-create_contrast_data_files             24              1              1
-create_contrast_peakcaller_files       12              1              1
-create_reference                        1             32             32
-create_replicate_sample_table           1              1              1
-diffbb                                 24              1              1
-filter                                 18              2              2
-findMotif                              96              6              6
-gather_alignstats                       1              1              1
-go_enrichment                          12              1              1
-gopeaks_broad                          16              2              2
-gopeaks_narrow                         16              2              2
-macs2_broad                            16              2              2
-macs2_narrow                           16              2              2
-make_counts_matrix                     24              1              1
-multiqc                                 2              1              1
-qc_fastqc                               9              1              1
-rose                                   96              2              2
-seacr_relaxed                          16              2              2
-seacr_stringent                        16              2              2
-spikein_assessment                      1              1              1
-trim                                    9             56             56
-total                                 478              1             56</code></pre>
-</section>
-<section id="54-review-outputs" class="level2">
-<h2 class="anchored" data-anchor-id="54-review-outputs">5.4 Review outputs</h2>
-<p>Review the expected outputs on the <a href="https://ccbr.github.io/CARLISLE/user-guide/output/">Output</a> page. If there are errors, review and performing stesp described on the <a href="https://ccbr.github.io/CARLISLE/user-guide/troubleshooting/">Troubleshooting</a> page as needed.</p>
+<p>See <a href="../help/troubleshooting.html#which-log-should-i-open">Which log should I open?</a> for where to find this information.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>GitHub issues are public. Remove patient identifiers, sensitive paths, and passwords before posting, and email us instead if your question involves non-public data.</p>
+</div>
+</div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -633,7 +675,7 @@ total                                 478              1             56</code></
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF\/");
+        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1038,13 +1080,13 @@ total                                 478              1             56</code></
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../user-guide/output.html" class="pagination-link" aria-label="4. Expected Output">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">4. Expected Output</span>
+      <a href="../help/migrating-from-renee-2.html" class="pagination-link" aria-label="Migrating from RENEE 2">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Migrating from RENEE 2</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../user-guide/params.html" class="pagination-link" aria-label="Pipeline Parameters">
-        <span class="nav-page-text">Pipeline Parameters</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../citation.html" class="pagination-link" aria-label="About">
+        <span class="nav-page-text">About</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1056,22 +1098,12 @@ total                                 478              1             56</code></
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/test-info.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/help/getting-help.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF/blob/main/LICENSE">
-<p>RENEE License</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://bioinformatics.cancer.gov/">
-<p>CCBR</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://hub.docker.com/orgs/nciccbr/repositories">
-<p>Docker Hub</p>
+    <a class="nav-link" href="https://bioinformatics.ccr.cancer.gov/">
+<p>bioinformatics.ccr.cancer.gov</p>
 </a>
   </li>  
 </ul>

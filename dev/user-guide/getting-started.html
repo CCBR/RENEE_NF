@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Getting Started – RENEE</title>
+<title>Getting started – RENEE</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,8 +71,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../user-guide/preparing-files.html" rel="next">
-<link href="../index.html" rel="prev">
+<link href="../user-guide/test-data.html" rel="next">
+<link href="../theory.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -55,11 +90,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -271,24 +306,6 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
-<span class="menu-text">Background</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../user-guide/getting-started.html"> 
-<span class="menu-text">Usage</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../contributing.html"> 
-<span class="menu-text">FAQ</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../changelog.html"> 
-<span class="menu-text">Changelog</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CCBR/RENEE_NF"> <i class="bi bi-github" role="img" aria-label="CCBR/RENEE_NF on GitHub">
@@ -300,6 +317,7 @@ ul.task-list li input[type="checkbox"] {
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
@@ -307,12 +325,9 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">1. Getting Started</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User guide</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
@@ -320,53 +335,45 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq theory</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: User guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">1. Getting Started</span></a>
+ <span class="menu-text">Getting started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run RENEE with test data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2. Preparing Files</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Running the Pipeline</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Expected Output</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/test-info.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5. Running Test Data</span></a>
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -383,28 +390,107 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Troubleshooting</span></a>
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../snakemake-backward-compatibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating from Snakemake</span></a>
+  <a href="../user-guide/monitoring-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monitoring runs</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Command line</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Command line">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How to contribute</span></a>
+  <a href="../cli/init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">init</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/build.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">build</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/cache.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cache</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/gui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">gui</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Help</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Help">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/migrating-from-renee-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating from RENEE 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/getting-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting help</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -413,14 +499,26 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Contributors</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -431,66 +529,167 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#setup-renee" id="toc-setup-renee" class="nav-link" data-scroll-target="#setup-renee">Setup RENEE</a>
   <ul class="collapse">
-  <li><a href="#1-getting-started" id="toc-1-getting-started" class="nav-link" data-scroll-target="#1-getting-started">1. Getting Started</a></li>
-  <li><a href="#11-introduction" id="toc-11-introduction" class="nav-link" data-scroll-target="#11-introduction">1.1 Introduction</a></li>
-  <li><a href="#12-setup-dependencies" id="toc-12-setup-dependencies" class="nav-link" data-scroll-target="#12-setup-dependencies">1.2 Setup Dependencies</a></li>
-  <li><a href="#13-login-to-the-cluster" id="toc-13-login-to-the-cluster" class="nav-link" data-scroll-target="#13-login-to-the-cluster">1.3 Login to the cluster</a></li>
-  <li><a href="#14-load-an-interactive-session" id="toc-14-load-an-interactive-session" class="nav-link" data-scroll-target="#14-load-an-interactive-session">1.4 Load an interactive session</a></li>
+  <li><a href="#login-to-cluster" id="toc-login-to-cluster" class="nav-link" data-scroll-target="#login-to-cluster">Login to cluster</a></li>
+  <li><a href="#grab-an-interactive-node" id="toc-grab-an-interactive-node" class="nav-link" data-scroll-target="#grab-an-interactive-node">Grab an interactive node</a></li>
+  <li><a href="#load-dependencies" id="toc-load-dependencies" class="nav-link" data-scroll-target="#load-dependencies">Load dependencies</a></li>
+  </ul></li>
+  <li><a href="#running-renee" id="toc-running-renee" class="nav-link" data-scroll-target="#running-renee">Running RENEE</a>
+  <ul class="collapse">
+  <li><a href="#prepare-your-input" id="toc-prepare-your-input" class="nav-link" data-scroll-target="#prepare-your-input">Prepare your input</a></li>
+  <li><a href="#preview-the-pipeline" id="toc-preview-the-pipeline" class="nav-link" data-scroll-target="#preview-the-pipeline">Preview the pipeline</a></li>
+  <li><a href="#run-pipeline" id="toc-run-pipeline" class="nav-link" data-scroll-target="#run-pipeline">Run pipeline</a></li>
+  <li><a href="#set-pipeline-parameters" id="toc-set-pipeline-parameters" class="nav-link" data-scroll-target="#set-pipeline-parameters">Set pipeline parameters</a></li>
   </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/getting-started.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">1. Getting Started</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Getting started</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
-<p>This should set the stage for all of the pipeline requirements. Examples are listed below.</p>
-<section id="overview" class="level1">
-<h1>Overview</h1>
-<p>The CARLISLE github repository is stored locally, and will be used for project deployment. Multiple projects can be deployed from this one point simultaneously, without concern.</p>
-<section id="1-getting-started" class="level2">
-<h2 class="anchored" data-anchor-id="1-getting-started">1. Getting Started</h2>
-</section>
-<section id="11-introduction" class="level2">
-<h2 class="anchored" data-anchor-id="11-introduction">1.1 Introduction</h2>
-<p>The CARLISLE Pipelie beings with raw FASTQ files and performs trimming followed by alignment using <a href="https://bowtie-bio.sourceforge.net/bowtie2/index.shtml">BOWTIE2</a>. Data is then normalized through either the use of an user-species species (IE E.Coli) spike-in control or through the determined library size. Peaks are then called using <a href="https://hbctraining.github.io/Intro-to-ChIPseq/lessons/05_peak_calling_macs.html">MACS2</a>, <a href="https://github.com/FredHutch/SEACR">SEACR</a>, and <a href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-022-02707-w">GoPEAKS</a> with various options selected by the user. Peaks are then annotated, and summarized into reports. If designated, differential analysis is performed using <a href="https://bioconductor.org/packages/release/bioc/html/DESeq2.html">DESEQ2</a>. QC reports are also generated with each project using <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FASTQC</a> and <a href="https://multiqc.info/">MULTIQC</a>. Annotations are added using <a href="http://homer.ucsd.edu/homer/ngs/annotation.html">HOMER</a> and <a href="https://github.com/stjude/ROSE">ROSE</a>. GSEA Enrichment analysis predictions are added using <a href="https://bioconductor.org/packages/devel/bioc/vignettes/chipenrich/inst/doc/chipenrich-vignette.html">CHIPENRICH</a>.</p>
-<p>The following are sub-commands used within CARLISLE:</p>
+</header>
+
+
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>When processing RNA-sequencing data, there are many steps that must be repeated for every project: removing adapter sequences, aligning reads to a reference genome, checking data quality, and quantifying expression. RENEE automates these repetitive steps. With RENEE, you can run your samples through a highly reproducible pipeline, build resources for new reference genomes, and more.</p>
+<p>RENEE produces quality-control reports, alignments, and gene and transcript expression tables. It does <strong>not</strong> test which genes differ between conditions. If you are planning an experiment or are new to RNA-seq, start with the <a href="../theory.html">RNA-seq theory</a> page.</p>
+<p>Here is a list of the available <code>renee</code> sub commands:</p>
 <ul>
-<li>initialize: initialize the pipeline</li>
-<li>dryrun: predict the binding of peptides to any MHC molecule</li>
-<li>cluster: execute the pipeline on the Biowulf HPC</li>
-<li>local: execute a local, interactive, session</li>
-<li>git: execute GitHub actions</li>
-<li>unlock: unlock directory</li>
-<li>DAG: create DAG report</li>
-<li>report: create SNAKEMAKE report</li>
-<li>testrun: copies test manifests and files to WORKDIR</li>
+<li><a href="../cli/init.html"><strong><code>init</code></strong></a>: prepare an output directory with RENEE’s default configuration files (recommended, but optional)</li>
+<li><a href="../cli/run.html"><strong><code>run</code></strong></a>: run the RNA-seq pipeline</li>
+<li><a href="../cli/build.html"><strong><code>build</code></strong></a>: build reference files for a new genome or annotation</li>
+<li><a href="../cli/cache.html"><strong><code>cache</code></strong></a>: cache software containers locally</li>
+<li><a href="../cli/gui.html"><strong><code>gui</code></strong></a>: run the pipeline from a graphical interface</li>
+<li><strong><code>cite</code></strong>: print the citation for RENEE</li>
 </ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Used RENEE before version 3?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>RENEE 3 runs on Nextflow instead of Snakemake. The <code>renee</code> command is the same, but pipeline options now use underscores instead of hyphens (for example, <code>--star_2_pass_basic</code> instead of <code>--star-2-pass-basic</code>) and you will find logs and results in different places. See <a href="../help/migrating-from-renee-2.html">Migrating from RENEE 2</a> for a side-by-side comparison.</p>
+</div>
+</div>
 </section>
-<section id="12-setup-dependencies" class="level2">
-<h2 class="anchored" data-anchor-id="12-setup-dependencies">1.2 Setup Dependencies</h2>
-<p>CARLISLE has several dependencies listed below. These dependencies can be installed by a sysadmin. All dependencies will be automatically loaded if running from Biowulf.</p>
-<ul>
-<li>bedtools: “bedtools/2.30.0”</li>
-<li>bedops: “bedops/2.4.40”</li>
-</ul>
+<section id="setup-renee" class="level2">
+<h2 class="anchored" data-anchor-id="setup-renee">Setup RENEE</h2>
+<p>On Biowulf, RENEE and everything it needs (Nextflow and Apptainer) are provided by the <code>ccbrpipeliner</code> module, so there is nothing to install.</p>
+<section id="login-to-cluster" class="level3">
+<h3 class="anchored" data-anchor-id="login-to-cluster">Login to cluster</h3>
+<p>Open a terminal (on a Mac, the <strong>Terminal</strong> app; on Windows, <strong>PowerShell</strong>) and connect to the cluster. Replace <code>USERNAME</code> with your NIH username.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup Step 0.) ssh into the cluster's head (login) node</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># example below for the Biowulf cluster</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ssh</span> <span class="at">-Y</span> USERNAME@biowulf.nih.gov</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="13-login-to-the-cluster" class="level2">
-<h2 class="anchored" data-anchor-id="13-login-to-the-cluster">1.3 Login to the cluster</h2>
-<p>CARLISLE has been exclusively tested on Biowulf HPC. Login to the cluster’s head node and move into the pipeline location.</p>
-<pre><code># ssh into cluster's head node
-ssh -Y $USER@biowulf.nih.gov</code></pre>
+<section id="grab-an-interactive-node" class="level3">
+<h3 class="anchored" data-anchor-id="grab-an-interactive-node">Grab an interactive node</h3>
+<p>The login node is shared by everyone, so do <strong>not</strong> run RENEE on it. Request an interactive session on a compute node first. This session is only used to launch the pipeline; the analysis steps themselves are submitted to the cluster as separate jobs.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup Step 1.) Please do not run RENEE on the head node!</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Grab an interactive node first</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">sinteractive</span> <span class="at">--time</span><span class="op">=</span>12:00:00 <span class="at">--mem</span><span class="op">=</span>8g <span class="at">--cpus-per-task</span><span class="op">=</span>4 <span class="at">--gres</span><span class="op">=</span>lscratch:20</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="14-load-an-interactive-session" class="level2">
-<h2 class="anchored" data-anchor-id="14-load-an-interactive-session">1.4 Load an interactive session</h2>
-<p>An interactive session should be started before performing any of the pipeline sub-commands, even if the pipeline is to be executed on the cluster.</p>
-<pre><code># Grab an interactive node
-sinteractive --time=12:00:00 --mem=8gb  --cpus-per-task=4 --pty bash</code></pre>
+<section id="load-dependencies" class="level3">
+<h3 class="anchored" data-anchor-id="load-dependencies">Load dependencies</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Setup Step 2.) Add renee, nextflow, and the container engine to your $PATH</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># (Apptainer on Biowulf, Singularity on FRCE)</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> purge</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load ccbrpipeliner/9</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the version: it should start with 3</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><code>ccbrpipeliner</code> is a custom module on Biowulf and FRCE that contains NGS data-analysis pipelines developed, tested, and benchmarked by CCBR. RENEE 3 (Nextflow) is available in <code>ccbrpipeliner</code> release 9 and later. If <code>renee --version</code> reports version 2, you are using the older Snakemake release; see the <a href="https://ccbr.github.io/RENEE/">legacy documentation</a>.</p>
+</div>
+</div>
+<p>On FRCE, use the same steps after connecting to FRCE. For another cluster or workstation, see <a href="../user-guide/other-environments.html">Other environments</a>.</p>
+</section>
+</section>
+<section id="running-renee" class="level2">
+<h2 class="anchored" data-anchor-id="running-renee">Running RENEE</h2>
+<p>Before running your own data, we recommend running the small <a href="../user-guide/test-data.html">test dataset</a> once to make sure everything works.</p>
+<section id="prepare-your-input" class="level3">
+<h3 class="anchored" data-anchor-id="prepare-your-input">Prepare your input</h3>
+<p>To analyze your own samples, give <code>--input</code> either a samplesheet or the FASTQ files themselves. See <a href="../user-guide/preparing-files.html">Preparing input files</a> for details.</p>
+<p><strong>Samplesheet (recommended).</strong> Create a CSV file, such as <code>samplesheet.csv</code>, with one row per library and the full path to its FASTQ files. Leave <code>fastq_2</code> empty for single-end libraries.</p>
+<pre class="csv"><code>sample,replicate,fastq_1,fastq_2
+control,1,/data/myproject/reads/ctl1_R1.fastq.gz,/data/myproject/reads/ctl1_R2.fastq.gz
+control,2,/data/myproject/reads/ctl2_R1.fastq.gz,/data/myproject/reads/ctl2_R2.fastq.gz
+treated,1,/data/myproject/reads/trt1_R1.fastq.gz,/data/myproject/reads/trt1_R2.fastq.gz</code></pre>
+<p><strong>FASTQ files directly.</strong> If your files are named <code>&lt;sample&gt;.R1.fastq.gz</code> and <code>&lt;sample&gt;.R2.fastq.gz</code> (<code>.fq.gz</code> also works), you can skip the samplesheet and pass the files instead, for example <code>--input '/data/myproject/reads/*.R?.fastq.gz'</code>. RENEE creates the samplesheet for you, using the text before <code>.R1</code> as the sample name. All files must be paired-end, or all single-end (R1 only); use a samplesheet for any other names or for a mix.</p>
+<p>If your genome and annotation are not available as a preset, see <a href="../user-guide/genomes.html#build-a-custom-reference">Custom reference genomes</a>.</p>
+</section>
+<section id="preview-the-pipeline" class="level3">
+<h3 class="anchored" data-anchor-id="preview-the-pipeline">Preview the pipeline</h3>
+<p>As the standard workflow, initialize your output directory with <a href="../cli/init.html"><code>renee init</code></a> before running the pipeline. This prepares the directory and gives you a chance to review or customize its configuration. Although <code>renee run</code> can initialize the directory automatically, we recommend running <code>renee init</code> explicitly.</p>
+<p>Before submitting the analysis, use <code>--mode local -preview</code> on your interactive compute node. This checks inputs and shows the workflow without executing tasks. To exercise the workflow with placeholder outputs, see the optional stub run in <a href="../user-guide/test-data.html#optional-run-a-local-stub-test">Run RENEE with test data</a>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run Step 0.) Please do not run RENEE on the head node!</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Grab an interactive node first (see above)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Run Step 1.) Load dependencies</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> purge</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load ccbrpipeliner/9</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Run Step 2.) Initialize the analysis directory</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> init <span class="at">--output</span> /data/<span class="va">$USER</span>/my_rnaseq_project</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Run Step 3.) Preview the pipeline locally with your samplesheet</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># and a prebuilt reference genome</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">--input</span> samplesheet.csv <span class="dt">\</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/my_rnaseq_project <span class="dt">\</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="run-pipeline" class="level3">
+<h3 class="anchored" data-anchor-id="run-pipeline">Run pipeline</h3>
+<p>To run the full analysis, leave off <code>-preview</code> and switch to <code>--mode slurm</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run Step 4.) Submit the pipeline to the cluster</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--input</span> samplesheet.csv <span class="dt">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/my_rnaseq_project <span class="dt">\</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>RENEE prints a SLURM <strong>job ID</strong> and you will receive an email when the pipeline starts and ends. You can close your terminal; the pipeline keeps running on the cluster. See <a href="../user-guide/monitoring-runs.html">Monitoring runs</a> to check on your run, and <a href="../user-guide/output.html">Expected output</a> to explore your results, starting with the QC reports.</p>
+</section>
+<section id="set-pipeline-parameters" class="level3">
+<h3 class="anchored" data-anchor-id="set-pipeline-parameters">Set pipeline parameters</h3>
+<p>Add pipeline parameters to <code>renee run</code> to customize the analysis. For example, add <code>--create_nidap_folder</code> to collect files for a portable NIDAP directory.</p>
+<p>To reuse analysis settings, <a href="../user-guide/params.html#save-choices-in-a-yaml-file">save them in a YAML file</a> and load it with <code>-params-file params.yml</code>. See the <a href="../user-guide/params.html">Pipeline parameters guide</a> for command-line syntax and defaults.</p>
+<p>Prefer pointing and clicking? See the <a href="../cli/gui.html">graphical interface</a>.</p>
 
 
 </section>
@@ -618,7 +817,7 @@ sinteractive --time=12:00:00 --mem=8gb  --cpus-per-task=4 --pty bash</code></pre
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF\/");
+        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1023,13 +1222,13 @@ sinteractive --time=12:00:00 --mem=8gb  --cpus-per-task=4 --pty bash</code></pre
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../index.html" class="pagination-link" aria-label="Background">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Background</span>
+      <a href="../theory.html" class="pagination-link" aria-label="RNA-seq theory">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">RNA-seq theory</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../user-guide/preparing-files.html" class="pagination-link" aria-label="2. Preparing Files">
-        <span class="nav-page-text">2. Preparing Files</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../user-guide/test-data.html" class="pagination-link" aria-label="Run RENEE with test data">
+        <span class="nav-page-text">Run RENEE with test data</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1041,22 +1240,12 @@ sinteractive --time=12:00:00 --mem=8gb  --cpus-per-task=4 --pty bash</code></pre
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/getting-started.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/getting-started.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF/blob/main/LICENSE">
-<p>RENEE License</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://bioinformatics.cancer.gov/">
-<p>CCBR</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://hub.docker.com/orgs/nciccbr/repositories">
-<p>Docker Hub</p>
+    <a class="nav-link" href="https://bioinformatics.ccr.cancer.gov/">
+<p>bioinformatics.ccr.cancer.gov</p>
 </a>
   </li>  
 </ul>

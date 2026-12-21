@@ -71,7 +71,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./user-guide/getting-started.html" rel="next">
+<link href="./theory.html" rel="next">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -89,11 +89,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -305,24 +305,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
-<span class="menu-text">Background</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./user-guide/getting-started.html"> 
-<span class="menu-text">Usage</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./contributing.html"> 
-<span class="menu-text">FAQ</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./changelog.html"> 
-<span class="menu-text">Changelog</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CCBR/RENEE_NF"> <i class="bi bi-github" role="img" aria-label="CCBR/RENEE_NF on GitHub">
@@ -334,6 +316,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
@@ -341,12 +324,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Background</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Home</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
@@ -354,53 +334,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Background</span></a>
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq theory</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="./user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: User guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1. Getting Started</span></a>
+ <span class="menu-text">Getting started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run RENEE with test data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2. Preparing Files</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./user-guide/run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Running the Pipeline</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Expected Output</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./user-guide/test-info.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5. Running Test Data</span></a>
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -417,28 +389,107 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Troubleshooting</span></a>
+  <a href="./user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./snakemake-backward-compatibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating from Snakemake</span></a>
+  <a href="./user-guide/monitoring-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monitoring runs</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="./cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Command line</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Command line">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./contributing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How to contribute</span></a>
+  <a href="./cli/init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">init</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cli/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cli/build.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">build</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cli/cache.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cache</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./cli/gui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">gui</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Help</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Help">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./help/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./help/migrating-from-renee-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating from RENEE 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./help/getting-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting help</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="./citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -447,14 +498,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Contributors</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -465,364 +528,129 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#renee" id="toc-renee" class="nav-link active" data-scroll-target="#renee">RENEE</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
+  <li><a href="#renee-pipeline" id="toc-renee-pipeline" class="nav-link" data-scroll-target="#renee-pipeline">RENEE pipeline</a>
   <ul class="collapse">
-  <li><a href="#introduction" id="toc-introduction" class="nav-link" data-scroll-target="#introduction">Introduction</a></li>
-  <li><a href="#overview" id="toc-overview" class="nav-link" data-scroll-target="#overview">Overview</a>
-  <ul class="collapse">
-  <li><a href="#renee-pipeline" id="toc-renee-pipeline" class="nav-link" data-scroll-target="#renee-pipeline">RENEE Pipeline</a></li>
-  <li><a href="#reference-genomes" id="toc-reference-genomes" class="nav-link" data-scroll-target="#reference-genomes">Reference Genomes</a></li>
+  <li><a href="#reference-genomes" id="toc-reference-genomes" class="nav-link" data-scroll-target="#reference-genomes">Reference genomes</a></li>
   <li><a href="#dependencies" id="toc-dependencies" class="nav-link" data-scroll-target="#dependencies">Dependencies</a></li>
   </ul></li>
-  <li><a href="#run-the-pipeline" id="toc-run-the-pipeline" class="nav-link" data-scroll-target="#run-the-pipeline">Run the pipeline</a>
-  <ul class="collapse">
-  <li><a href="#samplesheet-preparation" id="toc-samplesheet-preparation" class="nav-link" data-scroll-target="#samplesheet-preparation">Samplesheet preparation</a></li>
-  <li><a href="#biowulf" id="toc-biowulf" class="nav-link" data-scroll-target="#biowulf">Biowulf</a></li>
-  <li><a href="#building-a-custom-genome-on-biowulf" id="toc-building-a-custom-genome-on-biowulf" class="nav-link" data-scroll-target="#building-a-custom-genome-on-biowulf">Building a Custom Genome on Biowulf</a></li>
-  <li><a href="#setup-for-other-platforms" id="toc-setup-for-other-platforms" class="nav-link" data-scroll-target="#setup-for-other-platforms">Setup for other platforms</a></li>
-  <li><a href="#building-another-genome" id="toc-building-another-genome" class="nav-link" data-scroll-target="#building-another-genome">Building another genome</a></li>
-  <li><a href="#running-on-generic-slurm-cluster" id="toc-running-on-generic-slurm-cluster" class="nav-link" data-scroll-target="#running-on-generic-slurm-cluster">Running on Generic SLURM Cluster</a></li>
-  </ul></li>
-  <li><a href="#about" id="toc-about" class="nav-link" data-scroll-target="#about">About</a></li>
-  <li><a href="#help--contributing" id="toc-help--contributing" class="nav-link" data-scroll-target="#help--contributing">Help &amp; Contributing</a></li>
-  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
-  </ul></li>
+  <li><a href="#quickstart" id="toc-quickstart" class="nav-link" data-scroll-target="#quickstart">Quickstart</a></li>
+  <li><a href="#help-and-citation" id="toc-help-and-citation" class="nav-link" data-scroll-target="#help-and-citation">Help and citation</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/index.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 
-
-
-
-<!-- the README is inserted here automatically-->
-<section id="renee" class="level1">
-<h1>RENEE</h1>
-<p><strong>R</strong>na s<strong>E</strong>quencing a<strong>N</strong>alysis pip<strong>E</strong>lin<strong>E</strong> in Nextflow</p>
-<p><a href="https://github.com/CCBR/RENEE_NF/actions/workflows/build-nextflow.yml"><img src="https://github.com/CCBR/RENEE_NF/actions/workflows/build-nextflow.yml/badge.svg" class="img-fluid" alt="build"></a> <a href="https://github.com/CCBR/RENEE_NF/actions/workflows/docs-quarto.yml"><img src="https://github.com/CCBR/RENEE_NF/actions/workflows/docs-quarto.yml/badge.svg" class="img-fluid" alt="docs"></a></p>
-<div class="warning">
-<div class="title">
-<p>Warning</p>
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">RENEE</h1>
+<p class="subtitle lead"><strong>R</strong>na s<strong>E</strong>quencing a<strong>N</strong>alysis pip<strong>E</strong>lin<strong>E</strong></p>
 </div>
-<p>This pipeline is under active development. We are accepting beta testers! Please report any issues you encounter (see <a href="#help--contributing">Help &amp; Contributing</a>).</p>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>An open-source, reproducible, and scalable solution for analyzing RNA-seq data.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
 </div>
-<p>RENEE is an open-source, reproducible, and scalable pipeline for analyzing RNA-seq data. Starting with v3.0.0, RENEE uses Nextflow and is run with the <code>renee</code> CLI. Versions below v3.0.0 use Snakemake (<a href="https://ccbr.github.io/RENEE/latest">see legacy Snakemake pipeline here</a>). For CLI option mappings and migration examples, see the <a href="https://github.com/CCBR/RENEE_NF/blob/main/docs/snakemake-backward-compatibility.md">Snakemake backward-compatibility guide</a>. See the website for detailed information, documentation, and examples: <a href="https://ccbr.github.io/RENEE_NF/" class="uri">https://ccbr.github.io/RENEE_NF/</a></p>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Using RENEE 2 or earlier?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Starting with version 3.0.0, RENEE runs on <a href="https://www.nextflow.io/">Nextflow</a> instead of Snakemake. You still use the same <code>renee</code> command, and most of your commands only need small changes. See <a href="./help/migrating-from-renee-2.html">Migrating from RENEE 2</a> for what changed, and the <a href="https://ccbr.github.io/RENEE/">legacy documentation</a> for RENEE 2 and earlier.</p>
+</div>
+</div>
 <section id="introduction" class="level2">
 <h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
-<p>RNA-sequencing (<em>RNA-seq</em>) has a wide variety of applications. This popular transcriptome profiling technique can be used to quantify gene and isoform expression, detect alternative splicing events, predict gene-fusions, call variants and much more.</p>
-<p><strong>RENEE</strong><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> was originally implemented in Snakemake<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> and has been rewritten in Nextflow for v3.0.0 and later. This comprehensive, open-source RNA-seq pipeline relies on technologies like <a href="https://www.docker.com/why-docker">Docker</a><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> and <a href="https://apptainer.org/docs/">Singularity/Apptainery</a><a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> to maintain the highest-level of reproducibility. The pipeline consists of a series of data processing and quality-control steps orchestrated by <a href="https://docs.seqera.io/nextflow/">Nextflow</a><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>, a flexible and scalable workflow management system, to submit jobs to a cluster or cloud provider.</p>
+<p>RNA-sequencing (<em>RNA-seq</em>) has a wide variety of applications. This popular transcriptome profiling technique can be used to quantify gene and isoform expression, detect alternative splicing events, predict gene fusions, call variants and much more.</p>
+<p><strong>RENEE</strong> is a comprehensive, open-source RNA-seq pipeline that relies on technologies like <a href="https://www.docker.com/">Docker</a> and <a href="https://apptainer.org/docs/">Singularity (now called Apptainer)</a> to maintain the highest level of reproducibility. The pipeline consists of a series of data processing and quality-control steps orchestrated by <a href="https://www.nextflow.io/">Nextflow</a>, a flexible and scalable workflow management system, to submit jobs to a cluster or run them on a single computer.</p>
+<p><strong>In short:</strong> you give RENEE your FASTQ files and choose a reference genome. RENEE checks the quality of your data, aligns the reads to the genome, and counts how many reads come from each gene and transcript. You get a counts table that is ready for differential expression analysis, together with quality-control reports.</p>
 </section>
-<section id="overview" class="level2">
-<h2 class="anchored" data-anchor-id="overview">Overview</h2>
-<section id="renee-pipeline" class="level3">
-<h3 class="anchored" data-anchor-id="renee-pipeline">RENEE Pipeline</h3>
-<p>A bioinformatics pipeline is more than the sum of its data processing steps. A pipeline without quality-control steps provides a myopic view of the potential sources of variation within your data (i.e., biological versus technical sources of variation). RENEE pipeline is composed of a series of quality-control and data processing steps.</p>
-<p>The accuracy of the downstream interpretations made from transcriptomic data is highly dependent on the initial sample library. Unwanted sources of technical variation, if not accounted for properly, can influence the results. RENEE’s comprehensive quality-control helps ensure your results are reliable and <em>reproducible across experiments</em>. In the data processing steps, RENEE quantifies gene and isoform expression and predicts gene fusions. Please note that the detection of alternative splicing events and variant calling will be incorporated in a later release.</p>
-<p><img src="https://raw.githubusercontent.com/CCBR/RENEE/5e88c208846d8098a0e26570243cb987bc2d7402/resources/RENEE_Pipeline.svg" class="img-fluid" alt="RNA-seq quantification pipeline"> <sup><strong>Fig 1. An Overview of RENEE Pipeline.</strong> Gene and isoform counts are quantified and a series of QC-checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix and gene-fusion calling. To run the pipeline, a user must select their raw data, a reference genome, and output directory (i.e., the location where the pipeline performs the analysis). Quality-control information is summarized across all samples in a MultiQC report.</sup></p>
-<p><strong>Quality Control</strong> <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/"><em>FastQC</em></a><a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> is used to assess the sequencing quality. FastQC is run twice, before and after adapter trimming. It generates a set of basic statistics to identify problems that can arise during sequencing or library preparation. FastQC will summarize per base and per read QC metrics such as quality scores and GC content. It will also summarize the distribution of sequence lengths and will report the presence of adapter sequences.</p>
-<p><a href="http://ccb.jhu.edu/software/kraken2/"><em>Kraken2</em></a><a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> and <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/"><em>FastQ Screen</em></a><a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> are used to screen for various sources of contamination. During the process of sample collection to library preparation, there is a risk of introducing unwanted sources of DNA. FastQ Screen compares your sequencing data to a set of different reference genomes to determine if there is contamination. It allows a user to see if the composition of your library matches what you expect. Also, if there are high levels of microbial contamination, Kraken can provide an estimation of the taxonomic composition. Kraken can be used in conjunction with <a href="https://github.com/marbl/Krona/wiki/KronaTools"><em>Krona</em></a><a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a> to produce interactive reports.</p>
-<p><a href="http://smithlabresearch.org/software/preseq/"><em>Preseq</em></a><a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> is used to estimate the complexity of a library for each sample. If the duplication rate is very high, the overall library complexity will be low. Low library complexity could signal an issue with library preparation where very little input RNA was over-amplified or the sample may be degraded.</p>
-<p><a href="https://broadinstitute.github.io/picard/"><em>Picard</em></a><a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> can be used to estimate the duplication rate, and it has another particularly useful sub-command called CollectRNAseqMetrics which reports the number and percentage of reads that align to various regions: such as coding, intronic, UTR, intergenic and ribosomal regions. This is particularly useful as you would expect a library constructed with poly(A)-selection to have a high percentage of reads that map to coding regions. Picard CollectRNAseqMetrics will also report the uniformity of coverage across all genes, which is useful for determining whether a sample has a 3’ bias (observed in poly(A)-selection libraries containing degraded RNA).</p>
-<p><a href="http://rseqc.sourceforge.net/"><em>RSeQC</em></a><a href="#fn12" class="footnote-ref" id="fnref12" role="doc-noteref"><sup>12</sup></a> is another particularly useful package that is tailored for RNA-seq data. It is used to calculate the inner distance between paired-end reads and calculate TIN values for a set of canonical protein-coding transcripts. A median TIN value is calculated for each sample, which is analogous to a computationally derived RIN.</p>
-<p><a href="https://multiqc.info/">MultiQC</a><a href="#fn13" class="footnote-ref" id="fnref13" role="doc-noteref"><sup>13</sup></a> is used to aggregate the results of each tool into a single interactive report.</p>
-<p><strong>Quantification</strong> <a href="https://cutadapt.readthedocs.io/en/stable/"><em>Cutadapt</em></a><a href="#fn14" class="footnote-ref" id="fnref14" role="doc-noteref"><sup>14</sup></a> is used to remove adapter sequences, perform quality trimming, and remove very short sequences that would otherwise multi-map all over the genome prior to alignment.</p>
-<p><a href="https://github.com/alexdobin/STAR"><em>STAR</em></a><a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> is used to align reads to the reference genome. The RENEE pipeline runs STAR in two passes, where splice-junctions are collected and aggregated across all samples and provided to the second-pass of STAR. In the second pass of STAR, the splice-junctions detected in the first pass are inserted into the genome indices prior to alignment.</p>
-<p><a href="https://github.com/deweylab/RSEM"><em>RSEM</em></a><a href="#fn16" class="footnote-ref" id="fnref16" role="doc-noteref"><sup>16</sup></a> is used to quantify gene and isoform expression. The expected counts from RSEM are merged across samples to create two count matrices for gene counts and isoform counts.</p>
-<p><a href="https://arriba.readthedocs.io/en/latest/"><em>Arriba</em></a><a href="#fn17" class="footnote-ref" id="fnref17" role="doc-noteref"><sup>17</sup></a> is used to predict gene-fusion events. The pre-built human and mouse reference genomes use Arriba blacklists to reduce the false-positive rate.</p>
-<p>Additional software, databases, and relevant citations:</p>
-<ul>
-<li>GENCODE<a href="#fn18" class="footnote-ref" id="fnref18" role="doc-noteref"><sup>18</sup></a></li>
-<li>samtools<a href="#fn19" class="footnote-ref" id="fnref19" role="doc-noteref"><sup>19</sup></a></li>
-<li>qualimap2<a href="#fn20" class="footnote-ref" id="fnref20" role="doc-noteref"><sup>20</sup></a></li>
-<li>R<a href="#fn21" class="footnote-ref" id="fnref21" role="doc-noteref"><sup>21</sup></a></li>
-<li>voom<a href="#fn22" class="footnote-ref" id="fnref22" role="doc-noteref"><sup>22</sup></a></li>
-<li>edgeR<a href="#fn23" class="footnote-ref" id="fnref23" role="doc-noteref"><sup>23</sup></a></li>
-<li>empirical Bayes<a href="#fn24" class="footnote-ref" id="fnref24" role="doc-noteref"><sup>24</sup></a></li>
-<li>fusion transcript detection benchmarking<a href="#fn25" class="footnote-ref" id="fnref25" role="doc-noteref"><sup>25</sup></a></li>
-</ul>
-</section>
+<section id="renee-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="renee-pipeline">RENEE pipeline</h2>
+<p>A bioinformatics pipeline is more than the sum of its data processing steps. A pipeline without quality-control steps provides a myopic view of the potential sources of variation within your data (i.e., biological versus technical sources of variation). The RENEE pipeline is composed of a series of quality-control and data processing steps.</p>
+<p>The accuracy of the downstream interpretations made from transcriptomic data is highly dependent on the initial sample library. Unwanted sources of technical variation, if not accounted for properly, can influence the results. RENEE’s comprehensive quality control helps ensure your results are reliable and <em>reproducible across experiments</em>. In the data processing steps, RENEE quantifies gene and isoform expression and predicts gene fusions.</p>
+<p><img src="https://raw.githubusercontent.com/CCBR/RENEE/5e88c208846d8098a0e26570243cb987bc2d7402/resources/RENEE_Pipeline.svg" class="img-fluid"> <sup><strong>Fig 1. An overview of the RENEE pipeline.</strong> Gene and isoform counts are quantified and a series of QC checks are performed to assess the quality of the data. This pipeline stops at the generation of a raw counts matrix and gene-fusion calling. To run the pipeline, a user must select their raw data, a reference genome, and an output directory (i.e., the location where the pipeline performs the analysis). Quality-control information is summarized across all samples in a MultiQC report.</sup></p>
+<p><strong>Quality control</strong></p>
+<p><a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/"><em>FastQC</em></a> is used to assess the sequencing quality. FastQC is run twice, before and after adapter trimming. It generates a set of basic statistics to identify problems that can arise during sequencing or library preparation. FastQC summarizes per-base and per-read QC metrics such as quality scores and GC content. It also summarizes the distribution of sequence lengths and reports the presence of adapter sequences.</p>
+<p><a href="https://ccb.jhu.edu/software/kraken2/"><em>Kraken2</em></a> and <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastq_screen/"><em>FastQ Screen</em></a> are used to screen for various sources of contamination. During the process from sample collection to library preparation, there is a risk of introducing unwanted sources of DNA. FastQ Screen compares your sequencing data to a set of different reference genomes to determine if there is contamination. It allows you to see if the composition of your library matches what you expect. Also, if there are high levels of microbial contamination, Kraken2 can provide an estimate of the taxonomic composition. Kraken2 is used in conjunction with <a href="https://github.com/marbl/Krona/wiki/KronaTools"><em>Krona</em></a> to produce interactive reports.</p>
+<p><a href="http://smithlabresearch.org/software/preseq/"><em>Preseq</em></a> is used to estimate the complexity of the library for each sample. If the duplication rate is very high, the overall library complexity will be low. Low library complexity could signal an issue with library preparation where very little input RNA was over-amplified, or the sample may be degraded.</p>
+<p><a href="https://broadinstitute.github.io/picard/"><em>Picard</em></a> is used to estimate the duplication rate, and it has another particularly useful sub-command called CollectRnaSeqMetrics, which reports the number and percentage of reads that align to various regions, such as coding, intronic, UTR, intergenic and ribosomal regions. This is particularly useful as you would expect a library constructed with poly(A) selection to have a high percentage of reads that map to coding regions. Picard CollectRnaSeqMetrics also reports the uniformity of coverage across all genes, which is useful for determining whether a sample has a 3’ bias (observed in poly(A)-selection libraries containing degraded RNA).</p>
+<p><a href="https://rseqc.sourceforge.net/"><em>RSeQC</em></a> is another particularly useful package that is tailored for RNA-seq data. It is used to calculate the inner distance between paired-end reads and to calculate TIN values for a set of canonical protein-coding transcripts. A median TIN value is calculated for each sample, which is analogous to a computationally derived RIN.</p>
+<p><a href="https://multiqc.info/"><em>MultiQC</em></a> is used to aggregate the results of each tool into a single interactive report.</p>
+<p><strong>Quantification</strong></p>
+<p><a href="https://cutadapt.readthedocs.io/en/stable/"><em>Cutadapt</em></a> is used to remove adapter sequences, perform quality trimming, and remove very short sequences that would otherwise multi-map all over the genome prior to alignment.</p>
+<p><a href="https://github.com/alexdobin/STAR"><em>STAR</em></a> is used to align reads to the reference genome. The RENEE pipeline runs STAR in two passes, where splice junctions are collected and aggregated across all samples and provided to the second pass of STAR. In the second pass, the splice junctions detected in the first pass are inserted into the genome indices prior to alignment.</p>
+<p><a href="https://github.com/deweylab/RSEM"><em>RSEM</em></a> is used to quantify gene and isoform expression. The expected counts from RSEM are merged across samples to create two counts matrices, for gene counts and isoform counts.</p>
+<p><a href="https://arriba.readthedocs.io/en/latest/"><em>Arriba</em></a> is used to predict gene-fusion events for paired-end data. The pre-built human and mouse reference genomes use Arriba blacklists to reduce the false-positive rate.</p>
+<p>To learn more about RNA-seq experimental design, quality control, and how these steps work, see <a href="./theory.html">Theory</a>. Full references for each tool are listed on the <a href="./theory.html#tools-used">Tools and references</a> section.</p>
 <section id="reference-genomes" class="level3">
-<h3 class="anchored" data-anchor-id="reference-genomes">Reference Genomes</h3>
-<p>Pre-built reference genomes are provided on Biowulf and FRCE for a number of different annotation versions, view the list here: <a href="https://ccbr.github.io/RENEE/latest/RNA-seq/Resources/#1-reference-genomes" class="uri">https://ccbr.github.io/RENEE/latest/RNA-seq/Resources/#1-reference-genomes</a></p>
-<p>If you would like to use a custom reference that is not already listed above, you can prepare it with <code>renee run --build</code>. See <a href="#building-a-custom-genome-on-biowulf">Building a Custom Genome on Biowulf</a> or <a href="#running-on-generic-slurm-cluster">Running on Generic SLURM Cluster</a>.</p>
+<h3 class="anchored" data-anchor-id="reference-genomes">Reference genomes</h3>
+<p>Pre-built reference genomes are provided on Biowulf and FRCE for a number of different annotation versions. View the list here: <a href="./user-guide/genomes.html#reference-genomes">Reference genomes</a>.</p>
+<p>If you would like to use a custom reference that is not already listed, you can prepare it with the <a href="./cli/build.html"><code>renee build</code></a> command.</p>
 </section>
 <section id="dependencies" class="level3">
 <h3 class="anchored" data-anchor-id="dependencies">Dependencies</h3>
-<p><strong>Requires:</strong> <code>Nextflow&gt;=25.10</code> and a container engine: <code>singularity&gt;=3.5</code> / Apptainer or Docker</p>
-<div class="note">
-<div class="title">
-<p>Note</p>
-</div>
+<p><strong>Requires:</strong> <a href="https://www.nextflow.io/">Nextflow</a> and a container engine: <a href="https://apptainer.org/">Singularity/Apptainer</a> or <a href="https://www.docker.com/">Docker</a>.</p>
+<blockquote class="blockquote">
+<p><strong>NOTE:</strong></p>
 <ins>
-Biowulf users
+Biowulf and FRCE users
 </ins>
-<p>: Both the singularity and Nextflow modules are already installed and available for all Biowulf users. Please skip this step as <code>module load nextflow</code> will preload singularity and Nextflow.</p>
-</div>
-<p><a href="https://docs.seqera.io/nextflow/install">Nextflow</a> and a container engine, either <a href="https://apptainer.org/docs/admin/main/installation.html">Singularity/Apptainer</a> or <a href="https://docs.docker.com/get-docker/">Docker</a>, must be installed on the target system. Nextflow orchestrates the execution of each step in the pipeline. To guarantee reproducibility, each step relies on pre-built images from <a href="https://hub.docker.com/orgs/nciccbr/repositories">DockerHub</a>. With the <code>singularity</code> profile, Nextflow pulls these Docker images, converts them to Singularity images on the fly, and saves them onto the local filesystem prior to job execution; with the <code>docker</code> profile, the images are run directly. As such, Nextflow and a container engine are the only two dependencies.</p>
-<hr>
-<p align="center">
-<a href="#renee">Back to Top</a>
-</p>
-<hr>
+<p>: everything you need is already installed. Please skip this step, as <code>module load ccbrpipeliner/9</code> loads RENEE together with Nextflow and a container engine (Apptainer on Biowulf, Singularity on FRCE).</p>
+</blockquote>
+<p>Nextflow orchestrates the execution of each step in the pipeline. To guarantee reproducibility, each step relies on pre-built container images from <a href="https://hub.docker.com/orgs/nciccbr/repositories">DockerHub</a>. Nextflow downloads these images and saves them onto the local filesystem prior to job execution, and as such, Nextflow and a container engine are the only two dependencies. See <a href="./user-guide/other-environments.html">Other environments</a> for how to install RENEE outside Biowulf and FRCE.</p>
 </section>
 </section>
-<section id="run-the-pipeline" class="level2">
-<h2 class="anchored" data-anchor-id="run-the-pipeline">Run the pipeline</h2>
-<section id="samplesheet-preparation" class="level3">
-<h3 class="anchored" data-anchor-id="samplesheet-preparation">Samplesheet preparation</h3>
-<p>RENEE takes a comma-separated samplesheet, passed with <code>--input</code>, that lists every FastQ file to analyze. Each row is one sequencing library and the file must contain a header with the following columns:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 10%">
-<col style="width: 7%">
-<col style="width: 82%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Column</th>
-<th>Required</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>replicate</code></td>
-<td>yes</td>
-<td>Replicate identifier (e.g.&nbsp;<code>S1</code>, <code>rep1</code>).</td>
-</tr>
-<tr class="even">
-<td><code>sample</code></td>
-<td>yes</td>
-<td>Sample or group name (e.g.&nbsp;<code>WT</code>, <code>KO</code>). Replicates of the same condition share this value.</td>
-</tr>
-<tr class="odd">
-<td><code>fastq_1</code></td>
-<td>yes</td>
-<td>Path to the Read 1 FastQ file (typically gzipped, <code>.fastq.gz</code>).</td>
-</tr>
-<tr class="even">
-<td><code>fastq_2</code></td>
-<td>no</td>
-<td>Path to the Read 2 FastQ file for paired-end data. Leave empty for single-end data.</td>
-</tr>
-</tbody>
-</table>
-<p>Example (paired-end):</p>
-<pre class="csv"><code>replicate,sample,fastq_1,fastq_2
-S1,WT,/path/to/WT_S1.R1.fastq.gz,/path/to/WT_S1.R2.fastq.gz
-S2,WT,/path/to/WT_S2.R1.fastq.gz,/path/to/WT_S2.R2.fastq.gz
-S3,KO,/path/to/KO_S3.R1.fastq.gz,/path/to/KO_S3.R2.fastq.gz
-S4,KO,/path/to/KO_S4.R1.fastq.gz,/path/to/KO_S4.R2.fastq.gz</code></pre>
-<p>For single-end libraries, leave <code>fastq_2</code> empty but keep the trailing comma, e.g.&nbsp;<code>S4,KO,/path/to/KO_S4.R1.fastq.gz,</code>. Single-end and paired-end rows may be mixed in the same samplesheet. Steps that require mate pairs are skipped for single-end libraries: insert-size estimation with <code>bbmerge</code>, RSeQC <code>inner_distance</code>, and Arriba fusion calling.</p>
-<p>Notes:</p>
-<ul>
-<li>Each library is named <code>&lt;sample&gt;_&lt;replicate&gt;</code> in the output (e.g.&nbsp;<code>WT_S1</code>), so every <code>sample</code>/<code>replicate</code> combination must be unique. Stick to letters, numbers, and underscores.</li>
-<li>Use absolute paths to FastQ files. <code>renee run</code> launches Nextflow from the <code>--output</code> directory, so relative paths are resolved against that directory, not where you ran the command.</li>
-<li>Bundled sample sheets use the literal <code>${projectDir}</code> prefix to refer to files in the pipeline installation; the workflow expands this marker when it reads the sheet, independent of the <code>renee init</code> location.</li>
-<li>All FastQ files are checked with fastQValidator before analysis; the run stops and lists any files that fail validation.</li>
-<li>Example samplesheets are available in <a href="https://github.com/CCBR/RENEE_NF/tree/main/assets"><code>assets/</code></a> (<code>samplesheet.csv</code>, <code>samplesheet_single_read.csv</code>).</li>
-</ul>
+<section id="quickstart" class="level2">
+<h2 class="anchored" data-anchor-id="quickstart">Quickstart</h2>
+<p>A typical run on Biowulf looks like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Grab an interactive node (do not run on the head node!)</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sinteractive</span> <span class="at">--time</span><span class="op">=</span>12:00:00 <span class="at">--mem</span><span class="op">=</span>8g <span class="at">--cpus-per-task</span><span class="op">=</span>4 <span class="at">--gres</span><span class="op">=</span>lscratch:20</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load ccbrpipeliner/9</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize the output directory (recommended)</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> init <span class="at">--output</span> /data/<span class="va">$USER</span>/RENEE_hg38</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Preview locally without executing tasks</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> /data/<span class="va">$USER</span>/fastqs/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="dt">\</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/RENEE_hg38 <span class="dt">\</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> local <span class="at">-preview</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Submit the full analysis to the cluster</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> /data/<span class="va">$USER</span>/fastqs/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="dt">\</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/RENEE_hg38 <span class="dt">\</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On a Biowulf student account, add <code>-profile student</code> to the <code>renee run</code> command. It submits the SLURM driver and tasks to the student partition, caps tasks at 8 hours and 32 CPUs, and limits the queue to 10 jobs.</p>
+<p>View the <a href="./user-guide/getting-started.html">user guide</a> for more detailed information on how to run RENEE.</p>
 </section>
-<section id="biowulf" class="level3">
-<h3 class="anchored" data-anchor-id="biowulf">Biowulf</h3>
-<p>Load the ccbrpipeliner module:</p>
-<div class="note">
-<div class="title">
-<p>Note</p>
-</div>
-<p>RENEE v3.0.0 and later will be available as <code>renee</code> in <code>ccbrpipeliner</code> release 9 and later. Check <code>renee --version</code> to distinguish it from older Snakemake releases.</p>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># grab an interactive node</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">sinteractive</span> <span class="at">--mem</span><span class="op">=</span>110g <span class="at">--cpus-per-task</span><span class="op">=</span>12 <span class="at">--gres</span><span class="op">=</span>lscratch:200</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># load the module</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load ccbrpipeliner/9</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>RENEE supports two execution modes:</p>
-<ul>
-<li>slurm: submits each step as a job to the cluster (recommended)</li>
-<li>local: runs every step serially on the current node; useful for testing and debugging.</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># View the help page for more information</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--help</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Initialize the output directory</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> init <span class="at">--output</span> /data/<span class="va">$USER</span>/RNA_hg38</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /data/<span class="va">$USER</span>/RNA_hg38</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Edit your samplesheet with your preferred text editor</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> assets/samplesheet.csv</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Launch the pipeline</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm <span class="dt">\</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">--input</span> assets/samplesheet.csv <span class="dt">\</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/RNA_hg38</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Tip: add the -preview flag to see which processes will run</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="co"># without executing them.</span></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">-preview</span> <span class="dt">\</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> local <span class="dt">\</span></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">--input</span> assets/samplesheet.csv <span class="dt">\</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/RNA_hg38</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<!-- TODO: Add FRCE instructions -->
-</section>
-<section id="building-a-custom-genome-on-biowulf" class="level3">
-<h3 class="anchored" data-anchor-id="building-a-custom-genome-on-biowulf">Building a Custom Genome on Biowulf</h3>
-<p>If the genome or annotation you need is not one of the <a href="#reference-genomes">pre-built reference genomes</a>, you can build it once from a FASTA and GTF file and reuse it for every project. On Biowulf, the <code>biowulf</code> profile already points to the CCBR shared resources (Kraken2 and FastQ Screen databases) and SIF cache, so there is no need to pass <code>--download_shared_resources</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">sinteractive</span> <span class="at">--mem</span><span class="op">=</span>16g <span class="at">--cpus-per-task</span><span class="op">=</span>2</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">module</span> load ccbrpipeliner/9</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> init <span class="dt">\</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/renee_refs</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">-profile</span> biowulf,slurm <span class="dt">\</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">--build</span> <span class="dt">\</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--publish_dir_mode</span> copy <span class="dt">\</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> <span class="op">&lt;</span>genome name<span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome_fasta</span> /path/to/genome.fa <span class="dt">\</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genes_gtf</span> /path/to/genes.gtf <span class="dt">\</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">--arriba_db_dir</span> /data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database <span class="dt">\</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/renee_refs</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>When the build finishes, the genome resources and a <code>&lt;genome name&gt;.config</code> file are written to the output directory (<code>/data/$USER/renee_refs/genome/</code> in the example above). Pass that config with <code>-c</code> to analyze your samples using the custom genome:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> init <span class="dt">\</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/my_project</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-profile</span> biowulf,slurm <span class="dt">\</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--input</span> samplesheet.csv <span class="dt">\</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> <span class="op">&lt;</span>genome name<span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">-c</span> /data/<span class="va">$USER</span>/renee_refs/genome/<span class="op">&lt;</span>genome name<span class="op">&gt;</span>.config <span class="dt">\</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/my_project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>On a Biowulf student account, add the <code>student</code> profile (e.g.&nbsp;<code>-profile biowulf,slurm,student</code>). It submits the driver and all tasks to the student partition, caps tasks at 8 hours and 32 CPUs, and limits the queue to 10 jobs.</p>
-<p>Gene-fusion calling with Arriba requires genome-specific reference files. If <code>&lt;genome name&gt;</code> contains <code>hg19</code>, <code>hg38</code>, <code>mm10</code>, or <code>mm39</code> (or an alias, e.g.&nbsp;<code>GRCh38</code>, <code>GRCm39</code>), they are detected automatically from <code>--arriba_db_dir</code>. For any other genome, either pass <code>--fusion_blacklist</code>, <code>--fusion_cytoband</code>, <code>--fusion_protdomain</code>, and <code>--fusion_known_fusions</code> explicitly, or omit them and fusion calling will be skipped.</p>
-</section>
-<section id="setup-for-other-platforms" class="level3">
-<h3 class="anchored" data-anchor-id="setup-for-other-platforms">Setup for other platforms</h3>
-<p>Running the pipeline outside of Biowulf is easy; however, there are a few extra options you must provide. Skip the below section if you are running the pipeline on Biowulf.</p>
-<section id="installation-on-other-platforms" class="level4">
-<h4 class="anchored" data-anchor-id="installation-on-other-platforms">Installation on other platforms</h4>
-<p>You will need nextflow and a container engine such as docker, podman, or singularity/apptainer.</p>
-<p>If you would like to use the <code>renee</code> wrapper CLI, you will need Python 3.11 or later and then install it with pip or uv:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip3</span> install git+https://github.com/CCBR/RENEE_NF</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> <span class="at">--help</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Alternatively, you can call the nextflow pipeline directly:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">nextflow</span> run CCBR/RENEE_NF <span class="at">-profile</span> singularity,slurm ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="build-resources-on-other-platforms" class="level4">
-<h4 class="anchored" data-anchor-id="build-resources-on-other-platforms">Build resources on other platforms</h4>
-<p>First, the genome must be built from the corresponding FASTA and GTF files. Additionally, when running the build (<code>--build</code>) for the first time, you will also need to provide the –download_shared_resources option. This option will download our kraken2 database and bowtie2 indices for FastQ Screen.</p>
-<!-- TODO: Mention setting up temp dir and SIF cache. -->
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> init <span class="dt">\</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> path/to/ref_dir</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-profile</span> <span class="op">&lt;</span>singularity <span class="kw">|</span> <span class="ex">docker</span><span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--mode</span> <span class="op">&lt;</span>local <span class="kw">|</span> <span class="ex">slurm</span><span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--build</span> <span class="dt">\</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">--publish_dir_mode</span> copy <span class="dt">\</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--download_shared_resources</span> <span class="dt">\</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">--genome</span> <span class="op">&lt;</span>genome name<span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">--genome_fasta</span> /path/to/genome.fa <span class="dt">\</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">--genes_gtf</span> /path/to/genome.gtf <span class="dt">\</span></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output</span> path/to/ref_dir</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If <code>&lt;genome name&gt;</code> (the value passed to <code>--genome</code>) contains <code>hg19</code>, <code>hg38</code>, <code>mm10</code>, or <code>mm39</code> (or an alias, e.g.&nbsp;<code>GRCh38</code>, <code>GRCm39</code>), RENEE automatically detects the matching Arriba fusion-calling reference files in the shared resources directory populated by <code>--download_shared_resources</code> above (or in the directory passed via <code>--arriba_db_dir</code>, if you set that instead). For any other genome, pass <code>--fusion_blacklist</code>, <code>--fusion_cytoband</code>, <code>--fusion_protdomain</code>, and <code>--fusion_known_fusions</code> explicitly.</p>
-</section>
-</section>
-<section id="building-another-genome" class="level3">
-<h3 class="anchored" data-anchor-id="building-another-genome">Building another genome</h3>
-<p>When building another genome, skip re-downloading the large shared resources files by omitting <code>--download_shared_resources</code> and instead including <code>-c path/to/ref_dir/shared_resources.config</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-profile</span> <span class="op">&lt;</span>singularity <span class="kw">|</span> <span class="ex">docker</span><span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-c</span> path/to/ref_dir/shared_resources.config <span class="dt">\</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> <span class="op">&lt;</span>local <span class="kw">|</span> <span class="ex">slurm</span><span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--build</span> <span class="dt">\</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--publish_dir_mode</span> copy <span class="dt">\</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> <span class="op">&lt;</span>second genome name<span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome_fasta</span> /path/to/second_genome.fa <span class="dt">\</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genes_gtf</span> /path/to/second_genome.gtf <span class="dt">\</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> path/to/ref_dir</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="running-on-generic-slurm-cluster" class="level3">
-<h3 class="anchored" data-anchor-id="running-on-generic-slurm-cluster">Running on Generic SLURM Cluster</h3>
-<p>Once the genome resources have been built, run the pipeline against your samples. Replace <code>path/to/ref_dir</code> with the output directory used to build the genome resources above, and <code>&lt;genome name&gt;</code> with the genome name chosen there.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> init <span class="dt">\</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output</span> path/to/project</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="dt">\</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-profile</span> <span class="op">&lt;</span>singularity <span class="kw">|</span> <span class="ex">docker</span><span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> <span class="op">&lt;</span>local <span class="kw">|</span> <span class="ex">slurm</span><span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">--input</span> input.csv <span class="dt">\</span></span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> <span class="op">&lt;</span>genome name<span class="op">&gt;</span> <span class="dt">\</span></span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">-c</span> path/to/ref_dir/genome/<span class="op">&lt;</span>genome name<span class="op">&gt;</span>.config <span class="dt">\</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">-c</span> path/to/ref_dir/shared_resources.config <span class="dt">\</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> path/to/project</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The <code>-c</code> flag lets you include additional config files, each supplying extra parameters for the pipeline. Outside of Biowulf, this pipeline needs two additional configs:</p>
-<ul>
-<li><code>&lt;genome name&gt;.config</code> adds paths specific to the genome being used.</li>
-<li><code>shared_resources.config</code> points to the Kraken2, FastQ Screen, and Arriba databases, which are shared across all genome builds.</li>
-</ul>
-</section>
-</section>
-<section id="about" class="level2">
-<h2 class="anchored" data-anchor-id="about">About</h2>
-<p>This repo was originally generated from the <a href="https://github.com/CCBR/CCBR_NextflowTemplate">CCBR Nextflow Template</a>. The template takes inspiration from nektool<a href="#fn26" class="footnote-ref" id="fnref26" role="doc-noteref"><sup>26</sup></a> and the nf-core<a href="#fn27" class="footnote-ref" id="fnref27" role="doc-noteref"><sup>27</sup></a> template, and relies on nf-core<a href="#fn28" class="footnote-ref" id="fnref28" role="doc-noteref"><sup>28</sup></a> and custom modules<a href="#fn29" class="footnote-ref" id="fnref29" role="doc-noteref"><sup>29</sup></a>.</p>
-</section>
-<section id="help--contributing" class="level2">
-<h2 class="anchored" data-anchor-id="help--contributing">Help &amp; Contributing</h2>
-<p>Come across a <strong>bug</strong>? Open an <a href="https://github.com/CCBR/RENEE_NF/issues">issue</a> and include a minimal reproducible example.</p>
-<p>Have a <strong>question</strong>? Ask it in <a href="https://github.com/CCBR/RENEE_NF/discussions">discussions</a> or contact <a href="mailto:CCBR_Pipeliner@mail.nih.gov">CCBR_Pipeliner@mail.nih.gov</a>.</p>
-<p>Want to <strong>contribute</strong> to this project? Check out the <a href="https://github.com/CCBR/RENEE_NF/blob/main/.github/CONTRIBUTING.md">contributing guidelines</a>.</p>
-<hr>
-<p align="center">
-<a href="#renee">Back to Top</a>
-</p>
-<hr>
-</section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
-<!--- write additional info that you only want to appear in the docs index here -->
+<section id="help-and-citation" class="level2">
+<h2 class="anchored" data-anchor-id="help-and-citation">Help and citation</h2>
+<p>If you run into a problem, see <a href="./help/troubleshooting.html">Troubleshooting</a>, the <a href="./help/faq.html">FAQ</a>, and <a href="./help/getting-help.html">Getting help</a>. See <a href="./citation.html">Citation</a> for how to cite RENEE and acknowledge Biowulf, and the <a href="./changelog.html">changelog</a> for version notes.</p>
 
 
 </section>
-</section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p>Sevilla, S., Sovacool, K., Kuhn, S., Tandon, M., Koparde, V. RENEE: Rna sEquencing aNalysis pipElinE (Snakemake version). <a href="https://github.com/CCBR/RENEE" class="uri">https://github.com/CCBR/RENEE</a>. DOI: <a href="https://doi.org/10.5281/zenodo.10553198" class="uri">https://doi.org/10.5281/zenodo.10553198</a>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>Koster, J. and S. Rahmann (2018). “Snakemake-a scalable bioinformatics workflow engine.” Bioinformatics 34(20): 3600. DOI: <a href="https://doi.org/10.1093/bioinformatics/bty350" class="uri">https://doi.org/10.1093/bioinformatics/bty350</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Merkel, D. (2014). Docker: lightweight linux containers for consistent development and deployment. Linux Journal, 2014(239), 2.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>Kurtzer GM, Sochat V, Bauer MW (2017). Singularity: Scientific containers for mobility of compute. PLoS ONE 12(5): e0177459. DOI: <a href="https://doi.org/10.1371/journal.pone.0177459" class="uri">https://doi.org/10.1371/journal.pone.0177459</a>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>Di Tommaso, P., et al.&nbsp;(2017). “Nextflow enables reproducible computational workflows.” Nat Biotechnol 35(4): 316-319. DOI: <a href="https://doi.org/10.1038/nbt.3820" class="uri">https://doi.org/10.1038/nbt.3820</a>.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>Andrews, S. (2010). FastQC: a quality control tool for high throughput sequence data.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>Wood, D. E. and S. L. Salzberg (2014). “Kraken: ultrafast metagenomic sequence classification using exact alignments.” Genome Biol 15(3): R46. DOI: <a href="https://doi.org/10.1186/gb-2014-15-3-r46" class="uri">https://doi.org/10.1186/gb-2014-15-3-r46</a>.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>Wingett, S. and S. Andrews (2018). “FastQ Screen: A tool for multi-genome mapping and quality control.” F1000Research 7(2): 1338. DOI: <a href="https://doi.org/10.12688/f1000research.15931.2" class="uri">https://doi.org/10.12688/f1000research.15931.2</a>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>Ondov, B. D., et al.&nbsp;(2011). “Interactive metagenomic visualization in a Web browser.” BMC Bioinformatics 12(1): 385. DOI: <a href="https://doi.org/10.1186/1471-2105-12-385" class="uri">https://doi.org/10.1186/1471-2105-12-385</a>.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>Daley, T. and A.D. Smith, Predicting the molecular complexity of sequencing libraries. Nat Methods, 2013. 10(4): p.&nbsp;325-7. DOI: <a href="https://doi.org/10.1038/nmeth.2375" class="uri">https://doi.org/10.1038/nmeth.2375</a>.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>The Picard toolkit. <a href="https://broadinstitute.github.io/picard/" class="uri">https://broadinstitute.github.io/picard/</a>.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn12"><p>Wang, L., et al.&nbsp;(2012). “RSeQC: quality control of RNA-seq experiments.” Bioinformatics 28(16): 2184-2185. DOI: <a href="https://doi.org/10.1093/bioinformatics/bts356" class="uri">https://doi.org/10.1093/bioinformatics/bts356</a>.<a href="#fnref12" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn13"><p>Ewels, P., et al.&nbsp;(2016). “MultiQC: summarize analysis results for multiple tools and samples in a single report.” Bioinformatics 32(19): 3047-3048. DOI: <a href="https://doi.org/10.1093/bioinformatics/btw354" class="uri">https://doi.org/10.1093/bioinformatics/btw354</a>.<a href="#fnref13" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn14"><p>Martin, M. (2011). “Cutadapt removes adapter sequences from high-throughput sequencing reads.” EMBnet 17(1): 10-12. DOI: <a href="https://doi.org/10.14806/ej.17.1.200" class="uri">https://doi.org/10.14806/ej.17.1.200</a>.<a href="#fnref14" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn15"><p>Dobin, A., et al., STAR: ultrafast universal RNA-seq aligner. Bioinformatics, 2013. 29(1): p.&nbsp;15-21. DOI: <a href="https://doi.org/10.1093/bioinformatics/bts635" class="uri">https://doi.org/10.1093/bioinformatics/bts635</a>.<a href="#fnref15" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn16"><p>Li, B. and C.N. Dewey, RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome. BMC Bioinformatics, 2011. 12: p.&nbsp;323. DOI: <a href="https://doi.org/10.1186/1471-2105-12-323" class="uri">https://doi.org/10.1186/1471-2105-12-323</a>.<a href="#fnref16" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn17"><p>Uhrig, S., et al.&nbsp;(2021). “Accurate and efficient detection of gene fusions from RNA sequencing data.” Genome Res 31(3): 448-460. DOI: <a href="https://doi.org/10.1101/gr.257246.119" class="uri">https://doi.org/10.1101/gr.257246.119</a>.<a href="#fnref17" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn18"><p>Harrow, J., et al., GENCODE: the reference human genome annotation for The ENCODE Project. Genome Res, 2012. 22(9): p.&nbsp;1760-74. DOI: <a href="https://doi.org/10.1101/gr.135350.111" class="uri">https://doi.org/10.1101/gr.135350.111</a>.<a href="#fnref18" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn19"><p>Li, H., et al.&nbsp;(2009). “The Sequence Alignment/Map format and SAMtools.” Bioinformatics 25(16): 2078-2079. DOI: <a href="https://doi.org/10.1093/bioinformatics/btp352" class="uri">https://doi.org/10.1093/bioinformatics/btp352</a>.<a href="#fnref19" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn20"><p>Okonechnikov, K., et al.&nbsp;(2015). “Qualimap 2: advanced multi-sample quality control for high-throughput sequencing data.” Bioinformatics 32(2): 292-294. DOI: <a href="https://doi.org/10.1093/bioinformatics/btv566" class="uri">https://doi.org/10.1093/bioinformatics/btv566</a>.<a href="#fnref20" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn21"><p>R Core Team (2018). R: A Language and Environment for Statistical Computing. Vienna, Austria, R Foundation for Statistical Computing.<a href="#fnref21" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn22"><p>Law, C.W., et al., voom: Precision weights unlock linear model analysis tools for RNA-seq read counts. Genome Biol, 2014. 15(2): p.&nbsp;R29. DOI: <a href="https://doi.org/10.1186/gb-2014-15-2-r29" class="uri">https://doi.org/10.1186/gb-2014-15-2-r29</a>.<a href="#fnref22" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn23"><p>Robinson, M. D., et al.&nbsp;(2009). “edgeR: a Bioconductor package for differential expression analysis of digital gene expression data.” Bioinformatics 26(1): 139-140. DOI: <a href="https://doi.org/10.1093/bioinformatics/btp616" class="uri">https://doi.org/10.1093/bioinformatics/btp616</a>.<a href="#fnref23" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn24"><p>Smyth, G.K., Linear models and empirical bayes methods for assessing differential expression in microarray experiments. Stat Appl Genet Mol Biol, 2004. 3: p.&nbsp;Article3. DOI: <a href="https://doi.org/10.2202/1544-6115.1027" class="uri">https://doi.org/10.2202/1544-6115.1027</a>.<a href="#fnref24" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn25"><p>Haas, B. J., et al.&nbsp;(2019). “Accuracy assessment of fusion transcript detection via read-mapping and de novo fusion transcript assembly-based methods.” Genome Biology 20(1): 213. DOI: <a href="https://doi.org/10.1186/s13059-019-1842-9" class="uri">https://doi.org/10.1186/s13059-019-1842-9</a>.<a href="#fnref25" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn26"><p>Roach, M. J., et al.&nbsp;(2022). “Ten simple rules and a template for creating workflows-as-applications.” PLoS Computational Biology 18(12): e1010705. DOI: <a href="https://doi.org/10.1371/journal.pcbi.1010705" class="uri">https://doi.org/10.1371/journal.pcbi.1010705</a>. Nektool: <a href="https://github.com/beardymcjohnface/nektool" class="uri">https://github.com/beardymcjohnface/nektool</a>.<a href="#fnref26" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn27"><p>Ewels, P. A., et al.&nbsp;(2020). “The nf-core framework for community-curated bioinformatics pipelines.” Nature Biotechnology 38(3): 276-278. DOI: <a href="https://doi.org/10.1038/s41587-020-0439-x" class="uri">https://doi.org/10.1038/s41587-020-0439-x</a>.<a href="#fnref27" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn28"><p>Langer, B. E., et al.&nbsp;(2025). “Empowering bioinformatics communities with Nextflow and nf-core.” Genome Biology 26(1): 228. DOI: <a href="https://doi.org/10.1186/s13059-025-03673-9" class="uri">https://doi.org/10.1186/s13059-025-03673-9</a>.<a href="#fnref28" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn29"><p>Sovacool, K. and Koparde, V. (2026). “nf-modules: Reusable modules and subworkflows for CCBR Nextflow pipelines” (v0.2.0). Zenodo. DOI: <a href="https://doi.org/10.5281/zenodo.10223357" class="uri">https://doi.org/10.5281/zenodo.10223357</a>. Repository: <a href="https://github.com/CCBR/nf-modules" class="uri">https://github.com/CCBR/nf-modules</a>.<a href="#fnref29" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -944,7 +772,7 @@ S4,KO,/path/to/KO_S4.R1.fastq.gz,/path/to/KO_S4.R2.fastq.gz</code></pre>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF\/");
+        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1351,8 +1179,8 @@ S4,KO,/path/to/KO_S4.R1.fastq.gz,/path/to/KO_S4.R2.fastq.gz</code></pre>
   <div class="nav-page nav-page-previous">
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./user-guide/getting-started.html" class="pagination-link" aria-label="1. Getting Started">
-        <span class="nav-page-text">1. Getting Started</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./theory.html" class="pagination-link" aria-label="RNA-seq theory">
+        <span class="nav-page-text">RNA-seq theory</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1364,22 +1192,12 @@ S4,KO,/path/to/KO_S4.R1.fastq.gz,/path/to/KO_S4.R2.fastq.gz</code></pre>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/index.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/index.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF/blob/main/LICENSE">
-<p>RENEE License</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://bioinformatics.cancer.gov/">
-<p>CCBR</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://hub.docker.com/orgs/nciccbr/repositories">
-<p>Docker Hub</p>
+    <a class="nav-link" href="https://bioinformatics.ccr.cancer.gov/">
+<p>bioinformatics.ccr.cancer.gov</p>
 </a>
   </li>  
 </ul>

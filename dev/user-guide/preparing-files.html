@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Preparing Files – RENEE</title>
+<title>Preparing input files – RENEE</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,8 +71,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../user-guide/run.html" rel="next">
-<link href="../user-guide/getting-started.html" rel="prev">
+<link href="../user-guide/params.html" rel="next">
+<link href="../user-guide/test-data.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -55,11 +90,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -271,24 +306,6 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
-<span class="menu-text">Background</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../user-guide/getting-started.html"> 
-<span class="menu-text">Usage</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../contributing.html"> 
-<span class="menu-text">FAQ</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../changelog.html"> 
-<span class="menu-text">Changelog</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CCBR/RENEE_NF"> <i class="bi bi-github" role="img" aria-label="CCBR/RENEE_NF on GitHub">
@@ -300,6 +317,7 @@ ul.task-list li input[type="checkbox"] {
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
@@ -307,12 +325,9 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">2. Preparing Files</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User guide</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">Preparing input files</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
@@ -320,53 +335,45 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq theory</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: User guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1. Getting Started</span></a>
+ <span class="menu-text">Getting started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run RENEE with test data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">2. Preparing Files</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Running the Pipeline</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">4. Expected Output</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/test-info.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5. Running Test Data</span></a>
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -383,28 +390,107 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Troubleshooting</span></a>
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../snakemake-backward-compatibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating from Snakemake</span></a>
+  <a href="../user-guide/monitoring-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monitoring runs</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Command line</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Command line">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How to contribute</span></a>
+  <a href="../cli/init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">init</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/build.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">build</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/cache.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cache</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/gui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">gui</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Help</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Help">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/migrating-from-renee-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating from RENEE 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/getting-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting help</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -413,14 +499,26 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Contributors</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -431,187 +529,87 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#2-preparing-files" id="toc-2-preparing-files" class="nav-link active" data-scroll-target="#2-preparing-files">2. Preparing Files</a>
-  <ul class="collapse">
-  <li><a href="#21-configs" id="toc-21-configs" class="nav-link" data-scroll-target="#21-configs">2.1 Configs</a>
-  <ul class="collapse">
-  <li><a href="#211-cluster-config" id="toc-211-cluster-config" class="nav-link" data-scroll-target="#211-cluster-config">2.1.1 Cluster Config</a></li>
-  <li><a href="#212-tools-config" id="toc-212-tools-config" class="nav-link" data-scroll-target="#212-tools-config">2.1.2 Tools Config</a></li>
-  <li><a href="#213-config-yaml" id="toc-213-config-yaml" class="nav-link" data-scroll-target="#213-config-yaml">2.1.3 Config YAML</a></li>
-  </ul></li>
-  <li><a href="#22-preparing-manifests" id="toc-22-preparing-manifests" class="nav-link" data-scroll-target="#22-preparing-manifests">2.2 Preparing Manifests</a>
-  <ul class="collapse">
-  <li><a href="#221-samples-manifest-required" id="toc-221-samples-manifest-required" class="nav-link" data-scroll-target="#221-samples-manifest-required">2.2.1 Samples Manifest (REQUIRED)</a></li>
-  </ul></li>
-  </ul></li>
+  <li><a href="#gather-the-sequencing-reads" id="toc-gather-the-sequencing-reads" class="nav-link active" data-scroll-target="#gather-the-sequencing-reads">Gather the sequencing reads</a></li>
+  <li><a href="#create-a-samplesheet-recommended" id="toc-create-a-samplesheet-recommended" class="nav-link" data-scroll-target="#create-a-samplesheet-recommended">Create a samplesheet (recommended)</a></li>
+  <li><a href="#or-pass-legacy-fastq-names-directly" id="toc-or-pass-legacy-fastq-names-directly" class="nav-link" data-scroll-target="#or-pass-legacy-fastq-names-directly">Or pass legacy FASTQ names directly</a></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/preparing-files.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/preparing-files.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">2. Preparing Files</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User guide</a></li><li class="breadcrumb-item"><a href="../user-guide/preparing-files.html">Preparing input files</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Preparing input files</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
-<p>This should describe any input files needed, including config files, manifest files, and sample files. An example is provided below.</p>
-<section id="2-preparing-files" class="level1">
-<h1>2. Preparing Files</h1>
-<p>The pipeline is controlled through editing configuration and manifest files. Defaults are found in the /WORKDIR/config and /WORKDIR/manifest directories, after initialization.</p>
-<section id="21-configs" class="level2">
-<h2 class="anchored" data-anchor-id="21-configs">2.1 Configs</h2>
-<p>The configuration files control parameters and software of the pipeline. These files are listed below:</p>
-<ul>
-<li>config/config.yaml</li>
-<li>resources/cluster.yaml</li>
-<li>resources/tools.yaml</li>
-</ul>
-<section id="211-cluster-config" class="level3">
-<h3 class="anchored" data-anchor-id="211-cluster-config">2.1.1 Cluster Config</h3>
-<p>The cluster configuration file dictates the resources to be used during submission to Biowulf HPC. There are two different ways to control these parameters - first, to control the default settings, and second, to create or edit individual rules. These parameters should be edited with caution, after significant testing.</p>
+</header>
+
+
+<section id="gather-the-sequencing-reads" class="level2">
+<h2 class="anchored" data-anchor-id="gather-the-sequencing-reads">Gather the sequencing reads</h2>
+<p>Use the demultiplexed FASTQ files from your sequencing facility, usually ending in <code>.fastq.gz</code> or <code>.fq.gz</code>. Each file contains read sequences and their quality scores. For <strong>paired-end</strong> sequencing, find both mates (R1 and R2) from the same library; for <strong>single-end</strong> sequencing, use only R1. If your facility delivered separate files per lane, ask how to combine lanes from the same library before making the samplesheet. Lanes are not biological replicates.</p>
 </section>
-<section id="212-tools-config" class="level3">
-<h3 class="anchored" data-anchor-id="212-tools-config">2.1.2 Tools Config</h3>
-<p>The tools configuration file dictates the version of each software or program that is being used in the pipeline.</p>
-</section>
-<section id="213-config-yaml" class="level3">
-<h3 class="anchored" data-anchor-id="213-config-yaml">2.1.3 Config YAML</h3>
-<p>There are several groups of parameters that are editable for the user to control the various aspects of the pipeline. These are :</p>
-<ul>
-<li>Folders and Paths
-<ul>
-<li>These parameters will include the input and output files of the pipeline, as well as list all manifest names.</li>
-</ul></li>
-<li>User parameters
-<ul>
-<li>These parameters will control the pipeline features. These include thresholds and whether to perform processes.</li>
-</ul></li>
-<li>References
-<ul>
-<li>These parameters will control the location of index files, spike-in references, adaptors and species calling information.</li>
-</ul></li>
-</ul>
-<section id="2131-user-parameters" class="level4">
-<h4 class="anchored" data-anchor-id="2131-user-parameters">2.1.3.1 User Parameters</h4>
-<section id="21311-duplication-status" class="level5">
-<h5 class="anchored" data-anchor-id="21311-duplication-status">2.1.3.1.1 Duplication Status</h5>
-<p>Users can select duplicated peaks (dedup) or non-deduplicated peaks (no_dedup) through the user parameter.</p>
-<pre><code>dupstatus: "dedup, no_dedup"</code></pre>
-</section>
-<section id="21312-macs2-additional-option" class="level5">
-<h5 class="anchored" data-anchor-id="21312-macs2-additional-option">2.1.3.1.2 Macs2 additional option</h5>
-<p>MACS2 can be run with or without the control. adding a control will increase peak specificity Selecting “Y” for the <code>macs2_control</code> will run the paired control sample provided in the sample manifest</p>
-</section>
-</section>
-<section id="2132-references" class="level4">
-<h4 class="anchored" data-anchor-id="2132-references">2.1.3.2 References</h4>
-<p>Additional reference files may be added to the pipeline, if other species were to be used.</p>
-<p>The absolute file paths which must be included are:</p>
-<ol type="1">
-<li>fa: “/path/to/species.fa”</li>
-<li>blacklist: “/path/to/blacklistbed/species.bed”</li>
-</ol>
-<p>The following information must be included:</p>
-<ol type="1">
-<li>regions: “list of regions to be included; IE chr1 chr2 chr3”</li>
-<li>macs2_g: “macs2 genome shorthand; IE mm IE hs”</li>
-</ol>
-</section>
-</section>
-</section>
-<section id="22-preparing-manifests" class="level2">
-<h2 class="anchored" data-anchor-id="22-preparing-manifests">2.2 Preparing Manifests</h2>
-<p>There are two manifests, one which required for all pipelines and one that is only required if running a differential analysis. These files describe information on the samples and desired contrasts. The paths of these files are defined in the snakemake_config.yaml file. These files are:</p>
-<ul>
-<li>samplemanifest</li>
-<li>contrasts</li>
-</ul>
-<section id="221-samples-manifest-required" class="level3">
-<h3 class="anchored" data-anchor-id="221-samples-manifest-required">2.2.1 Samples Manifest (REQUIRED)</h3>
-<p>This manifest will include information to sample level information. It includes the following column headers:</p>
-<ul>
-<li>sampleName: the sample name WITHOUT replicate number (IE “SAMPLE”)</li>
-<li>replicateNumber: the sample replicate number (IE “1”)</li>
-<li>isControl: whether the sample should be identified as a control (IE “Y”)</li>
-<li>controlName: the name of the control to use for this sample (IE “CONTROL”)</li>
-<li>controlReplicateNumber: the replicate number of the control to use for this sample (IE “1”)</li>
-<li>path_to_R1: the full path to R1 fastq file (IE “/path/to/sample1.R1.fastq”)</li>
-<li>path_to_R2: the full path to R1 fastq file (IE “/path/to/sample2.R2.fastq”)</li>
-</ul>
-<p>An example sampleManifest file is shown below:</p>
+<section id="create-a-samplesheet-recommended" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-samplesheet-recommended">Create a samplesheet (recommended)</h2>
+<p>Save a comma-separated text file named <code>samplesheet.csv</code>, with one row per library. In a spreadsheet editor, export as CSV (not <code>.xlsx</code>). Keep the header shown below and replace the example paths with the actual paths to your reads.</p>
+<pre class="csv"><code>sample,replicate,fastq_1,fastq_2
+control,1,/data/myproject/reads/ctl1_R1.fastq.gz,/data/myproject/reads/ctl1_R2.fastq.gz
+control,2,/data/myproject/reads/ctl2_R1.fastq.gz,/data/myproject/reads/ctl2_R2.fastq.gz
+treated,1,/data/myproject/reads/trt1_R1.fastq.gz,/data/myproject/reads/trt1_R2.fastq.gz</code></pre>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 13%">
-<col style="width: 6%">
-<col style="width: 3%">
-<col style="width: 13%">
-<col style="width: 9%">
-<col style="width: 27%">
-<col style="width: 27%">
+<col style="width: 7%">
+<col style="width: 92%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>sampleName</th>
-<th>replicateNumber</th>
-<th>isControl</th>
-<th>controlName</th>
-<th>controlReplicateNumber</th>
-<th>path_to_R1</th>
-<th>path_to_R2</th>
+<th>Column</th>
+<th>What to enter</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>53_H3K4me3</td>
-<td>1</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_1.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_1.R2.fastq.gz</td>
+<td><code>sample</code></td>
+<td>A short sample or condition name, such as <code>control</code>.</td>
 </tr>
 <tr class="even">
-<td>53_H3K4me3</td>
-<td>2</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_2.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/53_H3K4me3_2.R2.fastq.gz</td>
+<td><code>replicate</code></td>
+<td>A label that distinguishes libraries sharing a <code>sample</code> name. It can be empty if the sample name already identifies the library.</td>
 </tr>
 <tr class="odd">
-<td>HN6_H3K4me3</td>
-<td>1</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_1.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_1.R2.fastq.gz</td>
+<td><code>fastq_1</code></td>
+<td>Full path to read 1.</td>
 </tr>
 <tr class="even">
-<td>HN6_H3K4me3</td>
-<td>2</td>
-<td>N</td>
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_2.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/HN6_H3K4me3_2.R2.fastq.gz</td>
-</tr>
-<tr class="odd">
-<td>HN6_IgG_rabbit_negative_control</td>
-<td>1</td>
-<td>Y</td>
-<td>-</td>
-<td>-</td>
-<td>PIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R1.fastq.gz</td>
-<td>PIPELINE_HOME/.test/HN6_IgG_rabbit_negative_control_1.R2.fastq.gz</td>
+<td><code>fastq_2</code></td>
+<td>Full path to read 2. For single-end libraries, leave this cell empty (keep the final comma).</td>
 </tr>
 </tbody>
 </table>
+<p>With a replicate label, output files use <code>sample_replicate</code>, such as <code>control_1</code>; without one, they use <code>sample</code>. Keep these final names unique and stick to letters, numbers, and underscores. The labels identify libraries; they do not tell RENEE to compare conditions.</p>
+<p>Paths must be readable from the compute nodes. Use absolute paths (beginning with <code>/</code>) inside the CSV: relative paths are resolved from the run directory selected by <code>--output</code>, not from the CSV’s directory. Single- and paired-end rows can be mixed in a CSV, but steps that require paired reads skip single-end libraries. <code>--small_rna</code> requires all libraries to be single-end.</p>
+</section>
+<section id="or-pass-legacy-fastq-names-directly" class="level2">
+<h2 class="anchored" data-anchor-id="or-pass-legacy-fastq-names-directly">Or pass legacy FASTQ names directly</h2>
+<p>If the files already follow <code>sample.R1.fastq.gz</code> and <code>sample.R2.fastq.gz</code> naming, the launcher can make the samplesheet for you:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> <span class="st">'reads/*.R?.fastq.gz'</span> <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> analysis <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The quoted pattern matches files such as <code>WT_S1.R1.fastq.gz</code> and <code>WT_S1.R2.fastq.gz</code> (<code>.fq.gz</code> also works); the text before <code>.R1</code> becomes the sample name. Single-end data works too if every sample has only an R1 file. Use a samplesheet instead for arbitrary filenames or mixed single- and paired-end libraries. For long-term reproducibility, keep a copy of the samplesheet alongside your <a href="../user-guide/params.html">pipeline parameters</a>.</p>
 
 
-</section>
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -736,7 +734,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF\/");
+        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1141,13 +1139,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../user-guide/getting-started.html" class="pagination-link" aria-label="1. Getting Started">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1. Getting Started</span>
+      <a href="../user-guide/test-data.html" class="pagination-link" aria-label="Run RENEE with test data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Run RENEE with test data</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../user-guide/run.html" class="pagination-link" aria-label="3. Running the Pipeline">
-        <span class="nav-page-text">3. Running the Pipeline</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../user-guide/params.html" class="pagination-link" aria-label="Pipeline Parameters">
+        <span class="nav-page-text">Pipeline Parameters</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1159,22 +1157,12 @@ ul.task-list li input[type="checkbox"] {
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/preparing-files.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/preparing-files.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF/blob/main/LICENSE">
-<p>RENEE License</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://bioinformatics.cancer.gov/">
-<p>CCBR</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://hub.docker.com/orgs/nciccbr/repositories">
-<p>Docker Hub</p>
+    <a class="nav-link" href="https://bioinformatics.ccr.cancer.gov/">
+<p>bioinformatics.ccr.cancer.gov</p>
 </a>
   </li>  
 </ul>

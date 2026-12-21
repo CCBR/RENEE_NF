@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Expected Output – RENEE</title>
+<title>Output files – RENEE</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -36,8 +71,8 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../user-guide/test-info.html" rel="next">
-<link href="../user-guide/run.html" rel="prev">
+<link href="../user-guide/monitoring-runs.html" rel="next">
+<link href="../user-guide/genomes.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -55,11 +90,11 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
-  "location": "sidebar",
+  "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
-  "panel-placement": "start",
-  "type": "textbox",
+  "panel-placement": "end",
+  "type": "overlay",
   "limit": 50,
   "keyboard-shortcut": [
     "f",
@@ -271,24 +306,6 @@ ul.task-list li input[type="checkbox"] {
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
-            <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link active" href="../index.html" aria-current="page"> 
-<span class="menu-text">Background</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../user-guide/getting-started.html"> 
-<span class="menu-text">Usage</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../contributing.html"> 
-<span class="menu-text">FAQ</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../changelog.html"> 
-<span class="menu-text">Changelog</span></a>
-  </li>  
-</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/CCBR/RENEE_NF"> <i class="bi bi-github" role="img" aria-label="CCBR/RENEE_NF on GitHub">
@@ -300,6 +317,7 @@ ul.task-list li input[type="checkbox"] {
             <div class="quarto-navbar-tools">
   <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
 </div>
+            <div id="quarto-search" class="" title="Search"></div>
       </div> <!-- /container-fluid -->
     </nav>
   <nav class="quarto-secondary-nav" aria-label="Toolbar">
@@ -307,12 +325,9 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/output.html">4. Expected Output</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User guide</a></li><li class="breadcrumb-item"><a href="../user-guide/output.html">Output files</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
-      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
-        <i class="bi bi-search"></i>
-      </button>
     </div>
   </nav>
 </header>
@@ -320,53 +335,45 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
-        <div class="mt-2 flex-shrink-0 align-items-center">
-        <div class="sidebar-search">
-        <div id="quarto-search" class="" title="Search"></div>
-        </div>
-        </div>
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Background</span></a>
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq theory</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-1-label">Usage</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: User guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">1. Getting Started</span></a>
+ <span class="menu-text">Getting started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run RENEE with test data</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">2. Preparing Files</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/run.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">3. Running the Pipeline</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">4. Expected Output</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../user-guide/test-info.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">5. Running Test Data</span></a>
+ <span class="menu-text">Preparing input files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -383,28 +390,107 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../user-guide/troubleshooting.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Troubleshooting</span></a>
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Output files</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../snakemake-backward-compatibility.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Migrating from Snakemake</span></a>
+  <a href="../user-guide/monitoring-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monitoring runs</span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">FAQ</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Command line</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Command line">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">How to contribute</span></a>
+  <a href="../cli/init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">init</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/build.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">build</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/cache.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cache</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/gui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">gui</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Help</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Help">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/migrating-from-renee-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating from RENEE 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/getting-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting help</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -413,14 +499,26 @@ ul.task-list li input[type="checkbox"] {
  <span class="menu-text">Contributors</span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../changelog.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Changelog</span></a>
   </div>
 </li>
+      </ul>
+  </li>
     </ul>
     </div>
 </nav>
@@ -431,97 +529,259 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#4-expected-outputs" id="toc-4-expected-outputs" class="nav-link active" data-scroll-target="#4-expected-outputs">4. Expected Outputs</a></li>
+  <li><a href="#where-to-start" id="toc-where-to-start" class="nav-link active" data-scroll-target="#where-to-start">Where to start</a></li>
+  <li><a href="#folder-details-and-file-descriptions" id="toc-folder-details-and-file-descriptions" class="nav-link" data-scroll-target="#folder-details-and-file-descriptions">Folder details and file descriptions</a>
+  <ul class="collapse">
+  <li><a href="#bams" id="toc-bams" class="nav-link" data-scroll-target="#bams"><code>bams</code></a></li>
+  <li><a href="#bigwigs" id="toc-bigwigs" class="nav-link" data-scroll-target="#bigwigs"><code>bigwigs</code></a></li>
+  <li><a href="#deg_all" id="toc-deg_all" class="nav-link" data-scroll-target="#deg_all"><code>DEG_ALL</code></a></li>
+  <li><a href="#fqscreen-and-fqscreen2" id="toc-fqscreen-and-fqscreen2" class="nav-link" data-scroll-target="#fqscreen-and-fqscreen2"><code>FQscreen</code> and <code>FQscreen2</code></a></li>
+  <li><a href="#fusions" id="toc-fusions" class="nav-link" data-scroll-target="#fusions"><code>fusions</code></a></li>
+  <li><a href="#kraken2" id="toc-kraken2" class="nav-link" data-scroll-target="#kraken2"><code>kraken2</code></a></li>
+  <li><a href="#log_files-and-pipeline_info" id="toc-log_files-and-pipeline_info" class="nav-link" data-scroll-target="#log_files-and-pipeline_info"><code>log_files</code> and <code>pipeline_info</code></a></li>
+  <li><a href="#preseq" id="toc-preseq" class="nav-link" data-scroll-target="#preseq"><code>preseq</code></a></li>
+  <li><a href="#fastqc-fastqvalidator-bbtools-and-rawqc" id="toc-fastqc-fastqvalidator-bbtools-and-rawqc" class="nav-link" data-scroll-target="#fastqc-fastqvalidator-bbtools-and-rawqc"><code>fastqc</code>, <code>fastqvalidator</code>, <code>bbtools</code>, and <code>rawQC</code></a></li>
+  <li><a href="#qualimap" id="toc-qualimap" class="nav-link" data-scroll-target="#qualimap"><code>QualiMap</code></a></li>
+  <li><a href="#picard" id="toc-picard" class="nav-link" data-scroll-target="#picard"><code>picard</code></a></li>
+  <li><a href="#reports" id="toc-reports" class="nav-link" data-scroll-target="#reports"><code>Reports</code></a></li>
+  <li><a href="#rseqc" id="toc-rseqc" class="nav-link" data-scroll-target="#rseqc"><code>RSeQC</code></a></li>
+  <li><a href="#star_files" id="toc-star_files" class="nav-link" data-scroll-target="#star_files"><code>STAR_files</code></a></li>
+  <li><a href="#cutadapt" id="toc-cutadapt" class="nav-link" data-scroll-target="#cutadapt"><code>cutadapt</code></a></li>
+  <li><a href="#nidap" id="toc-nidap" class="nav-link" data-scroll-target="#nidap"><code>NIDAP</code></a></li>
+  <li><a href="#reference-build-output" id="toc-reference-build-output" class="nav-link" data-scroll-target="#reference-build-output">Reference build output</a></li>
+  </ul></li>
   </ul>
-<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/output.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/output.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">Usage</a></li><li class="breadcrumb-item"><a href="../user-guide/output.html">4. Expected Output</a></li></ol></nav></header>
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User guide</a></li><li class="breadcrumb-item"><a href="../user-guide/output.html">Output files</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Output files</h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
-<p>This should include all pertitant information about output files, including extensions that differentiate files. An example is provided below.</p>
-<section id="4-expected-outputs" class="level1">
-<h1>4. Expected Outputs</h1>
-<p>The following directories are created under the WORKDIR/results directory:</p>
+</header>
+
+
+<p>After a successful <code>renee run</code> for multi-sample paired-end data, the following files and folders are created in the output folder (the folder you gave to <code>--output</code>).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee_output/</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> assets/            <span class="co"># Copy of the pipeline's assets, used for this run</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> conf/              <span class="co"># Copy of the pipeline's configuration files</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> nextflow.config    <span class="co"># Main configuration file for this run</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> log/               <span class="co"># Log of the main (driver) job, e.g. slurm_JOBID.log</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> .nextflow.log      <span class="co"># Detailed Nextflow log of the most recent run</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> .nextflow/         <span class="co"># Nextflow's record of the run; needed to resume</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> work/              <span class="co"># Working folder for every step; needed to resume</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> results/           <span class="co"># &lt;-- All of the results are here</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> bams/</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> bbtools/</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> bigwigs/</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> cutadapt/</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> DEG_ALL/</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> fastqc/</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> fastqvalidator/</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> FQscreen/</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> FQscreen2/</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> fusions/</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> kraken2/</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> log_files/</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> picard/</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> pipeline_info/</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> preseq/</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> QualiMap/</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> rawQC/</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> Reports/</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> RSeQC/</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> STAR_files/</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> NIDAP/         <span class="co"># only with --create_nidap_folder</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Coming from RENEE 2?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>All results are now inside a <code>results/</code> folder. Some folders were renamed: <code>trim/</code> is now <code>cutadapt/</code>, <code>QC/</code> is now <code>fastqc/</code>, <code>kraken/</code> is now <code>kraken2/</code>, <code>logfiles/</code> is now <code>log_files/</code> (pipeline logs are in <code>log/</code> and <code>results/pipeline_info/</code>), and the BigWig files moved from <code>bams/</code> to <code>bigwigs/</code>. The <code>config/</code>, <code>resources/</code>, <code>nciccbr/</code>, <code>workflow/</code> folders and the links to your input FASTQ files are no longer created. The most important files (the reports and the counts tables) have the same names as before.</p>
+</div>
+</div>
+<section id="where-to-start" class="level2">
+<h2 class="anchored" data-anchor-id="where-to-start">Where to start</h2>
+<ol type="1">
+<li><strong>Check the quality of your samples.</strong> Open the reports in <code>Reports/</code> in a web browser: <code>multiqc_report.html</code> and <code>RNA_Report.html</code>. Compare samples of the same library type and look for outliers in read quality, alignment, duplication, strandedness, and RNA integrity. A flagged value is a reason to investigate, not an automatic reason to discard a sample. See <a href="../theory.html#quality-control">Theory: Quality control</a>.</li>
+<li><strong>Use the expected counts for differential expression.</strong> <code>DEG_ALL/RSEM.genes.expected_count.all_samples.txt</code> is the gene-by-sample counts table to use in downstream differential expression analysis (for example with DESeq2, edgeR, or limma-voom, or with an RSEM-aware import such as <a href="https://bioconductor.org/packages/tximport/">tximport</a>). Note that <code>DEG_ALL/</code> contains expression <strong>estimates</strong>, not a list of differentially expressed genes. TPM and FPKM are normalized values for comparing expression levels; do not use them in place of counts for differential expression. See <a href="../theory.html#quantification">Theory: Quantification</a>.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Keep <code>work/</code> if you plan to resume
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>By default (<code>--publish_dir_mode link</code>), Nextflow publishes files as <strong>hard links</strong>. After the run finishes, the published files in <code>results/</code> remain readable if you remove <code>work/</code>, but Nextflow needs both <code>work/</code> and <code>.nextflow/</code> to resume without repeating completed tasks.</p>
+</div>
+</div>
+</section>
+<section id="folder-details-and-file-descriptions" class="level2">
+<h2 class="anchored" data-anchor-id="folder-details-and-file-descriptions">Folder details and file descriptions</h2>
+<p>All of the folders below are inside <code>results/</code>. In the examples, <code>sample1</code> stands for each sample name (or <code>sample_replicate</code> if you gave a replicate in your samplesheet).</p>
+<section id="bams" class="level3">
+<h3 class="anchored" data-anchor-id="bams"><code>bams</code></h3>
+<p>Contains the STAR aligned reads for each sample analyzed in the run.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bams/</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.star_rg_added.sorted.dmark.bam     <span class="co"># Genomic BAM file with read groups added and duplicates marked (STAR two-pass)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.star_rg_added.sorted.dmark.bam.bai <span class="co"># Index for the BAM file</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.p2.Aligned.toTranscriptome.out.bam <span class="co"># BAM alignments to the transcriptome, used by RSEM</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="bigwigs" class="level3">
+<h3 class="anchored" data-anchor-id="bigwigs"><code>bigwigs</code></h3>
+<p>Strand-specific coverage tracks, suitable for a genome browser like <a href="https://igv.org/">IGV</a>. Load them together with the same genome assembly used for the run.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bigwigs/</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.fwd.bw <span class="co"># Forward strand bigwig file</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.rev.bw <span class="co"># Reverse strand bigwig file</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="deg_all" class="level3">
+<h3 class="anchored" data-anchor-id="deg_all"><code>DEG_ALL</code></h3>
+<p>Contains the output from RSEM estimating gene and isoform expression levels for each sample, and combined data matrices with all samples.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">DEG_ALL/</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.genes.expected_count.all_samples.txt               <span class="co"># Expected gene counts matrix for all samples (use for differential expression analysis)</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.genes.expected_counts.all_samples.reformatted.tsv  <span class="co"># Expected gene counts matrix with gene IDs reformatted as ENSEMBLID|GeneName</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.genes.expected_counts.all_samples.matrix           <span class="co"># Expected gene counts matrix created by rsem-generate-data-matrix</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.genes.FPKM.all_samples.txt                         <span class="co"># FPKM normalized gene expression matrix for all samples</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.genes.TPM.all_samples.txt                          <span class="co"># TPM normalized gene expression matrix for all samples</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.isoforms.expected_count.all_samples.txt            <span class="co"># Isoform (transcript) level expected counts for all samples</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.isoforms.expected_counts.all_samples.matrix        <span class="co"># Isoform expected counts matrix created by rsem-generate-data-matrix</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.isoforms.FPKM.all_samples.txt                      <span class="co"># FPKM normalized isoform expression matrix for all samples</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RSEM.isoforms.TPM.all_samples.txt                       <span class="co"># TPM normalized isoform expression matrix for all samples</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.RSEM.genes.results                              <span class="co"># Gene level expression estimates for sample 1</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.RSEM.isoforms.results                           <span class="co"># Isoform level expression estimates for sample 1</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="fqscreen-and-fqscreen2" class="level3">
+<h3 class="anchored" data-anchor-id="fqscreen-and-fqscreen2"><code>FQscreen</code> and <code>FQscreen2</code></h3>
+<p>These folders contain results from a quality-control step to screen for different sources of contamination. FastQ Screen compares your sequencing data to a set of different reference genomes to determine if there is contamination. It allows you to see if the composition of your library matches what you expect. These results are plotted in the MultiQC report.</p>
+</section>
+<section id="fusions" class="level3">
+<h3 class="anchored" data-anchor-id="fusions"><code>fusions</code></h3>
+<p>Contains gene fusion predictions from Arriba for each sample. Fusion detection only runs for paired-end data with a human or mouse reference genome. The predictions are candidates and should be confirmed experimentally.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fusions/</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.p2.arriba.fusions.tsv                     <span class="co"># Fusions for sample 1 that pass all of Arriba's filters, listed from highest to lowest confidence</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.p2.arriba.fusions.discarded.tsv           <span class="co"># Events that Arriba classified as artifacts or that are also observed in healthy tissue</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.p2.arriba.Aligned.out.sorted.bam          <span class="co"># Sorted BAM file for Arriba's visualization</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.p2.arriba.Aligned.out.sorted.bam.bai</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1.pdf                                       <span class="co"># Plots of the predicted fusions</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The STAR log files from the fusion alignment are in <code>STAR_files/arriba/</code>.</p>
+</section>
+<section id="kraken2" class="level3">
+<h3 class="anchored" data-anchor-id="kraken2"><code>kraken2</code></h3>
+<p>Contains per-sample Kraken2 output, a quality-control step to assess potential sources of microbial contamination. Kraken2 is used in conjunction with Krona to produce interactive reports stored in <code>.html</code> files. These results are present in the MultiQC report.</p>
+</section>
+<section id="log_files-and-pipeline_info" class="level3">
+<h3 class="anchored" data-anchor-id="log_files-and-pipeline_info"><code>log_files</code> and <code>pipeline_info</code></h3>
+<p><code>log_files/</code> contains per-sample alignment statistics from <code>samtools flagstat</code>. The per-sample statistics are also in the MultiQC report.</p>
+<p><code>pipeline_info/</code> contains Nextflow’s reports for the whole run, which are useful for checking how long each step took and how much memory it used:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pipeline_info/</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> execution_report_{datetime}.html   <span class="co"># Summary of the run, with resource usage for each step</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> execution_timeline_{datetime}.html <span class="co"># Timeline of when each step ran</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> execution_trace_{datetime}.txt     <span class="co"># Table of every step (task), its status, and its work folder</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> pipeline_dag_{datetime}.png        <span class="co"># Diagram of the pipeline's steps</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The log of the main pipeline job is <strong>not</strong> in <code>results/</code>. It is in the <code>log/</code> folder of the output directory (<code>log/slurm_JOBID.log</code>), next to the detailed <code>.nextflow.log</code>. These are the files to check if the pipeline fails; see <a href="../help/troubleshooting.html#which-log-should-i-open">Troubleshooting</a>.</p>
+</section>
+<section id="preseq" class="level3">
+<h3 class="anchored" data-anchor-id="preseq"><code>preseq</code></h3>
+<p>Contains library complexity curves for each sample. These results are part of the MultiQC report.</p>
+</section>
+<section id="fastqc-fastqvalidator-bbtools-and-rawqc" class="level3">
+<h3 class="anchored" data-anchor-id="fastqc-fastqvalidator-bbtools-and-rawqc"><code>fastqc</code>, <code>fastqvalidator</code>, <code>bbtools</code>, and <code>rawQC</code></h3>
+<p>Contain per-sample quality-control output:</p>
 <ul>
-<li>alignment_stats: this directory include information on the alignment of each sample</li>
-<li>peaks: this directory contains a sub-directory that relates to the quality threshold used.
-<ul>
-<li>quality threshold
-<ul>
-<li>contrasts: this directory includes the contrasts for each line listed in the contrast manifest</li>
-<li>peak_caller: this directory includes all peak calls from each peak_caller (SEACR, MACS2, GOPEAKS) for each sample
-<ul>
-<li>annotation
-<ul>
-<li>go_enrichment: this directory includes gene set enrichment pathway predictions</li>
-<li>homer: this directory includes the annotation output from HOMER</li>
-<li>rose: this directory includes the annotation output from ROSE</li>
-</ul></li>
-</ul></li>
-</ul></li>
-</ul></li>
+<li><code>fastqvalidator/</code>: checks that each FASTQ file is valid.</li>
+<li><code>fastqc/raw/</code> and <code>fastqc/trimmed/</code>: FastQC reports for the raw and adapter-trimmed FASTQ files.</li>
+<li><code>bbtools/</code>: insert size estimates for paired-end samples.</li>
+<li><code>rawQC/</code>: flowcell and lane information from the FASTQ files.</li>
 </ul>
-<pre><code>├── alignment_stats
-├── bam
-├── peaks
-│&nbsp;&nbsp; ├── 0.05
-│&nbsp;&nbsp; │&nbsp;&nbsp; ├── contrasts
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── contrast_id1.dedup_status
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── contrast_id2.dedup_status
-│&nbsp;&nbsp; │&nbsp;&nbsp; ├── gopeaks
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── annotation
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── go_enrichment
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── contrast_id1.dedup_status.go_enrichment_tables
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── contrast_id2.dedup_status.go_enrichment_html_report
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homer
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id1_vs_control_id.dedup_status.gopeaks_broad.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id1_vs_control_id.dedup_status.gopeaks_narrow.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id2_vs_control_id.dedup_status.gopeaks_broad.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id2_vs_control_id.dedup_status.gopeaks_narrow.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── rose
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id1_vs_control_id.dedup_status.gopeaks_broad.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id1_vs_control_id.dedup_status.gopeaks_narrow.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id2_vs_control_id.dedup_status.dedup.gopeaks_broad.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id2_vs_control_id.dedup_status.dedup.gopeaks_narrow.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── peak_output
-│&nbsp;&nbsp; │&nbsp;&nbsp; ├── macs2
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── annotation
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── go_enrichment
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── contrast_id1.dedup_status.go_enrichment_tables
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── contrast_id2.dedup_status.go_enrichment_html_report
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homer
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id1_vs_control_id.dedup_status.macs2_narrow.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id1_vs_control_id.dedup_status.macs2_broad.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id2_vs_control_id.dedup_status.macs2_narrow.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── replicate_id2_vs_control_id.dedup_status.macs2_broad.motifs
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; ├── homerResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── knownResults
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── rose
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id1_vs_control_id.dedup_status.macs2_broad.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id1_vs_control_id.dedup_status.macs2_narrow.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id2_vs_control_id.dedup_status.macs2_broad.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp;     ├── replicate_id2_vs_control_id.dedup_status.macs2_narrow.12500
-│&nbsp;&nbsp; │&nbsp;&nbsp; │&nbsp;&nbsp; └── peak_output</code></pre>
+<p>These results are part of the MultiQC report.</p>
+</section>
+<section id="qualimap" class="level3">
+<h3 class="anchored" data-anchor-id="qualimap"><code>QualiMap</code></h3>
+<p>Contains per-sample output from a quality-control step that assesses various post-alignment metrics, and a secondary method to calculate insert size. These results are part of the MultiQC report.</p>
+</section>
+<section id="picard" class="level3">
+<h3 class="anchored" data-anchor-id="picard"><code>picard</code></h3>
+<p>Contains per-sample duplicate metrics (Picard MarkDuplicates) and RNA-seq alignment metrics (Picard CollectRnaSeqMetrics). These results are part of the MultiQC report.</p>
+</section>
+<section id="reports" class="level3">
+<h3 class="anchored" data-anchor-id="reports"><code>Reports</code></h3>
+<p>Contains the MultiQC report, which visually summarizes the quality-control metrics and other statistics for each sample (<code>multiqc_report.html</code>). All of the data tables used to generate the MultiQC report are available in the <code>multiqc_data</code> folder. The <code>RNA_Report.html</code> file is an interactive report that aggregates sample quality-control metrics across all samples, to help you identify problematic samples prior to downstream analysis. It uses flowcell and lane information from the FASTQ files.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Reports/</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> multiqc_report.html       <span class="co"># MultiQC report: QC metrics for all samples</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> multiqc_data/             <span class="co"># Data tables used to make the MultiQC report</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> RNA_Report.html           <span class="co"># Interactive QC report across all samples</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> multiqc_matrix.tsv        <span class="co"># Table of the main QC metrics for all samples</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> rseqc_median_tin.txt      <span class="co"># Median transcript integrity number (TIN) for each sample</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> rseqc_inner_distances.txt <span class="co"># Inner distance between read pairs for each sample</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> fastq_flowcell_lanes.txt  <span class="co"># Flowcell and lane information for each sample</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="rseqc" class="level3">
+<h3 class="anchored" data-anchor-id="rseqc"><code>RSeQC</code></h3>
+<p>Contains various QC metrics for each sample collected by RSeQC, including strandedness (<code>infer_experiment</code>), read distribution across gene features, inner distance between read pairs, and transcript integrity numbers (TIN). These results are part of the MultiQC report.</p>
+</section>
+<section id="star_files" class="level3">
+<h3 class="anchored" data-anchor-id="star_files"><code>STAR_files</code></h3>
+<p>Contains log files, splice junction tab files (<code>SJ.out.tab</code>), <code>ReadsPerGene.out.tab</code> files, and other output files for each sample generated by the STAR aligner.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">STAR_files/</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> pass1/                          <span class="co"># First pass of STAR two-pass alignment</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1.Log.final.out       <span class="co"># Alignment statistics for sample 1</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1.SJ.out.tab          <span class="co"># Splice junctions found in sample 1</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── uniq.filtered.SJ.out.tab    <span class="co"># Splice junctions from all samples, used for the second pass</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> pass2/                          <span class="co"># Second pass</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1.p2.Log.final.out    <span class="co"># Final alignment statistics for sample 1</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1.p2.SJ.out.tab       <span class="co"># High confidence splice junctions for sample 1</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1.p2.ReadsPerGene.out.tab <span class="co"># Read counts per gene from STAR</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── ...</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> arriba/                         <span class="co"># Alignment logs for gene fusion detection</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="cutadapt" class="level3">
+<h3 class="anchored" data-anchor-id="cutadapt"><code>cutadapt</code></h3>
+<p>Contains the adapter-trimmed FASTQ files for each sample, used for all of the downstream analysis, and the Cutadapt trimming report.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cutadapt/</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1/</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1_1.trim.fastq.gz  <span class="co"># Trimmed read 1</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1_2.trim.fastq.gz  <span class="co"># Trimmed read 2</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   └── sample1.cutadapt.log     <span class="co"># Trimming report</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="ex">...</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="nidap" class="level3">
+<h3 class="anchored" data-anchor-id="nidap"><code>NIDAP</code></h3>
+<p>Only created with <a href="../cli/run.html#analysis-options"><code>--create_nidap_folder</code></a>. Contains copies of the files needed to continue the analysis on NIDAP: the RNA report, the MultiQC report, and the gene and isoform FPKM tables.</p>
+</section>
+<section id="reference-build-output" class="level3">
+<h3 class="anchored" data-anchor-id="reference-build-output">Reference build output</h3>
+<p>When you <a href="../cli/build.html">build a reference genome</a>, <code>results/</code> instead contains <code>genome/</code> (the new reference files and the <code>.config</code> file to give to <code>renee run --genome</code>) and, with <code>--shared_resources</code>, the downloaded shared databases.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
@@ -646,7 +906,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF\/");
+        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -1051,13 +1311,13 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../user-guide/run.html" class="pagination-link" aria-label="3. Running the Pipeline">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">3. Running the Pipeline</span>
+      <a href="../user-guide/genomes.html" class="pagination-link" aria-label="Reference Genomes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Reference Genomes</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../user-guide/test-info.html" class="pagination-link" aria-label="5. Running Test Data">
-        <span class="nav-page-text">5. Running Test Data</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../user-guide/monitoring-runs.html" class="pagination-link" aria-label="Monitoring runs">
+        <span class="nav-page-text">Monitoring runs</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>
@@ -1069,22 +1329,12 @@ ul.task-list li input[type="checkbox"] {
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/output.md" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/output.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
-    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF/blob/main/LICENSE">
-<p>RENEE License</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://bioinformatics.cancer.gov/">
-<p>CCBR</p>
-</a>
-  </li>  
-    <li class="nav-item">
-    <a class="nav-link" href="https://hub.docker.com/orgs/nciccbr/repositories">
-<p>Docker Hub</p>
+    <a class="nav-link" href="https://bioinformatics.ccr.cancer.gov/">
+<p>bioinformatics.ccr.cancer.gov</p>
 </a>
   </li>  
 </ul>
