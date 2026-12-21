@@ -18,7 +18,11 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=10240"]
       - id: end-of-file-fixer
+        # Match the pinned upstream snapshot so nf-core can apply the diff.
+        exclude: ^modules/nf-core/rsem/calculateexpression/tests/main\.nf\.test\.snap$
       - id: trailing-whitespace
+        # Unified diffs use a space to mark blank context lines.
+        exclude: ^modules/.*\.diff$
       - id: check-json
   - repo: https://github.com/CCBR/Tools
     rev: v0.7.0
