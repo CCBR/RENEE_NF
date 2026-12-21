@@ -20,13 +20,13 @@ across versions.
 | In Snakemake                                                              | In Nextflow                                                                                                                                        |
 | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A rule defines a step; a job runs that rule.                              | A process defines a step; a task is one run of that process, often for one sample.                                                                 |
-| Dry run lists jobs Snakemake plans to execute.                            | `--dry-run` previews the workflow structure without running tasks.                                                                                 |
+| Dry run lists jobs Snakemake plans to execute.                            | `--mode local -preview` shows the workflow without executing tasks. Use `--mode local -stub` for an optional test with placeholder outputs.       |
 | The master log and per-rule SLURM logs explain failures.                  | Start with `log/slurm_JOB_ID.log` or `.nextflow.log`, then open the failed task's `.command.err` and `.command.out` in its `Work dir`.             |
 | Restart after fixing the error; unlock stale Snakemake state when needed. | Rerun after fixing the error. RENEE uses `-resume` by default; keep `.nextflow/` and the task work directory. No manual unlock is normally needed. |
 | Most pipeline flags use hyphens, e.g. `--small-rna`.                      | Pipeline flags use underscores, e.g. `--small_rna`. Launcher options such as `--dry-run` retain their spelling.                                    |
 
 See [Troubleshooting](../help/troubleshooting.qmd) for a step-by-step guide and
-[Expected output](output.qmd) before updating any scripts that read
+[Expected output](../user-guide/output.qmd) before updating any scripts that read
 result paths.
 
 ## Rules, processes, and tasks
@@ -170,7 +170,7 @@ quoted arguments or discarding repeated configuration options.
 | `build`               | Unchanged                           | Convenience command for `run --build`; reference flags are native parameters.                                                                                                                       |
 | `cache`               | Unchanged                           | Uses Nextflow's container inspection and image naming; see cache differences below.                                                                                                                 |
 | `debug`               | Unchanged                           | Prints installation directory and version.                                                                                                                                                          |
-| `unlock --output DIR` | Same invocation, informational only | Nextflow releases locks when its driver exits. This command does not delete locks or session metadata. Stop live drivers before restarting; persistent filesystem locks require administrator help. |
+| `unlock --output DIR` | Same invocation, informational only | Nextflow releases locks when its driver exits. This command does not delete locks or session metadata. Stop live drivers before restarting; persistent filesystem locks require administrator help. See [renee unlock](../cli/unlock.qmd). |
 | `gui`                 | Unchanged                           | Original PySimpleGUI form and dialogs, wired to Nextflow preview and SLURM submission; requires a graphical display.                                                                                |
 | Not available         | `init`, `cite`, `--citation`        | Additional Nextflow launcher conveniences.                                                                                                                                                          |
 
@@ -183,7 +183,7 @@ quoted arguments or discarding repeated configuration options.
 | `--genome NAME`           | Unchanged                                 | Default is `hg38_36`; available presets depend on the profile. A legacy JSON or a generated Nextflow genome config path is also accepted by the launcher.                                                                             |
 | `--small-rna`             | `--small_rna`                             | Single-end small RNA analysis. Cannot be combined with `--star_2_pass_basic`.                                                                                                                                                         |
 | `--star-2-pass-basic`     | `--star_2_pass_basic`                     | Per-sample STAR two-pass mode rather than pooled splice junctions.                                                                                                                                                                    |
-| `--dry-run`               | Same; `--dry_run` also accepted           | Maps to Nextflow `-preview`, without submitting a SLURM driver. It previews the workflow structure, not Snakemake's exact list of missing files/jobs.                                                                                 |
+| `--dry-run`               | `-preview`; `--dry-run` and `--dry_run` still accepted | Use `--mode local -preview` to see the workflow without executing tasks. It does not list the exact jobs Snakemake would run. The legacy flag maps to `-preview`. |
 | `--runmode {init,run}`    | Unchanged                                 | `init` only initializes; `run` executes. Default: `run`.                                                                                                                                                                              |
 | `--mode {slurm,local}`    | Unchanged                                 | Default: `slurm`. SLURM submits a driver with `sbatch`; local runs the driver in the foreground. HPC profiles are detected on supported clusters.                                                                                     |
 | `--shared-resources DIR`  | `--shared_resources DIR`                  | Shared database root, reusable across output directories; explicit per-tool database/config parameters take precedence.                                                                                                               |
@@ -356,4 +356,4 @@ guaranteed merely because the JSON can be imported. A generated Nextflow
   submission is not confirmation that the workflow completed successfully.
 
 For all current pipeline parameters, see the
-[parameter reference](params.qmd) and `nextflow_schema.json`.
+[parameter reference](../user-guide/params.qmd) and `nextflow_schema.json`.

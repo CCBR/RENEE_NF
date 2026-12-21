@@ -1,4 +1,5 @@
 /.quarto/
 /_site/
+/CITATION.cff
 
 **/*.quarto_ipynb

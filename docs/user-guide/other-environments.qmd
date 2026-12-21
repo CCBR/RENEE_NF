@@ -34,6 +34,6 @@ available on other systems. Before running your samples,
 [build a custom reference](genomes.qmd#build-a-custom-reference) and
 [download the shared screening databases](../cli/build.qmd#shared-resources).
 
-See the [`renee run` examples for a Slurm cluster](../cli/run.qmd#32-generic-slurm-cluster)
+See the [`renee run` examples for a Slurm cluster](../cli/run.qmd#generic-slurm-cluster)
 or [local execution](../cli/run.qmd#local-execution) to choose a container
 profile and pass the paths to those resources.

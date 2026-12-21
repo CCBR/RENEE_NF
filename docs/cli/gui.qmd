@@ -4,7 +4,7 @@ aliases:
   - /RNA-seq/gui/index.html
 ---
 
-## 1. Synopsis
+## Synopsis
 
 The RENEE pipeline can be run from either the command line interface (CLI) or
 the graphical user interface (GUI). The GUI offers a more interactive way to
@@ -15,13 +15,13 @@ RENEE pipeline from the command line.
 
 The GUI covers the most common case: a folder of FASTQ files, an output folder,
 and one of the
-[pre-built reference genomes](genomes.qmd#reference-genomes).
+[pre-built reference genomes](../user-guide/genomes.qmd#reference-genomes).
 For anything else (a samplesheet, your own reference genome, or extra analysis
 options), use [`renee run`](../cli/run.qmd).
 
-## 2. Setting up RENEE
+## Setting up RENEE
 
-### 2.1 Login to cluster
+### Login to cluster
 
 ```bash
 # Setup Step 1.) ssh into cluster's head node
@@ -32,7 +32,7 @@ ssh -Y $USER@biowulf.nih.gov
 The `-Y` option lets windows opened on Biowulf be displayed on your computer.
 If the window does not appear, see [Special instructions regarding X11](#x11).
 
-### 2.2 Grab an interactive node
+### Grab an interactive node
 
 ::: {.callout-note}
 Make sure to add the `--tunnel` flag to the `sinteractive` command for correct
@@ -45,7 +45,7 @@ display settings. See details here: <https://hpc.nih.gov/docs/tunneling/>
 sinteractive --tunnel --time=12:00:00 --mem=8gb --cpus-per-task=4
 ```
 
-### 2.3 Load `ccbrpipeliner` module
+### Load `ccbrpipeliner` module
 
 _NOTE: `ccbrpipeliner` is a custom module created on Biowulf which contains
 various NGS data analysis pipelines developed, tested, and benchmarked by
@@ -65,18 +65,18 @@ RENEE, enter:
 renee --version
 ```
 
-## 3. Running RENEE
+## Running RENEE
 
-### 3.1 Prepare your FASTQ files
+### Prepare your FASTQ files
 
 Put all of the FASTQ files for your experiment in one folder. The GUI uses
 every `*.fastq.gz` file in that folder, and the files must be named
 `SAMPLE.R1.fastq.gz` (and `SAMPLE.R2.fastq.gz` for paired-end data). See
-[Preparing input files](preparing-files.qmd) for details. If your files are named
+[Preparing input files](../user-guide/preparing-files.qmd) for details. If your files are named
 differently (for example `sample_R1_001.fastq.gz`), use a samplesheet with
 [`renee run`](../cli/run.qmd) instead.
 
-### 3.2 Launching RENEE GUI
+### Launching RENEE GUI
 
 To run the RENEE pipeline from the GUI, simply enter:
 
@@ -96,7 +96,7 @@ window title shows a different version number, but the form looks and works the
 same way.
 :::
 
-### 3.3 Folder paths and reference genomes
+### Folder paths and reference genomes
 
 To enter the location of the input folder containing FASTQ files and the
 location where the results should be created, either simply type the absolute
@@ -110,11 +110,11 @@ or use the **Browse** button to choose the input and output directories.
 
 Next, from the drop down menu select the reference genome and annotation (for
 example, _hg38_36_ for human GENCODE release 36). See
-[Reference genomes](genomes.qmd#reference-genomes) for the full list.
+[Reference genomes](../user-guide/genomes.qmd#reference-genomes) for the full list.
 
 ![Selecting a reference genome](images/gui_genome.png)
 
-### 3.4 Submit RENEE job
+### Submit RENEE job
 
 After all the information is filled out, press **Submit**.
 
@@ -131,13 +131,13 @@ After all the information is filled out, press **Submit**.
 
 An email notification will be sent out when the pipeline starts and ends. Closing
 the GUI does **not** cancel a submitted run. To check on it, see
-[how to check job status](monitoring-runs.qmd). When it finishes, see
-[Expected output](output.qmd).
+[how to check job status](../user-guide/monitoring-runs.qmd). When it finishes, see
+[Expected output](../user-guide/output.qmd).
 
 The **Documentation** button copies the address of this website to your
 clipboard, and the **Help** button copies our support email address.
 
-## 4. Special instructions regarding X11 Window System {#x11}
+## Special instructions regarding X11 Window System {#x11}
 
 The RENEE GUI natively uses the X11 Window System to run the RENEE pipeline on
 Biowulf and display the graphics on your desktop or laptop. However, X11 can be

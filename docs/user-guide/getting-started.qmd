@@ -5,7 +5,7 @@ aliases:
   - /RNA-seq/TLDR-RNA-seq/index.html
 ---
 
-## 1. Introduction
+## Introduction
 
 When processing RNA-sequencing data, there are many steps that must be repeated
 for every project: removing adapter sequences, aligning reads to a reference
@@ -25,8 +25,7 @@ Here is a list of the available `renee` sub commands:
 - [**`run`**](../cli/run.qmd): run the RNA-seq pipeline
 - [**`build`**](../cli/build.qmd): build reference files for a new genome or annotation
 - [**`cache`**](../cli/cache.qmd): cache software containers locally
-- [**`unlock`**](../cli/unlock.qmd): explains how to restart a stopped run
-- [**`gui`**](gui.qmd): run the pipeline from a graphical interface
+- [**`gui`**](../cli/gui.qmd): run the pipeline from a graphical interface
 - **`cite`**: print the citation for RENEE
 
 ::: {.callout-tip}
@@ -37,19 +36,17 @@ RENEE 3 runs on Nextflow instead of Snakemake. The `renee` command is the same,
 but pipeline options now use underscores instead of hyphens (for example,
 `--star_2_pass_basic` instead of `--star-2-pass-basic`) and you will find logs
 and results in different places. See
-[Migrating from RENEE 2](migrating-from-renee-2.qmd) for a
+[Migrating from RENEE 2](../help/migrating-from-renee-2.qmd) for a
 side-by-side comparison.
 :::
 
-## 2. Setup RENEE
+## Setup RENEE
 
-_Estimated reading time: 3 minutes_
-
-On Biowulf, RENEE and everything it needs (Nextflow and Singularity) are
+On Biowulf, RENEE and everything it needs (Nextflow and Apptainer) are
 provided by the `ccbrpipeliner` module, so there is nothing to install. Follow
 the steps below to get started.
 
-### 2.1 Login to cluster
+### Login to cluster
 
 Open a terminal (on a Mac, the **Terminal** app; on Windows, **PowerShell**)
 and connect to the cluster. Replace `USERNAME` with your NIH username.
@@ -60,7 +57,7 @@ and connect to the cluster. Replace `USERNAME` with your NIH username.
 ssh -Y USERNAME@biowulf.nih.gov
 ```
 
-### 2.2 Grab an interactive node
+### Grab an interactive node
 
 The login node is shared by everyone, so do **not** run RENEE on it. Request an
 interactive session on a compute node first. This session is only used to
@@ -73,10 +70,11 @@ as separate jobs.
 sinteractive --time=12:00:00 --mem=8g --cpus-per-task=4 --gres=lscratch:20
 ```
 
-### 2.3 Load dependencies
+### Load dependencies
 
 ```bash
-# Setup Step 2.) Add renee, nextflow, and singularity to your $PATH
+# Setup Step 2.) Add renee, nextflow, and the container engine to your $PATH
+# (Apptainer on Biowulf, Singularity on FRCE)
 module purge
 module load ccbrpipeliner/9
 
@@ -84,34 +82,61 @@ module load ccbrpipeliner/9
 renee --version
 ```
 
-_Note: `ccbrpipeliner` is a custom module on Biowulf and FRCE that contains
+::: {.callout-note}
+`ccbrpipeliner` is a custom module on Biowulf and FRCE that contains
 NGS data-analysis pipelines developed, tested, and benchmarked by CCBR.
 RENEE 3 (Nextflow) is available in `ccbrpipeliner` release 9 and later. If
 `renee --version` reports version 2, you are using the older Snakemake release;
-see the [legacy documentation](https://ccbr.github.io/RENEE/)._
+see the [legacy documentation](https://ccbr.github.io/RENEE/).
+:::
 
 On FRCE, use the same steps after connecting to FRCE. For another cluster or
-workstation, see [Other environments](other-environments.qmd){#other-systems}.
+workstation, see [Other environments](other-environments.qmd).
 
-## 3. Running RENEE {#4-running-renee}
+## Running RENEE
 
 Before running your own data, we recommend running the small
-[test dataset](test-data.qmd) once to make sure everything works. To analyze your
-own samples, first [prepare your files](preparing-files.qmd): you will need a
-**samplesheet**, a small spreadsheet (CSV file) that lists each sample and the
-location of its FASTQ files.
+[test dataset](test-data.qmd) once to make sure everything works.
+
+### Prepare your input
+
+To analyze your own samples, give `--input` either a samplesheet or the FASTQ
+files themselves. See [Preparing input files](preparing-files.qmd) for details.
+
+**Samplesheet (recommended).** Create a CSV file, such as `samplesheet.csv`,
+with one row per library and the full path to its FASTQ files. Leave `fastq_2`
+empty for single-end libraries.
+
+```csv
+sample,replicate,fastq_1,fastq_2
+control,1,/data/myproject/reads/ctl1_R1.fastq.gz,/data/myproject/reads/ctl1_R2.fastq.gz
+control,2,/data/myproject/reads/ctl2_R1.fastq.gz,/data/myproject/reads/ctl2_R2.fastq.gz
+treated,1,/data/myproject/reads/trt1_R1.fastq.gz,/data/myproject/reads/trt1_R2.fastq.gz
+```
+
+**FASTQ files directly.** If your files are named `<sample>.R1.fastq.gz` and
+`<sample>.R2.fastq.gz` (`.fq.gz` also works), you can skip the samplesheet and
+pass the files instead, for example
+`--input '/data/myproject/reads/*.R?.fastq.gz'`. RENEE creates the samplesheet
+for you, using the text before `.R1` as the sample name. All files must be
+paired-end, or all single-end (R1 only); use a samplesheet for any other names
+or for a mix.
 
 If your genome and annotation are not available as a preset, see
-[Custom reference genomes](genomes.qmd#build-a-custom-reference){#building-reference-files}.
+[Custom reference genomes](genomes.qmd#build-a-custom-reference).
 
-### 3.1 Dry-run pipeline {#41-dry-run-pipeline}
+### Preview the pipeline
 
-Dry-run the pipeline before submitting it. A dry run checks your inputs and
-shows which steps will run, without running any analysis. For a new dataset,
-change the values passed to `--input` and `--output` (and maybe `--genome`).
-We recommend preparing the output directory with [`renee init`](../cli/init.qmd)
-before the dry run so you can review or customize the configuration. If you skip
-this step, `renee run` initializes the directory automatically.
+As the standard workflow, initialize your output directory with
+[`renee init`](../cli/init.qmd) before running the pipeline. This prepares the
+directory and gives you a chance to review or customize its configuration.
+Although `renee run` can initialize the directory automatically, we recommend
+running `renee init` explicitly.
+
+Before submitting the analysis, use `--mode local -preview` on your interactive
+compute node. This checks inputs and shows the workflow without executing tasks.
+To exercise the workflow with placeholder outputs, see the optional stub run in
+[Run RENEE with test data](test-data.qmd#optional-run-a-local-stub-test).
 
 ```bash
 # Run Step 0.) Please do not run RENEE on the head node!
@@ -121,23 +146,21 @@ this step, `renee run` initializes the directory automatically.
 module purge
 module load ccbrpipeliner/9
 
-# Run Step 2.) Initialize the output directory (recommended)
+# Run Step 2.) Initialize the analysis directory
 renee init --output /data/$USER/my_rnaseq_project
 
-# Run Step 3.) Dry-run the pipeline with your samplesheet
+# Run Step 3.) Preview the pipeline locally with your samplesheet
 # and a prebuilt reference genome
 renee run \
     --input samplesheet.csv \
     --output /data/$USER/my_rnaseq_project \
     --genome hg38_36 \
-    --mode slurm \
-    --dry-run
+    --mode local -preview
 ```
 
-### 3.2 Run pipeline {#42-run-pipeline}
+### Run pipeline
 
-Start the pipeline by submitting it to the cluster. It is the same command as
-above, without `--dry-run`.
+To run the full analysis, leave off `-preview` and switch to `--mode slurm`.
 
 ```bash
 # Run Step 4.) Submit the pipeline to the cluster
@@ -154,18 +177,13 @@ cluster. See [Monitoring runs](monitoring-runs.qmd) to check on your
 run, and [Expected output](output.qmd) to explore your results, starting with
 the QC reports.
 
-### 3.3 Set pipeline parameters {#43-set-pipeline-parameters}
+### Set pipeline parameters
 
-Pipeline parameters control the analysis. In the examples above, `--input`
-selects the samplesheet and `--genome` selects the reference. Parameter names
-use two hyphens and usually contain underscores. For example, add
-`--create_nidap_folder` to the dry run to request a portable NIDAP output
-directory. A boolean flag like this is set to `true` when passed on its own.
+Add pipeline parameters to `renee run` to customize the analysis. For example,
+add `--create_nidap_folder` to collect files for a portable NIDAP directory.
 
-Launcher options such as `--output`, `--mode`, and `--dry-run` control how RENEE
-starts the run; they are not pipeline parameters. To reuse analysis settings,
-[save them in a YAML file](params.qmd#save-choices-in-a-yaml-file) and pass it
-with `-params-file params.yml`. See the [full parameter reference](params.qmd)
-for available settings and defaults.
+To reuse analysis settings, [save them in a YAML file](params.qmd#save-choices-in-a-yaml-file)
+and load it with `-params-file params.yml`. See the
+[Pipeline parameters guide](params.qmd) for command-line syntax and defaults.
 
-Prefer pointing and clicking? See the [graphical interface](gui.qmd).
+Prefer pointing and clicking? See the [graphical interface](../cli/gui.qmd).

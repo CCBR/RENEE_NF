@@ -1,6 +1,9 @@
 project:
   type: website
   output-dir: _site
+  pre-render: cp ../CITATION.cff CITATION.cff
+  resources:
+    - CITATION.cff
 
 website:
   title: RENEE
@@ -24,39 +27,43 @@ website:
       - href: index.qmd
         text: Home
       - href: theory.qmd
-        text: Theory
       - section: User guide
+        href: user-guide/getting-started.qmd
         contents:
           - href: user-guide/getting-started.qmd
           - href: user-guide/test-data.qmd
           - href: user-guide/preparing-files.qmd
           - href: user-guide/params.qmd
           - href: user-guide/genomes.qmd
-            text: Reference genomes
           - href: user-guide/output.qmd
           - href: user-guide/monitoring-runs.qmd
-          - href: user-guide/gui.qmd
-          - href: user-guide/migrating-from-renee-2.qmd
-      - section: CLI reference
+      - section: Command line
+        href: cli/index.qmd
         contents:
-          - href: cli/index.qmd
-            text: Overview
           - href: cli/init.qmd
+            text: init
           - href: cli/run.qmd
+            text: run
           - href: cli/build.qmd
+            text: build
           - href: cli/cache.qmd
-          - href: cli/unlock.qmd
+            text: cache
+          - href: cli/gui.qmd
+            text: gui
       - section: Help
+        href: help/faq.qmd
         contents:
           - href: help/faq.qmd
           - href: help/troubleshooting.qmd
+          - href: help/migrating-from-renee-2.qmd
           - href: help/getting-help.qmd
       - section: About
+        href: citation.qmd
         contents:
           - href: citation.qmd
+          - href: contributors.qmd
           - href: contributing.qmd
             text: How to contribute
-          - href: contributors.qmd
           - href: license.qmd
           - href: changelog.qmd
   page-footer:
@@ -69,7 +76,6 @@ website:
 
 format:
   fnl-html:
-    from: markdown+alerts+gfm_auto_identifiers
     toc: true
     code-copy: true
 

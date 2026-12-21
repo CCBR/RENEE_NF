@@ -22,7 +22,7 @@ $ renee init [-h] [--output OUTPUT]
 
 > **Directory to initialize.** Defaults to the current working directory.
 >
-> **_Example:_** `--output /data/$USER/RNA_hg38`
+> **_Example:_** `--output /data/$USER/RENEE_hg38`
 
 `-h, --help`
 
@@ -31,7 +31,7 @@ $ renee init [-h] [--output OUTPUT]
 ## Example
 
 ```bash
-renee init --output "/data/$USER/RNA_hg38"
+renee init --output "/data/$USER/RENEE_hg38"
 ```
 
 Then edit the configuration as needed and run the pipeline with

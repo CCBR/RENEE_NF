@@ -1,16 +1,14 @@
 ---
-pagetitle: Reference Genomes
+title: Reference Genomes
 aliases: [genomes/]
 jupyter: python3
 ---
-
-# Reference genomes {#genomes}
 
 {{< include _genome-list.qmd >}}
 
 On [Biowulf](https://hpc.nih.gov/) and FRCE, RENEE provides pre-built
 reference genomes. Use a preset name with `--genome` or select it in the
-[graphical interface](gui.qmd). The default is `hg38_36`.
+[graphical interface](../cli/gui.qmd). The default is `hg38_36`.
 
 The preset name identifies the assembly and annotation release. Human presets
 use GRCh37 (`hg19`) or GRCh38 (`hg38`); mouse presets use GRCm38 (`mm10`) or
@@ -97,7 +95,7 @@ example as a model for a combination that is not available. Choose the `PRI`
 genome FASTA and matching annotation, which contain the primary chromosomes
 and scaffolds, rather than the `CHR` files.
 
-On Biowulf, [start an interactive session](getting-started.qmd#22-grab-an-interactive-node)
+On Biowulf, [start an interactive session](getting-started.qmd#grab-an-interactive-node)
 and move to a directory with enough space before building:
 
 ```bash
@@ -113,7 +111,7 @@ gzip -d gencode.v36.primary_assembly.annotation.gtf.gz
 ### Build the reference
 
 Load RENEE as described in [Getting started](getting-started.qmd). Preview the
-build, then submit it:
+build locally, then submit the full build:
 
 ```bash
 renee build --ref_fa GRCh38.primary_assembly.genome.fa \
@@ -121,7 +119,7 @@ renee build --ref_fa GRCh38.primary_assembly.genome.fa \
     --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
     --gtf_ver 36 \
     --output /data/$USER/hg38_36 \
-    --dry-run
+    --mode local -preview
 
 renee build --ref_fa GRCh38.primary_assembly.genome.fa \
     --ref_name hg38 \
@@ -142,7 +140,7 @@ When the build finishes, pass the path to the generated `.config` file to
 renee run --input samplesheet.csv \
     --genome /data/$USER/hg38_36/results/genome/hg38_36.config \
     --output /data/$USER/my_rnaseq_project \
-    --mode slurm --dry-run
+    --mode local -preview
 ```
 
 See [`renee run`](../cli/run.qmd) for additional options.

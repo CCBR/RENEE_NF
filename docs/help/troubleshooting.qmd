@@ -6,8 +6,6 @@ aliases:
   - /troubleshooting/index.html
 ---
 
-[]{#job-status}[]{#is-my-run-still-going}[]{#cancel}[]{#cancel-or-restart-a-run}
-
 Use this page when a run fails or RENEE reports an error. To check on a run that
 is still going, or to cancel or resume one, see
 [Monitoring runs](../user-guide/monitoring-runs.qmd). If your problem is not
@@ -45,7 +43,7 @@ cat /path/to/output/dir/work/ab/cdef1234.../.command.err
 
 Many failures are caused by temporary filesystem or network issues on the
 cluster, and in such cases, simply
-[re-running the pipeline](../user-guide/monitoring-runs.qmd#cancel-or-restart-a-run) should resolve the issue.
+[re-running the pipeline](../user-guide/monitoring-runs.qmd#resume-or-restart-a-run) should resolve the issue.
 RENEE automatically determines which steps have already been completed and only
 runs the steps that still need to be run. If you are still running into problems
 after re-running the pipeline, see [Which log should I open?](#which-log-should-i-open)
@@ -66,7 +64,7 @@ submission, start with the error shown in your terminal.
 A **process** is a named pipeline step (similar to a **rule** in RENEE 2); a
 **task** is one run of that step, usually for one sample. Copy both the process
 name and the sample name when reporting a failure. See the
-[migration guide](../user-guide/migrating-from-renee-2.qmd#debugging-a-failed-run)
+[migration guide](migrating-from-renee-2.qmd#debugging-a-failed-run)
 for how this compares to debugging RENEE 2.
 
 ## Common errors {#job-errors}
@@ -77,15 +75,17 @@ for how this compares to debugging RENEE 2.
 | Unknown or missing reference genome or database  | Check the `--genome` name and that it is available on your cluster: a genome available on Biowulf may not be available on FRCE. See [Reference genomes](../user-guide/genomes.qmd#reference-genomes).                                                                         |
 | Container download, cache, or mount error        | Check your container software, network access, and cache permissions; the `--singularity-cache` folder must be owned by you. Make sure the input and output folders can be seen inside the container. See [renee cache](../cli/cache.qmd).                                  |
 | `OUT_OF_MEMORY`, `TIMEOUT`, or no space left     | Check the failed step's job with `sacct`, and the free space in the work, scratch, and output folders. RENEE automatically retries steps that run out of memory or time (up to two more times, with more resources). If a step still fails, [get help](getting-help.qmd). |
-| Unrecognized parameter, such as `--smallRna`     | Nextflow translates `--small-rna` to `--smallRna`, which fails validation. Use `--small_rna` instead. See the [migration guide](../user-guide/migrating-from-renee-2.qmd#complete-option-mapping).                                                                     |
+| Unrecognized parameter, such as `--smallRna`     | Nextflow translates `--small-rna` to `--smallRna`, which fails validation. Use `--small_rna` instead. See the [migration guide](migrating-from-renee-2.qmd#complete-option-mapping).                                                                     |
 
 ### `sbatch: command not found`
 
 Are you running `renee` on `helix.nih.gov` by mistake?
-[Helix](https://hpc.nih.gov/systems/) does not have a job scheduler. You may be
-able to do a dry run on `helix`, but to submit jobs you need to log into
-`biowulf` using `ssh -Y username@biowulf.nih.gov`. On another computer without
-SLURM, see [running RENEE locally](../cli/run.qmd#local-execution).
+[Helix](https://hpc.nih.gov/systems/) does not have a job scheduler. To submit
+jobs, log into `biowulf` using `ssh -Y username@biowulf.nih.gov`. To preview the
+workflow on Biowulf, start an interactive compute session and use
+`--mode local -preview`.
+On another computer without SLURM, see
+[running RENEE locally](../cli/run.qmd#local-execution).
 
 ### `Unable to acquire lock on session`
 
@@ -98,7 +98,7 @@ same output directory at the same time.
 
 These messages come from Snakemake, which was used by RENEE 2. You are probably
 still running RENEE 2; check with `renee --version`. See
-[RENEE 2 error messages](../user-guide/migrating-from-renee-2.qmd#renee-2-errors).
+[RENEE 2 error messages](migrating-from-renee-2.qmd#renee-2-errors).
 
 ## Get help {#get-help}
 

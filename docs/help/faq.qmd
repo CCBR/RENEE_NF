@@ -15,7 +15,7 @@ see [Getting help](getting-help.qmd).
 
 **A.** Follow [Getting started](../user-guide/getting-started.qmd) step by step; it
 shows every command you need to type. If you prefer not to type commands, you can
-use the [graphical interface](../user-guide/gui.qmd) for most analyses. Biowulf also
+use the [graphical interface](../cli/gui.qmd) for most analyses. Biowulf also
 offers [training and online classes](https://hpc.nih.gov/training/) on using the
 cluster.
 
@@ -31,7 +31,7 @@ execution.
 (`module load ccbrpipeliner/9`), write pipeline options with underscores instead
 of hyphens (`--small_rna` instead of `--small-rna`), and use a **new output
 directory**. Your results are now in the `results/` folder of the output
-directory. See [Migrating from RENEE 2](../user-guide/migrating-from-renee-2.qmd)
+directory. See [Migrating from RENEE 2](migrating-from-renee-2.qmd)
 for details.
 
 **Q. Do I have to rerun my old RENEE 2 projects?**

@@ -8,12 +8,15 @@ build-backend = 'setuptools.build_meta'
 [project]
 name = 'RENEE'
 dynamic = ['version','readme']
-description = "RENEE: an open-source, reproducible, and scalable Nextflow pipeline for analyzing RNA-seq data"
+description = "RENEE: a comprehensive quality-control and quantification RNA-seq pipeline in Nextflow"
 keywords = ["bioinformatics", "nextflow"]
 authors = [
+    {name = "Samantha Sevilla"},
     {name = "Kelly Sovacool", email = "kelly.sovacool@nih.gov"},
-    {name = "Vishal Koparde", email = "vishal.koparde@nih.gov"},
-    {name = "Alec Silver",    email = "alecs@bu.edu"}
+    {name = "Alec Silver", email = "alecs@bu.edu"},
+    {name = "Skyler Kuhn"},
+    {name = "Mayank Tandon"},
+    {name = "Vishal Koparde", email = "vishal.koparde@nih.gov"}
 ]
 maintainers = [
     {name = "CCR Collaborative Bioinformatics Resource", email = "ccbr@mail.nih.gov"},

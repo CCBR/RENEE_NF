@@ -3,9 +3,8 @@ title: Citation
 aliases: [/cite.html]
 ---
 
-If you use RENEE in a publication, run `renee cite` to print the citation for
-your installed version. You can also find the citation metadata in
-[`CITATION.cff`](https://github.com/CCBR/RENEE_NF/blob/main/CITATION.cff).
+If you use RENEE in a publication, please cite it in the references section.
+You can find the citation metadata for this release in [`CITATION.cff`](CITATION.cff).
 
 ## Acknowledge Biowulf {#biowulf}
 
@@ -18,4 +17,4 @@ If you ran RENEE on NIH's Biowulf cluster, please acknowledge its use:
 
 RENEE is maintained by the
 [CCR Collaborative Bioinformatics Resource](https://bioinformatics.ccr.cancer.gov/ccbr/).
-See the [contributors](contributors.qmd).
+See the [contributors page](contributors.qmd) for details.

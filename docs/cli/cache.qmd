@@ -5,7 +5,7 @@ aliases:
   - /RNA-seq/cache/index.html
 ---
 
-## 1. About
+## About
 
 The `renee` executable is composed of several inter-related sub commands. Run
 `renee -h` to see all of them.
@@ -31,7 +31,7 @@ Unlike RENEE 2, <code>renee <b>cache</b></code> runs in your current terminal
 session rather than submitting a SLURM job, so run it from an interactive
 session with internet access.
 
-## 2. Synopsis
+## Synopsis
 
 ```text
 $ renee cache [-h] [--sif-cache SIF_CACHE] [--dry-run]
@@ -42,7 +42,7 @@ With no options, RENEE uses the detected cluster's per-user image cache:
 `/scratch/cluster_scratch/$USER/nxf_singularity_cache` on FRCE. On other
 systems, the cache command falls back to the Singularity profile.
 
-### 2.1 Options
+### Options
 
 `--sif-cache SIF_CACHE`
 
@@ -78,7 +78,7 @@ systems, the cache command falls back to the Singularity profile.
 >
 > **_Example:_** `--dry-run`
 
-## 3. Example
+## Example
 
 ```bash
 # Step 0.) Grab an interactive node (do not run on head node)
@@ -96,7 +96,7 @@ renee cache --sif-cache /data/$USER/cache
 
 # Step 3.) Use the cache when you run the pipeline
 renee run --input samplesheet.csv \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --genome hg38_36 \
     --sif_cache /data/$USER/cache \
     --mode slurm

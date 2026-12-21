@@ -141,15 +141,17 @@ sinteractive --time=12:00:00 --mem=8g --cpus-per-task=4 --gres=lscratch:20
 module load ccbrpipeliner/9
 
 # Initialize the output directory (recommended)
-renee init --output /data/$USER/RNA_hg38
+renee init --output /data/$USER/RENEE_hg38
 
-# Dry run to check your inputs, then submit the pipeline to the cluster
+# Preview locally without executing tasks
 renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --genome hg38_36 \
-    --dry-run
+    --mode local -preview
+
+# Submit the full analysis to the cluster
 renee run --input /data/$USER/fastqs/*.R?.fastq.gz \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --genome hg38_36 \
     --mode slurm
 ```

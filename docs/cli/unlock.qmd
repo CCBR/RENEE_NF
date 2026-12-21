@@ -5,7 +5,7 @@ aliases:
   - /RNA-seq/unlock/index.html
 ---
 
-## 1. About
+## About
 
 The `renee` executable is composed of several inter-related sub commands. Run
 `renee -h` to see all of them.
@@ -24,7 +24,7 @@ failed, or was cancelled. To continue a run that stopped, simply run the same
 working, but it only prints this advice. It does not remove a lock, cancel a job,
 or delete any files.
 
-## 2. Synopsis
+## Synopsis
 
 ```text
 $ renee unlock [-h] --output OUTPUT
@@ -33,7 +33,7 @@ $ renee unlock [-h] --output OUTPUT
 The synopsis for this command shows its options and their usage. Optional
 options are shown in square brackets.
 
-### 2.1 Required arguments
+### Required arguments
 
 `--output OUTPUT`
 
@@ -43,9 +43,9 @@ options are shown in square brackets.
 >
 > Path to a previous run's output directory.
 >
-> **_Example:_** `--output /data/$USER/RNA_hg38`
+> **_Example:_** `--output /data/$USER/RENEE_hg38`
 
-### 2.2 Options
+### Options
 
 `-h, --help`
 
@@ -57,7 +57,7 @@ options are shown in square brackets.
 >
 > **_Example:_** `--help`
 
-## 3. Resuming a stopped run
+## Resuming a stopped run
 
 1. **Make sure the previous run is no longer running.** Do NOT start a second
    run in the same output directory while the first is still running. See
@@ -75,7 +75,7 @@ options are shown in square brackets.
 
    # Step 1.) Re-run the same command; finished steps are reused
    renee run --input samplesheet.csv \
-       --output /data/$USER/RNA_hg38 \
+       --output /data/$USER/RENEE_hg38 \
        --genome hg38_36 \
        --mode slurm
    ```

@@ -8,8 +8,6 @@ cancel it, or resume it. If a run failed, see
 
 ## Check the status of a run {#job-status}
 
-[]{#is-my-run-still-going}
-
 When you submit RENEE with `--mode slurm` (the default), it prints a
 **job ID**. This is the main (driver) job, named `RENEE`, which runs the
 pipeline and submits a separate job for each step. On Biowulf, you will receive
@@ -100,7 +98,7 @@ submitted to SLURM.
 Unlike RENEE 2, you do **not** need to unlock the output directory after
 cancelling a run.
 
-## Resume or restart a run {#cancel-or-restart-a-run}
+## Resume or restart a run
 
 First fix the cause of the problem, then run the **same command** again
 with the same `--output` directory. RENEE automatically resumes the run: steps

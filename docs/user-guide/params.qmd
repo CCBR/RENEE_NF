@@ -1,5 +1,5 @@
 ---
-pagetitle: Pipeline Parameters
+title: Pipeline Parameters
 aliases: [params/]
 ---
 

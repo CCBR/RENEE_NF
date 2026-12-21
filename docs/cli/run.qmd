@@ -6,7 +6,7 @@ aliases:
   - /RNA-seq/run/index.html
 ---
 
-## 1. About
+## About
 
 The `renee` executable is composed of several inter-related sub commands. Run
 `renee -h` to see all of them.
@@ -26,16 +26,16 @@ Pipeline options now use **underscores** instead of hyphens (for example
 `--star_2_pass_basic`, `--small_rna`, `--shared_resources`, `--sif_cache`,
 `--tmp_dir`). Options that belong to the `renee` launcher itself, such as
 `--output`, `--mode`, and `--dry-run`, keep their original spelling. See
-[Migrating from RENEE 2](../user-guide/migrating-from-renee-2.qmd#complete-option-mapping)
+[Migrating from RENEE 2](../help/migrating-from-renee-2.qmd#complete-option-mapping)
 for the complete list.
 :::
 
-## 2. Synopsis
+## Synopsis
 
 ```text
 $ renee run [--help] \
             [--small_rna] [--star_2_pass_basic] \
-            [--dry-run] [--mode {slurm,local}] [--wait] \
+            [-preview | -stub | --dry-run] [--mode {slurm,local}] [--wait] \
             [--partition PARTITION] \
             [--time TIME] \
             [--shared_resources SHARED_RESOURCES] \
@@ -67,7 +67,7 @@ You can always use the `-h` option for information on a specific sub command.
 Every pipeline parameter is listed on the
 [pipeline parameters](../user-guide/params.qmd) page.
 
-### 2.1 Required arguments
+### Required arguments
 
 Each of the following arguments is required. Failure to provide a required
 argument will result in an error.
@@ -104,7 +104,7 @@ argument will result in an error.
 > the directory automatically if it does not contain `nextflow.config`.
 > Results are written to `results/`; logs are written to `log/`.
 >
-> **_Example:_** `--output /data/$USER/RNA_hg38`
+> **_Example:_** `--output /data/$USER/RENEE_hg38`
 
 ---
 
@@ -134,7 +134,7 @@ argument will result in an error.
 >
 > **_Example:_** `--genome hg38_36` _OR_ `--genome /data/$USER/hg38_36/results/genome/hg38_36.config`
 
-### 2.2 Analysis options {#analysis-options}
+### Analysis options {#analysis-options}
 
 `--small_rna`
 
@@ -186,21 +186,38 @@ argument will result in an error.
 >
 > **_Example:_** `--create_nidap_folder`
 
-### 2.3 Orchestration options {#orchestration-options}
+### Orchestration options {#orchestration-options}
 
 Each of the following arguments is optional.
 
-`--dry-run`
+`-preview`
 
-> **Dry run the pipeline.**
+> **Preview the pipeline without executing tasks.**
 >
-> _type: boolean_
+> Use this Nextflow option with `--mode local` to check inputs and see the
+> workflow before submitting the analysis.
 >
-> Checks your inputs and displays the steps of the pipeline that will be run.
-> Does not run any analysis or submit any jobs! A successful dry run does not
-> guarantee that every step will succeed, but it catches many mistakes early.
+> **_Example:_** `--mode local -preview`
+
+---
+
+`-stub`
+
+> **Test the pipeline with a stub run.**
 >
-> **_Example:_** `--dry-run`
+> Use this Nextflow option with `--mode local` on a compute node or workstation.
+> Nextflow runs stub scripts where defined and runs the normal script for any
+> process without a stub. Use a separate output directory so placeholder files
+> stay separate from the full analysis.
+>
+> **_Example:_** `--output analysis-stub --mode local -stub`
+
+---
+
+`--dry-run` (compatibility)
+
+> Kept for existing scripts. It maps to Nextflow `-preview`, which previews
+> the workflow locally without executing tasks. It is not the same as `-stub`.
 
 ---
 
@@ -293,12 +310,12 @@ Each of the following arguments is optional.
 
 `--singularity-cache SINGULARITY_CACHE`
 
-> **Your private Singularity download cache.**
+> **Your private Apptainer/Singularity download cache.**
 >
 > _type: path_
 >
-> Singularity caches image layers it downloads, which speeds up later downloads.
-> This cache cannot be shared across users: Singularity requires that you own
+> Apptainer and Singularity cache image layers they download, which speeds up
+> later downloads. This cache cannot be shared across users: you must own
 > it, and RENEE stops with an error if you do not. See `--sif_cache` to use a
 > shareable set of ready-made images instead.
 >
@@ -380,7 +397,7 @@ Each of the following arguments is optional.
 >
 > **_Example:_** `-profile singularity`
 
-### 2.4 Misc options
+### Misc options
 
 Each of the following arguments is optional.
 
@@ -394,9 +411,9 @@ Each of the following arguments is optional.
 >
 > **_Example:_** `--help`
 
-## 3. Example
+## Example
 
-### 3.1 Biowulf
+### Biowulf
 
 On Biowulf, getting started with the pipeline is fast and easy! The pipeline
 comes with prebuilt human and mouse reference genomes. In the example below, we
@@ -409,18 +426,17 @@ sinteractive --time=12:00:00 --mem=8g --cpus-per-task=4 --gres=lscratch:20
 module purge
 module load ccbrpipeliner/9
 
-# Step 1.) Dry run the pipeline
+# Step 1.) Preview the pipeline locally
 renee run --input samplesheet.csv \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --genome hg38_36 \
-    --mode slurm \
-    --dry-run
+    --mode local -preview
 
 # Step 2.) Run the RENEE pipeline
 # The slurm mode will submit jobs to the cluster.
 # It is recommended to run renee in this mode.
 renee run --input samplesheet.csv \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --genome hg38_36 \
     --mode slurm \
     --partition norm \
@@ -429,7 +445,7 @@ renee run --input samplesheet.csv \
 
 The same commands work on FRCE.
 
-### 3.2 Generic SLURM cluster
+### Generic SLURM cluster
 
 If you are running outside Biowulf and FRCE, see
 [Other environments](../user-guide/other-environments.qmd) for installation.
@@ -447,20 +463,19 @@ the compute nodes can read.
 # The command to do this varies between clusters; ask your sysadmin.
 # Make sure nextflow, singularity (or apptainer), and renee are in your $PATH.
 
-# Step 1.) Dry run the pipeline
+# Step 1.) Preview the pipeline locally
 renee run --input samplesheet.csv \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --genome /data/$USER/hg38_36/results/genome/hg38_36.config \
-    --mode slurm \
     -profile singularity \
     --sif_cache /data/$USER/cache \
     --shared_resources /data/shared/renee \
     --tmp_dir /cluster_scratch/$USER/ \
-    --dry-run
+    --mode local -preview
 
 # Step 2.) Run the RENEE pipeline
 renee run --input samplesheet.csv \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --genome /data/$USER/hg38_36/results/genome/hg38_36.config \
     --mode slurm \
     -profile singularity \
@@ -475,7 +490,7 @@ If your cluster needs extra scheduler settings (for example an account name),
 put them in a Nextflow config file and add `-c my-cluster.config`. See the
 [Nextflow configuration docs](https://www.nextflow.io/docs/latest/config.html).
 
-### 3.3 Local execution {#local-execution}
+### Local execution {#local-execution}
 
 On a Linux workstation or a compute node with enough memory and disk space, you
 can run everything in the current terminal. Choose the container engine that is
@@ -492,7 +507,7 @@ renee run --input samplesheet.csv \
     -profile singularity
 ```
 
-## 4. After you submit
+## After you submit
 
 - **Check progress:** see
   [Monitoring runs](../user-guide/monitoring-runs.qmd).
@@ -500,4 +515,5 @@ renee run --input samplesheet.csv \
   [Expected output](../user-guide/output.qmd). Results are in
   `results/` inside your `--output` directory.
 - **Something failed?** Fix the problem and run the **same command** again. RENEE
-  resumes from where it stopped; see [Unlock and resume](unlock.qmd).
+  resumes from where it stopped; see
+  [Resume or restart a run](../user-guide/monitoring-runs.qmd#resume-or-restart-a-run).

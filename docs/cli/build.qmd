@@ -5,7 +5,7 @@ aliases:
   - /RNA-seq/build/index.html
 ---
 
-## 1. About
+## About
 
 The `renee` executable is composed of several inter-related sub commands. Run
 `renee -h` to see all of them.
@@ -22,12 +22,12 @@ or if you are running RENEE on another system.
 Setting up the RENEE build pipeline is fast and easy! In its most basic form,
 <code>renee <b>build</b></code> only has _five required inputs_.
 
-## 2. Synopsis
+## Synopsis
 
 ```text
 $ renee build [--help] \
               [--shared_resources SHARED_RESOURCES] [--small_genome] \
-              [--dry-run] [--mode {slurm,local}] [--wait] \
+              [-preview | -stub | --dry-run] [--mode {slurm,local}] [--wait] \
               [--partition PARTITION] [--time TIME] \
               [--singularity-cache SINGULARITY_CACHE] \
               [--sif_cache SIF_CACHE] [--tmp_dir TMP_DIR] \
@@ -71,7 +71,7 @@ file, and it is written to the `results/genome/` folder inside `--output`.
 
 You can always use the `-h` option for information on a specific command.
 
-### 2.1 Required arguments
+### Required arguments
 
 Each of the following arguments is required. Failure to provide a required
 argument will result in an error.
@@ -157,7 +157,7 @@ argument will result in an error.
 >
 > **_Example:_** `--output /data/$USER/refs/hg38_36/`
 
-### 2.2 Build options
+### Build options
 
 Each of the following arguments is optional. If you are running the pipeline
 outside of Biowulf or FRCE, the `--shared_resources` option only needs to be
@@ -207,18 +207,33 @@ provided once. This downloads reference files that are shared across genomes.
 >
 > **_Example:_** `--small_genome`
 
-### 2.3 Orchestration options
+### Orchestration options
 
-`--dry-run`
+`-preview`
 
-> **Dry run the build pipeline.**
+> **Preview the build without executing tasks.**
 >
-> _type: boolean_
+> **_Example:_** `--mode local -preview`
+
+---
+
+`-stub`
+
+> **Test the build with a stub run.**
 >
-> Checks your inputs and displays the steps of the build pipeline that will be
-> run. Does not execute anything!
+> Use `--mode local` and a separate output directory. If you also test the
+> shared database build, give it a separate `--shared_resources` path so
+> placeholder files do not mix with real databases. See
+> [`renee run` orchestration options](run.qmd#orchestration-options) for how
+> Nextflow runs stubs.
 >
-> **_Example:_** `--dry-run`
+> **_Example:_** `--output reference-stub --mode local -stub`
+
+---
+
+`--dry-run` (compatibility)
+
+> Kept for existing scripts. It maps to Nextflow `-preview`, not `-stub`.
 
 ---
 
@@ -257,7 +272,7 @@ provided once. This downloads reference files that are shared across genomes.
 >
 > **_Example:_** `--sif_cache /data/$USER/SIFs`
 
-### 2.4 Misc options
+### Misc options
 
 Each of the following arguments is optional.
 
@@ -271,9 +286,9 @@ Each of the following arguments is optional.
 >
 > **_Example:_** `--help`
 
-## 3. Example
+## Example
 
-### 3.1 Biowulf
+### Biowulf
 
 ```bash
 # Step 0.) Grab an interactive node (do not run on head node)
@@ -287,13 +302,13 @@ wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/GRCh38
 wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.primary_assembly.annotation.gtf.gz
 gzip -d GRCh38.primary_assembly.genome.fa.gz gencode.v36.primary_assembly.annotation.gtf.gz
 
-# Step 2.) Dry run the build pipeline
+# Step 2.) Preview the build locally
 renee build --ref_fa GRCh38.primary_assembly.genome.fa \
     --ref_name hg38 \
     --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
     --gtf_ver 36 \
     --output /data/$USER/refs/hg38_36 \
-    --dry-run
+    --mode local -preview
 
 # Step 3.) Build the reference files
 renee build --ref_fa GRCh38.primary_assembly.genome.fa \
@@ -304,7 +319,7 @@ renee build --ref_fa GRCh38.primary_assembly.genome.fa \
     --mode slurm
 ```
 
-### 3.2 Generic SLURM cluster
+### Generic SLURM cluster
 
 The first time you build a reference on a cluster other than Biowulf or FRCE,
 also download the shared resources by adding `--shared_resources`, and select
@@ -314,7 +329,7 @@ your container engine with `-profile`.
 # Step 0.) Grab an interactive node (do not run on head node)
 # Make sure nextflow, singularity (or apptainer), and renee are in your $PATH.
 
-# Step 1.) Dry run the build pipeline
+# Step 1.) Preview the build locally
 renee build --ref_fa GRCh38.primary_assembly.genome.fa \
     --ref_name hg38 \
     --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
@@ -322,7 +337,7 @@ renee build --ref_fa GRCh38.primary_assembly.genome.fa \
     --output /data/$USER/refs/hg38_36 \
     --shared_resources /data/shared/renee \
     -profile singularity \
-    --dry-run
+    --mode local -preview
 
 # Step 2.) Build the reference files and download the shared resources
 renee build --ref_fa GRCh38.primary_assembly.genome.fa \
@@ -335,19 +350,19 @@ renee build --ref_fa GRCh38.primary_assembly.genome.fa \
     --mode slurm
 ```
 
-### 3.3 Use the new reference
+### Use the new reference
 
 ```bash
 renee run --input samplesheet.csv \
     --genome /data/$USER/refs/hg38_36/results/genome/hg38_36.config \
-    --output /data/$USER/RNA_hg38 \
+    --output /data/$USER/RENEE_hg38 \
     --mode slurm
 ```
 
 Add `--shared_resources /data/shared/renee` and `-profile singularity` when
 running outside of Biowulf and FRCE.
 
-## 4. Special cases
+## Special cases
 
 - **Combining a host genome with spike-ins or a transgene:** make sure the
   sequence names and gene/transcript IDs in the two sets of files are different,
