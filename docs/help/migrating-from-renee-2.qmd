@@ -5,15 +5,15 @@ aliases:
   - /snakemake-backward-compatibility.html
 ---
 
-RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake.
-The installed command is still `renee`.
-The `ccbrpipeliner` module includes RENEE v3.0.0 as of module release 9.
+If you've used RENEE 2, you can still start a run with `renee`. What's changed
+is the workflow engine: RENEE 3 uses Nextflow instead of Snakemake. On Biowulf,
+RENEE v3.0.0 is included in release 9 of the `ccbrpipeliner` module. Run
+`renee --version` to check which version you're using.
 
-If you are moving an existing project, keep your original FASTQs, sample names,
-and genome/annotation release, but start in a **new run directory**. Check
-`renee --version` first. Do not copy the old `.snakemake` directory, try to
-resume old intermediates, or assume results will be numerically identical
-across versions.
+To reprocess an existing project, use the same FASTQs, sample names, genome, and
+annotation release, but give RENEE a **new run directory**. Leave the old
+`.snakemake` directory and intermediate files where they are. Nextflow can't
+resume a Snakemake run, and the results may differ between versions.
 
 ## What changed at a glance
 
@@ -25,14 +25,14 @@ across versions.
 | Restart after fixing the error; unlock stale Snakemake state when needed. | Rerun after fixing the error. RENEE uses `-resume` by default; keep `.nextflow/` and the task work directory. No manual unlock is normally needed. |
 | Most pipeline flags use hyphens, e.g. `--small-rna`.                      | Matching flags keep their hyphens. Use camelCase in Nextflow parameter files, e.g. `smallRna`.                                                        |
 
-See [Troubleshooting](../help/troubleshooting.qmd) for a step-by-step guide and
-[Expected output](../user-guide/output.qmd) before updating any scripts that read
-result paths.
+If a run fails, start with [Troubleshooting](../help/troubleshooting.qmd).
+If your own scripts read RENEE results, check [Expected output](../user-guide/output.qmd)
+for the new file locations.
 
 ## Rules, processes, and tasks
 
-Both workflow managers split the analysis into named steps, but use different
-words for them:
+When you look through a job log, you'll see *process* where you used to see
+*rule*, and *task* where you used to see *job*.
 
 | Snakemake (RENEE 2)                                 | Nextflow (RENEE 3)                                                                            |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -42,9 +42,9 @@ words for them:
 | SLURM jobs named `pl:` + rule, e.g. `pl:star2p`     | SLURM jobs named `nf-` + process + sample, e.g. `nf-STAR_ALIGN_WF_STAR_ALIGN_PASS2_(WT_S1)`   |
 | `.snakemake/` hidden folder: Snakemake's run record | `.nextflow/` hidden folder and `work/` folder: Nextflow's run record and step folders         |
 
-Process names are written in capital letters. A name such as
-`STAR_ALIGN_WF:STAR_ALIGN_PASS2` means "the `STAR_ALIGN_PASS2` process inside the
-`STAR_ALIGN_WF` group of steps".
+In the log, look for process names in capital letters. For example,
+`STAR_ALIGN_WF:STAR_ALIGN_PASS2` is the `STAR_ALIGN_PASS2` step in the
+`STAR_ALIGN_WF` group.
 
 ## Debugging a failed run {#debugging-a-failed-run}
 
@@ -58,8 +58,7 @@ Process names are written in capital letters. A name such as
 | How do I continue after fixing? | Run `renee unlock`, then re-run; Snakemake works out what still needs to run | Re-run the same command; finished steps are reused automatically (`-resume`). No unlock needed                                 |
 | A stopped run left a mess       | Rename `.snakemake/` to fix `MissingInputException`                          | Nothing to clean up. Do **not** delete `.nextflow/` or `work/` if you want to resume                                           |
 
-A typical Nextflow error message in `log/slurm_JOB_ID.log` looks like this
-(shortened):
+Here's an example of what you might see in `log/slurm_JOB_ID.log`:
 
 ```text
 ERROR ~ Error executing process > 'STAR_ALIGN_WF:STAR_ALIGN_PASS2 (WT_S1)'
@@ -77,8 +76,9 @@ Work dir:
   /data/user/analysis/work/3f/a1b2c3d4e5f6...
 ```
 
-This tells you the step (`STAR_ALIGN_PASS2`), the sample (`WT_S1`), the exit
-status, the last lines of the error, and the folder with all of the details:
+In this example, `STAR_ALIGN_PASS2` failed for sample `WT_S1` with exit code
+137. To see the full error and the command that failed, go to the `Work dir`
+shown in the log:
 
 ```bash
 cd /data/user/analysis/work/3f/a1b2c3d4e5f6...
@@ -86,7 +86,8 @@ cat .command.err   # full error message
 cat .command.sh    # the command that was run
 ```
 
-See [Troubleshooting](../help/troubleshooting.qmd#q-failed) for more help.
+For more ways to track down a failed task, see
+[Troubleshooting](../help/troubleshooting.qmd#q-failed).
 
 ## RENEE 2 error messages {#renee-2-errors}
 
@@ -94,41 +95,37 @@ If you see either of these errors, you are probably still running RENEE 2.
 
 ### `Error: Directory cannot be locked. ...`
 
-This error came from Snakemake, which was used by RENEE 2. RENEE 3 does
-not lock output directories in this way, and you do not need to run
-`renee unlock` (see [renee unlock](../cli/unlock.qmd)). If you see this message, you are
-probably still using RENEE 2. Check your version with `renee --version`, and load
-the latest version with `module load ccbrpipeliner/9` on Biowulf.
+This is a Snakemake error. Check `renee --version`; if you meant to use RENEE 3
+on Biowulf, run `module load ccbrpipeliner/9`. Nextflow doesn't lock the output
+directory the way Snakemake did, so you don't need to run
+[`renee unlock`](../cli/unlock.qmd) to restart a RENEE 3 run.
 
 ### `MissingInputException in line ...`
 
-This error also came from Snakemake (RENEE 2), usually after a run was
-stopped abruptly, and was fixed by renaming the hidden `.snakemake/` folder.
-In RENEE 3 this is not needed, and you should **not** rename or delete the
-hidden `.nextflow/` folder if you want to resume a run.
-
-Note that an output directory created by RENEE 2 cannot be resumed by RENEE 3.
-Use a new `--output` directory when you switch to RENEE 3.
+In RENEE 2, you might see this after a run stops unexpectedly. Renaming
+`.snakemake/` was a workaround for Snakemake. **Don't do the same to
+`.nextflow/`**: Nextflow needs that folder to resume a run. If you're switching
+from RENEE 2 to RENEE 3, give `--output` a new directory instead.
 
 ## Parameter names on the CLI and in files
 
-Use hyphenated pipeline flags such as `--small-rna` with `renee run`,
-`renee build`, or `nextflow run`. [Nextflow maps hyphenated flags to
+You can still use flags like `--small-rna` with `renee run`, `renee build`, or
+`nextflow run`. [Nextflow converts hyphenated flags to
 camelCase](https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251),
-so `--small-rna` and `--smallRna` set the same parameter. The
-[complete option mapping](#complete-option-mapping) below shows which RENEE 2
-options still need manual changes, including `--partition`, `--singularity-cache`,
-and `--forceall`.
+so `--small-rna` and `--smallRna` mean the same thing on the command line.
+Check the [complete option mapping](#complete-option-mapping) before reusing a
+command that sets `--partition`, `--singularity-cache`, or `--forceall`.
 
 ::: {.callout-warning}
-Snake_case pipeline parameter names are not supported. Replace `--small_rna`
-with `--small-rna` in commands and
-`small_rna` with `smallRna` in YAML or JSON parameter files and in top-level
-`params` settings in Nextflow configs. For example, use `smallRna: true` in
-YAML or `{"smallRna": true}` in JSON. Validation reports the retired key as
-invalid; for a SLURM submission without `--wait`, check the driver log.
-This does not change nested `params.genomes` preset keys, sample sheet columns,
-or launcher options such as `--dry_run` and `renee cache --sif_cache`.
+Don't use underscores in pipeline parameter names. For example, replace
+`--small_rna` with `--small-rna` on the command line. In YAML, write
+`smallRna: true`; in JSON, write `{"smallRna": true}`. Use `smallRna` for
+top-level `params` settings in Nextflow configs too. RENEE stops if it finds an
+old pipeline parameter name. If you submitted to SLURM without `--wait`, look
+for the error in the driver log.
+
+Leave sample sheet columns, keys inside `params.genomes` presets, and launcher
+options such as `--dry_run` and `renee cache --sif_cache` as they are.
 :::
 
 ## Quick start
@@ -140,28 +137,26 @@ renee run --input reads/*.R?.fastq.gz --output analysis \
     --genome hg38_36 --mode slurm --star-2-pass-basic --wait
 ```
 
-New working directories are initialized automatically. Existing configuration
-files are not overwritten by `run`. However, you're encouraged to initialize the project directory explicitly with
+`renee run` sets up a new working directory for you and leaves any existing
+config files alone. If you want to look through the config first, run
 `renee init --output analysis` or `renee run --output analysis --runmode init`.
-Initialization only copies configuration; it does not save the other invocation
-parameters. Supply analysis parameters when running, or save them in a Nextflow
-params file and pass `-params-file params.yml`.
+This only copies the config. When you're ready to run, pass your analysis
+parameters on the command line or save them in a file and pass
+`-params-file params.yml`.
 
-Native pipeline flags use **double dashes**. Use **camelCase** keys without
-dashes in parameter files and for top-level pipeline parameters in Nextflow configs.
-Nextflow engine options use **single dashes**, such as `-profile`, `-resume`,
-`-params-file`, `-c`, and `-work-dir`. The RENEE launcher options retain their existing
-spelling, including `--output`, `--mode`, `--dry-run`, and `--wait`.
-The launcher passes additional Nextflow options through without flattening
-quoted arguments or discarding repeated configuration options.
+Pipeline flags start with **two dashes**; Nextflow engine options such as
+`-profile`, `-resume`, `-params-file`, `-c`, and `-work-dir` start with **one**.
+Keep spelling the RENEE launcher flags the same way: `--output`, `--mode`,
+`--dry-run`, and `--wait`. You can still quote arguments with spaces and pass
+`-c` more than once.
 
-Use launcher flags for `--time` and `--wait` when submitting the driver with
-SLURM. Select the partition with a profile: on Biowulf, `-profile student`
-submits the driver and tasks to the student partition, caps tasks at 8 hours
-and 32 CPUs, and limits the queue to 10 jobs. A Nextflow params file is read by the workflow, not by
-the launcher that submits the driver. Set `--max-jobs` and `--threads` on
-the command line or in a params file; a late `-c` override can be read after
-the executor settings have already been calculated.
+If you're submitting to SLURM, put `--time` and `--wait` on the command line:
+the launcher submits the driver before the workflow reads the parameter file.
+On Biowulf, use `-profile student` to send both the driver and its tasks to the
+student partition. Tasks are limited to 8 hours and 32 CPUs, and the queue is
+limited to 10 jobs. Set `--max-jobs` and `--threads` on the command line or in
+a parameter file. A config passed later with `-c` may be read too late to
+change those executor settings.
 
 ## Complete option mapping
 
@@ -205,43 +200,41 @@ the executor settings have already been calculated.
 
 ### Desktop launcher (`gui`)
 
-Run `renee gui` to launch the GUI. The original PySimpleGUI
-implementation is retained, using the same `PySimpleGUI-4-foss < 5` dependency
-as Snakemake RENEE. Python must have Tk support and a graphical display must be
-available (for example, an X-forwarded session on Biowulf). CLI-only commands do
-not import PySimpleGUI.
+Run `renee gui` to open the same form you used in RENEE 2. You'll need
+`PySimpleGUI-4-foss < 5`, Python with Tk support, and a graphical display.
+On Biowulf, for example, use a session with X forwarding. You don't need
+PySimpleGUI to run RENEE from the command line.
 
 1. Select an input FASTQ folder using legacy `.R1`/`.R2` naming.
-2. Select an output folder and a genome/annotation preset. The dropdown now reads
-   the bundled Nextflow Biowulf/FRCE configs instead of Snakemake reference JSON
-   files. References require their matching site profile and accessible files;
-   supported HPC profiles are detected by the launcher.
+2. Select an output folder and a genome and annotation from the dropdown.
+   The list comes from the bundled Nextflow configs for Biowulf and FRCE,
+   not the old Snakemake JSON files. RENEE detects supported clusters, but
+   you'll still need access to the files for the preset you choose.
 3. Click **Submit** and review the scrollable preview output.
 4. Confirm **Submit run to slurm?** to submit, or choose **No** to clear the
    selections and return to the form.
 
-The original form, synchronous event loop, popup dialogs, clipboard actions, and
-cancel exit status (69) are retained. The execution adapter invokes `renee run`
-with `--mode slurm --threads 2`; the preview adds `--dry-run`, which uses
-Nextflow `-preview`, not Snakemake's job-level dry run. Launcher exit statuses
-replace the old error-text check because successful Nextflow previews include
-process names such as `HANDLE_PRESEQ_ERROR`. Failed previews prevent submission;
-submission failures are reported in an error popup.
-After successful submission, inspect `log/slurm_*.log` under the launch directory
-for workflow progress. Closing the GUI does not cancel submitted SLURM jobs.
-**Documentation** now copies the Nextflow documentation URL; **Help** still
-copies the support email address.
+The GUI runs `renee run --mode slurm --threads 2`. The dry run shows a
+Nextflow preview, not a list of the jobs Snakemake would run. A process name
+like `HANDLE_PRESEQ_ERROR` in the preview doesn't mean the preview failed.
+If the preview fails, the GUI won't submit the run. If submission fails,
+you'll see an error popup.
 
-As in the original GUI, samplesheet input, custom reference browsing, local
-execution, and additional analysis/resource controls are not exposed in the
-form. Use `renee run` directly for those options.
+Once you've submitted the run, check `log/slurm_*.log` in your launch directory
+to follow its progress. Closing the GUI won't cancel SLURM jobs you already
+submitted. The **Documentation** button copies the Nextflow docs URL, and
+**Help** still copies the support email address. Cancel still exits with status
+69.
+
+Use `renee run` directly if you need to supply a samplesheet or custom reference,
+run locally, or set analysis and resource options that aren't in the form.
 
 ### Reference building (`build`)
 
-`build` supports `--output`, `--dry-run`, `--wait`, `--time`,
-`--sif-cache`, and `--tmp-dir`. `--mode local` is additionally supported.
-As with `run`, use the container engine's environment variable instead of
-`--singularity-cache`.
+When you build a reference, you can still use `--output`, `--dry-run`, `--wait`,
+`--time`, `--sif-cache`, and `--tmp-dir`. Use `--mode local` to run the driver
+in the foreground. As with `run`, set the container engine's environment
+variable instead of passing `--singularity-cache`.
 
 | Snakemake option         | Native Nextflow parameter | Notes                                                                                                                       |
 | ------------------------ | ------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -252,6 +245,8 @@ As with `run`, use the container engine's environment variable instead of
 | `--small-genome`         | Unchanged                 | Scale STAR's `genomeSAindexNbases` to `min(14, int(log2(genome size)/2 - 1))`. A reference build without this flag uses 14. |
 | `--shared-resources DIR` | Unchanged                 | In build mode, also enables shared database downloads to this directory. In analysis mode, reuses those databases.          |
 
+Here's how to build a reference and use it in a run:
+
 ```bash
 renee build --ref-fa references/genome.fa \
     --ref-gtf references/genes.gtf --ref-name hg38 --gtf-ver 47 \
@@ -261,11 +256,10 @@ renee run --input reads/*.R?.fastq.gz --output analysis \
     --genome reference-build/results/genome/hg38_47.config --mode slurm
 ```
 
-The equivalent native build invocation is `renee run --build` with the same
-parameters. Advanced `--genome-fasta`/`--genes-gtf` spelling remains supported.
-If both a native parameter and its legacy alias are given, the native value
-takes precedence. Built reference descriptions are now Nextflow `.config`
-files rather than Snakemake `.json` files.
+You can also use `renee run --build` with the same flags. If you give both
+`--genome-fasta` and `--ref-fa`, RENEE uses `--genome-fasta`. Likewise,
+`--genes-gtf` takes precedence over `--ref-gtf`. After the build finishes,
+look for a Nextflow `.config` file rather than a Snakemake `.json` file.
 
 To download databases without building a reference:
 
@@ -274,21 +268,21 @@ renee run --build-shared-resources-only --shared-resources shared-databases \
     --output database-build --mode slurm --wait
 ```
 
-The shared root contains `fastq_screen_db/`, `20180907_standard_kraken2/`,
-and `arriba_v2.5.0/database/`. Builds also write `shared_resources.config`
-under the published-results directory. Old shared resources can be reused
-when their layout matches; otherwise supply `--fastq-screen-conf`,
+Look for `fastq_screen_db/`, `20180907_standard_kraken2/`, and
+`arriba_v2.5.0/database/` in your shared resources directory. RENEE also writes
+`shared_resources.config` to the published-results directory. You can reuse
+old databases if the directory layout matches. If it doesn't, give RENEE the
+paths it needs with `--fastq-screen-conf`,
 `--fastq-screen-conf2`, `--fastq-screen-db-dir`, `--kraken2-db-dir`, and/or
 `--arriba-db-dir` explicitly.
 
-For custom FastQ Screen configs, write `DATABASE` prefixes relative to the
-Nextflow task directory, using the basename of `--fastq-screen-db-dir` as the
-first path component (for example, `fastq_screen_db/hg19/hg19`). The bundled
-configs expect that directory to be named `fastq_screen_db`. The pipeline
-defaults to the same bundled configs that shared-resource builds publish.
-The Biowulf and FRCE profiles set only the FastQ Screen database directory.
-If an older generated config still uses absolute paths, update its `DATABASE`
-prefixes before reusing it in a container.
+If you use your own FastQ Screen config, check its `DATABASE` lines before
+running it in a container. Use paths relative to the Nextflow task directory.
+Start each path with the name of the directory you passed to
+`--fastq-screen-db-dir`, for example `fastq_screen_db/hg19/hg19`. The bundled
+configs expect the directory to be named `fastq_screen_db`. RENEE uses those
+same configs by default and copies them when you build shared resources.
+The Biowulf and FRCE profiles set the database directory, not the config files.
 
 ### Container caching (`cache`)
 
@@ -298,38 +292,37 @@ renee cache
 renee run --input samplesheet.csv --output analysis
 ```
 
-Use `renee cache` to prepare container images before a run. RENEE reuses
-shared images when available and saves downloads to your cluster's default
-cache: `/data/$USER/nxf_singularity_cache` on Biowulf or
-`/scratch/cluster_scratch/$USER/nxf_singularity_cache` on FRCE. To use a
-different directory, set `--sif-cache DIR` and pass the same directory to
-`renee run`.
-Use `--dry-run` to list the images without downloading them.
+If you want to see which images RENEE needs, start with `renee cache --dry-run`.
+Leave off `--dry-run` to prepare the images before your analysis. RENEE uses
+shared images when it can. It saves any downloads to
+`/data/$USER/nxf_singularity_cache` on Biowulf or
+`/scratch/cluster_scratch/$USER/nxf_singularity_cache` on FRCE. If you want
+to cache images somewhere else, pass the same `--sif-cache DIR` to both
+`renee cache` and `renee run`.
 
 `cache` also accepts `--sif_cache` and `--dry_run`.
 
-The container engine's download cache is separate from Nextflow's cache of
-finished images. To change the engine's cache, export `SINGULARITY_CACHEDIR`
-for Singularity or `APPTAINER_CACHEDIR` for Apptainer before launching RENEE.
-Nextflow uses `NXF_SINGULARITY_CACHEDIR` for finished Singularity images only
-when `singularity.cacheDir` is unset. The Biowulf and FRCE profiles set
-`singularity.cacheDir`; use `--sif-cache DIR` to override the profile's image cache.
+If you need to change where the container engine puts downloads, export
+`SINGULARITY_CACHEDIR` for Singularity or `APPTAINER_CACHEDIR` for Apptainer
+before you launch RENEE. That's separate from where Nextflow keeps finished
+images. Nextflow only uses `NXF_SINGULARITY_CACHEDIR` for finished Singularity
+images if `singularity.cacheDir` isn't set. Biowulf and FRCE set it in their
+profiles, so use `--sif-cache DIR` to choose a different directory there.
 
 ## Input and sample identity
 
-Legacy FASTQ lists accept RENEE 2 naming conventions, including
-`sample.R1.fastq.gz`, `sample_R1_001.fastq.gz`, and `sample_1.fq.gz`.
-Expanded shell globs and quoted glob patterns both
-work. Single-end runs supply only R1 files. Duplicates, missing mates, and
-mixed single-/paired-end FASTQ lists are rejected before launch, matching the
-legacy list-input restrictions.
+You can give `--input` a list of FASTQs named the way you named them for RENEE 2:
+`sample.R1.fastq.gz`, `sample_R1_001.fastq.gz`, and `sample_1.fq.gz` all work.
+You can quote a glob pattern or let your shell expand it. For single-end
+data, give RENEE only the R1 files. As in RENEE 2, a FASTQ list can't contain
+duplicates, missing mates, or a mix of single- and paired-end samples.
 
-The launcher writes `log/launcher_samplesheet.csv` with absolute FASTQ paths.
-Each normalized legacy basename becomes `sample`, with an empty `replicate`.
-For example, `sample_R1_001.fastq.gz` becomes `sample_001`, as in RENEE 2.
-Explicit samplesheet rows with a replicate use
-the existing Nextflow identity `sample_replicate`. Use a samplesheet for explicit sample and replicate metadata,
-arbitrary FASTQ filenames, or mixed single-/paired-end experiments:
+RENEE turns the list into `log/launcher_samplesheet.csv`, with absolute FASTQ
+paths and a blank `replicate` column. For example, `sample_R1_001.fastq.gz`
+gets the sample name `sample_001`, just as it did in RENEE 2. Use a samplesheet
+if you want to set sample names and replicates yourself, use other FASTQ
+naming conventions, or mix single- and paired-end data. If you fill in
+`replicate`, Nextflow uses `sample_replicate` as the sample ID:
 
 ```csv
 sample,replicate,fastq_1,fastq_2
@@ -337,37 +330,38 @@ tumor,1,/path/to/tumor_R1.fastq.gz,/path/to/tumor_R2.fastq.gz
 control,1,/path/to/control.fastq.gz,
 ```
 
-CLI file/directory paths are resolved relative to the invocation directory
-before the launcher enters `--output`. Paths _inside_ a user-supplied CSV or
-params file retain Nextflow's semantics: use absolute paths for portability;
-relative FASTQ paths in a CSV are relative to the launch directory.
-Bundled samplesheets use `${projectDir}` placeholders.
+Paths you pass on the command line are relative to where you type the command.
+Paths _inside_ a samplesheet or parameter file follow Nextflow's rules. For
+example, a relative FASTQ path in a CSV starts from the launch directory, not
+from the CSV's directory. Use absolute paths to avoid surprises. The bundled
+samplesheets use `${projectDir}` placeholders.
 
-`--genome custom.json` imports the legacy `references.rnaseq` structure into
-`log/imported_genome.config`. The original file is not changed, reference paths
-must still be accessible, and container/tool-version compatibility is not
-guaranteed merely because the JSON can be imported. A generated Nextflow
-`--genome NAME.config` is shorthand for `-c NAME.config --genome NAME`.
+If all you have is a RENEE 2 reference JSON, pass `--genome custom.json`.
+RENEE reads `references.rnaseq` and writes `log/imported_genome.config` without
+changing your JSON. Make sure the reference paths still exist and that the
+files work with your tools and containers; importing the JSON doesn't check
+that. If you already have a Nextflow reference config, `--genome NAME.config`
+is shorthand for `-c NAME.config --genome NAME`.
 
 ## Output, profiles, and resuming
 
-- `--output analysis` selects the launch directory. Published results default to
-  `analysis/results/`; `--outputDir` controls this separately. For example,
-  `--output analysis --outputDir .` publishes directly under `analysis`.
-- The Nextflow `work/` directory, `.nextflow/` session database, trace files, and
-  output layout replace Snakemake's working state. Start a **new output
-  directory** when migrating; old Snakemake intermediates cannot be resumed.
-- Runs resume automatically using Nextflow `-resume`. Keep both the session
-  metadata and task work directories. `--forceall` disables resume.
-- `--mode local` controls where the driver runs. To run tasks locally as well,
-  do not select an executor profile such as `-profile slurm`. Container profiles
-  such as `-profile docker` or `-profile singularity` are independent.
-- Supported HPC profiles are added automatically. Generic SLURM clusters can
-  use `--mode slurm`; configure storage, containers, and scheduler settings for
-  the site. The launcher no longer loads Snakemake.
-- Local workflow failures, submission failures, and waited-for SLURM driver
-  failures return a nonzero launcher status. Without `--wait`, successful
-  submission is not confirmation that the workflow completed successfully.
+- If you run with `--output analysis`, look for your results in
+  `analysis/results/`. To write them directly into `analysis`, use
+  `--output analysis --outputDir .`.
+- If you need to restart, keep `work/` and `.nextflow/` and rerun your command.
+  RENEE passes `-resume` to Nextflow for you. To run every task again instead,
+  use `--forceall`. To see what ran, check the trace files.
+- `--mode local` runs the driver in the foreground. If you want the tasks to
+  run locally too, don't select an executor profile such as `-profile slurm`.
+  Container profiles like `-profile docker` and `-profile singularity` are
+  separate from the executor.
+- RENEE detects supported HPC profiles. On another SLURM cluster, use
+  `--mode slurm` and configure storage, containers, and scheduler settings
+  for that site. You don't need Snakemake.
+- With `--wait`, a failed SLURM driver returns a nonzero exit status, just as
+  a failed local run or submission does. Without `--wait`, a zero exit status
+  only tells you that the job was submitted. Check the driver log to find out
+  whether it finished.
 
 For all current pipeline parameters, see the
 [parameter reference](../user-guide/params.qmd) and `nextflow_schema.json`.
