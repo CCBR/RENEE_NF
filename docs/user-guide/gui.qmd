@@ -10,13 +10,14 @@ The RENEE pipeline can be run from either the command line interface (CLI) or
 the graphical user interface (GUI). The GUI offers a more interactive way to
 provide your inputs: you pick folders and a reference genome from a window
 instead of typing a command. This page describes how to run RENEE using the GUI
-(with screenshots). See [renee run](run.qmd) to read more about running the
+(with screenshots). See [renee run](../cli/run.qmd) to read more about running the
 RENEE pipeline from the command line.
 
 The GUI covers the most common case: a folder of FASTQ files, an output folder,
-and one of the [pre-built reference genomes](../resources.qmd#reference-genomes).
+and one of the
+[pre-built reference genomes](genomes.qmd#reference-genomes).
 For anything else (a samplesheet, your own reference genome, or extra analysis
-options), use [`renee run`](run.qmd).
+options), use [`renee run`](../cli/run.qmd).
 
 ## 2. Setting up RENEE
 
@@ -73,7 +74,7 @@ every `*.fastq.gz` file in that folder, and the files must be named
 `SAMPLE.R1.fastq.gz` (and `SAMPLE.R2.fastq.gz` for paired-end data). See
 [Preparing input files](preparing-files.qmd) for details. If your files are named
 differently (for example `sample_R1_001.fastq.gz`), use a samplesheet with
-[`renee run`](run.qmd) instead.
+[`renee run`](../cli/run.qmd) instead.
 
 ### 3.2 Launching RENEE GUI
 
@@ -109,7 +110,7 @@ or use the **Browse** button to choose the input and output directories.
 
 Next, from the drop down menu select the reference genome and annotation (for
 example, _hg38_36_ for human GENCODE release 36). See
-[Reference genomes](../resources.qmd#reference-genomes) for the full list.
+[Reference genomes](genomes.qmd#reference-genomes) for the full list.
 
 ![Selecting a reference genome](images/gui_genome.png)
 

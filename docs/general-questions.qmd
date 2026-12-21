@@ -41,14 +41,14 @@ reference genome so that they can be compared fairly.
 
 **A.** Use the same assembly as any other data you want to compare with, and
 usually the newest annotation available for it. See
-[Reference genomes](resources.qmd#reference-genomes).
+[Reference genomes](user-guide/genomes.qmd#reference-genomes).
 
 **Q. Does RENEE find differentially expressed genes?**
 
 **A.** No. RENEE stops at the counts table
 (`results/DEG_ALL/RSEM.genes.expected_count.all_samples.txt`) and quality-control
 reports. Use the counts table as the input for differential expression analysis,
-for example on [NIDAP](user-guide/run.qmd#analysis-options) or with an R package
+for example on [NIDAP](cli/run.qmd#analysis-options) or with an R package
 such as DESeq2, edgeR, or limma-voom. See [Expected output](user-guide/output.qmd).
 
 ## Contribute

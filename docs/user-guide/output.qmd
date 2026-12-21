@@ -282,13 +282,14 @@ cutadapt/
 
 ### 16. `NIDAP`
 
-Only created with [`--create_nidap_folder`](run.qmd#analysis-options). Contains
+Only created with
+[`--create_nidap_folder`](../cli/run.qmd#analysis-options). Contains
 copies of the files needed to continue the analysis on NIDAP: the RNA report,
 the MultiQC report, and the gene and isoform FPKM tables.
 
 ### 17. Reference build output
 
-When you [build a reference genome](build.qmd), `results/` instead contains
+When you [build a reference genome](../cli/build.qmd), `results/` instead contains
 `genome/` (the new reference files and the `.config` file to give to
 `renee run --genome`) and, with `--shared_resources`, the downloaded shared
 databases.

@@ -1,6 +1,7 @@
 ---
 title: "renee cache"
 aliases:
+  - /user-guide/cache.html
   - /RNA-seq/cache/index.html
 ---
 

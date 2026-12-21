@@ -20,12 +20,12 @@ If you are planning an experiment or are new to RNA-seq, start with the
 
 Here is a list of the available `renee` sub commands:
 
-- [**`init`**](init.qmd): prepare an output directory with RENEE's default
+- [**`init`**](../cli/init.qmd): prepare an output directory with RENEE's default
   configuration files (recommended, but optional)
-- [**`run`**](run.qmd): run the RNA-seq pipeline
-- [**`build`**](build.qmd): build reference files for a new genome or annotation
-- [**`cache`**](cache.qmd): cache software containers locally
-- [**`unlock`**](unlock.qmd): explains how to restart a stopped run
+- [**`run`**](../cli/run.qmd): run the RNA-seq pipeline
+- [**`build`**](../cli/build.qmd): build reference files for a new genome or annotation
+- [**`cache`**](../cli/cache.qmd): cache software containers locally
+- [**`unlock`**](../cli/unlock.qmd): explains how to restart a stopped run
 - [**`gui`**](gui.qmd): run the pipeline from a graphical interface
 - **`cite`**: print the citation for RENEE
 
@@ -116,7 +116,7 @@ example `git+https://github.com/CCBR/RENEE_NF@v3.0.0`.
 
 Outside of Biowulf and FRCE, there are no prebuilt references, so you will
 need to [build reference files](#building-reference-files) and
-[download the shared screening databases](build.qmd#shared-resources) once
+[download the shared screening databases](../cli/build.qmd#shared-resources) once
 before running your samples.
 
 ## 3. Building reference files {#building-reference-files}
@@ -124,7 +124,7 @@ before running your samples.
 A **reference** combines a genome sequence (FASTA) with a matching gene
 annotation (GTF) that tells RENEE where genes and transcripts are located.
 On Biowulf and FRCE, RENEE comes with many prebuilt references. Check
-[this list](../resources.qmd#reference-genomes) first, and only build your own if
+[this list](genomes.qmd#reference-genomes) first, and only build your own if
 your **genome + annotation combination** is not available. If you think your
 combination would benefit other RENEE users, please request it by
 [opening an issue on GitHub](https://github.com/CCBR/RENEE_NF/issues).
@@ -178,7 +178,7 @@ renee build --ref_fa GRCh38.primary_assembly.genome.fa \
 You will receive an email when the build job starts and ends. When it finishes,
 the new reference is described by
 `/data/$USER/hg38_36/results/genome/hg38_36.config`. Pass that file to
-`--genome` when you run RENEE. See [`renee build`](build.qmd) for all options.
+`--genome` when you run RENEE. See [`renee build`](../cli/build.qmd) for all options.
 
 ## 4. Running RENEE
 
@@ -193,7 +193,7 @@ location of its FASTQ files.
 Dry-run the pipeline before submitting it. A dry run checks your inputs and
 shows which steps will run, without running any analysis. For a new dataset,
 change the values passed to `--input` and `--output` (and maybe `--genome`).
-We recommend preparing the output directory with [`renee init`](init.qmd)
+We recommend preparing the output directory with [`renee init`](../cli/init.qmd)
 before the dry run so you can review or customize the configuration. If you skip
 this step, `renee run` initializes the directory automatically.
 

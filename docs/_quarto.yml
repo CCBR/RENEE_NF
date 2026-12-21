@@ -12,7 +12,7 @@ website:
   repo-actions: [edit, issue]
   page-navigation: true
   search:
-    location: sidebar
+    location: navbar
   navbar:
     right:
       - icon: github
@@ -25,27 +25,25 @@ website:
         text: Home
       - href: theory.qmd
         text: Theory
-      - section: Getting started
+      - section: User guide
         contents:
           - href: user-guide/getting-started.qmd
-          - href: user-guide/preparing-files.qmd
           - href: user-guide/test-data.qmd
-      - section: Command line
-        contents:
-          - href: user-guide/init.qmd
-          - href: user-guide/run.qmd
+          - href: user-guide/preparing-files.qmd
           - href: user-guide/params.qmd
-            text: parameters
-          - href: user-guide/build.qmd
-          - href: user-guide/cache.qmd
-          - href: user-guide/unlock.qmd
-      - href: user-guide/gui.qmd
-      - href: user-guide/output.qmd
-      - section: Resources
-        contents:
-          - href: resources.qmd
           - href: user-guide/genomes.qmd
-            text: Genome preset details
+            text: Reference genomes
+          - href: user-guide/output.qmd
+          - href: user-guide/gui.qmd
+      - section: CLI reference
+        contents:
+          - href: cli/index.qmd
+            text: Overview
+          - href: cli/init.qmd
+          - href: cli/run.qmd
+          - href: cli/build.qmd
+          - href: cli/cache.qmd
+          - href: cli/unlock.qmd
       - section: FAQ
         contents:
           - href: general-questions.qmd
@@ -53,12 +51,11 @@ website:
           - href: snakemake-backward-compatibility.qmd
       - section: About
         contents:
-          - href: cite.qmd
+          - href: citation.qmd
           - href: contributing.qmd
             text: How to contribute
           - href: contributors.qmd
-          - text: License
-            href: https://github.com/CCBR/RENEE_NF/blob/main/LICENSE
+          - href: license.qmd
           - href: changelog.qmd
   page-footer:
     left: |

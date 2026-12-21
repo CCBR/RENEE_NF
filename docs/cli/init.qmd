@@ -1,5 +1,6 @@
 ---
 title: "renee init"
+aliases: [/user-guide/init.html]
 ---
 
 We recommend using `renee init` to prepare a new output directory before

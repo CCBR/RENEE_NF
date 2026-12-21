@@ -1,6 +1,7 @@
 ---
 title: "renee run"
 aliases:
+  - /user-guide/run.html
   - /user-guide/run/index.html
   - /RNA-seq/run/index.html
 ---
@@ -63,7 +64,8 @@ reference you built with [`renee build`](build.qmd), and usually
 below.
 
 You can always use the `-h` option for information on a specific sub command.
-Every pipeline parameter is listed on the [pipeline parameters](params.qmd) page.
+Every pipeline parameter is listed on the
+[pipeline parameters](../user-guide/params.qmd) page.
 
 ### 2.1 Required arguments
 
@@ -77,7 +79,8 @@ argument will result in an error.
 > _type: file_
 >
 > The recommended input is a **samplesheet**: a CSV file listing each sample and
-> the full path to its FASTQ files. See [Preparing files](preparing-files.qmd)
+> the full path to its FASTQ files. See
+> [Preparing files](../user-guide/preparing-files.qmd)
 > for how to create one.
 >
 > For compatibility with RENEE 2, you can instead give one or more gzipped FASTQ
@@ -119,7 +122,7 @@ argument will result in an error.
 > non-model organisms or a new annotation release.
 >
 > **_Prebuilt option_**
-> See the [resources page](../resources.qmd#reference-genomes) for each prebuilt
+> See [Reference genomes](../user-guide/genomes.qmd#reference-genomes) for each prebuilt
 > option and which cluster it is available on.
 >
 > **_Custom option_**
@@ -372,7 +375,8 @@ Each of the following arguments is optional.
 > `-profile` selects a configuration profile, such as `singularity` or `docker`
 > on systems other than Biowulf and FRCE. `-c` adds a Nextflow configuration
 > file, for example site-specific cluster settings. `-params-file` reads pipeline
-> parameters from a YAML file (see [pipeline parameters](params.qmd)).
+> parameters from a YAML file (see
+> [pipeline parameters](../user-guide/params.qmd)).
 >
 > **_Example:_** `-profile singularity`
 
@@ -397,7 +401,7 @@ Each of the following arguments is optional.
 On Biowulf, getting started with the pipeline is fast and easy! The pipeline
 comes with prebuilt human and mouse reference genomes. In the example below, we
 use the prebuilt human reference genome. Replace `samplesheet.csv` with the path
-to your [samplesheet](preparing-files.qmd).
+to your [samplesheet](../user-guide/preparing-files.qmd).
 
 ```bash
 # Step 0.) Grab an interactive node (do not run on head node)
@@ -489,8 +493,10 @@ renee run --input samplesheet.csv \
 
 ## 4. After you submit
 
-- **Check progress:** see [Troubleshooting](troubleshooting.qmd#job-status).
-- **Find your results:** see [Expected output](output.qmd). Results are in
+- **Check progress:** see
+  [Troubleshooting](../user-guide/troubleshooting.qmd#job-status).
+- **Find your results:** see
+  [Expected output](../user-guide/output.qmd). Results are in
   `results/` inside your `--output` directory.
 - **Something failed?** Fix the problem and run the **same command** again. RENEE
   resumes from where it stopped; see [Unlock and resume](unlock.qmd).

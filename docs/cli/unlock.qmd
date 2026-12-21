@@ -1,6 +1,7 @@
 ---
 title: "renee unlock"
 aliases:
+  - /user-guide/unlock.html
   - /RNA-seq/unlock/index.html
 ---
 
@@ -60,10 +61,10 @@ options are shown in square brackets.
 
 1. **Make sure the previous run is no longer running.** Do NOT start a second
    run in the same output directory while the first is still running. See
-   [how to check the status of your run](troubleshooting.qmd#job-status), and
-   [how to cancel it](troubleshooting.qmd#cancel) if needed.
+   [how to check the status of your run](../user-guide/troubleshooting.qmd#job-status), and
+   [how to cancel it](../user-guide/troubleshooting.qmd#cancel) if needed.
 2. **Find and fix the cause** of the failure. See
-   [Troubleshooting](troubleshooting.qmd#job-errors).
+   [Troubleshooting](../user-guide/troubleshooting.qmd#job-errors).
 3. **Run the same command again**, with the same `--output`:
 
    ```bash

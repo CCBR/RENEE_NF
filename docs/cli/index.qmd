@@ -1,0 +1,17 @@
+---
+title: CLI reference
+---
+
+RENEE's command-line interface provides commands to initialize a run directory,
+run the pipeline, build references, cache containers, and resume stopped runs.
+Choose a command for its usage, options, and examples:
+
+- [`renee init`](init.qmd)
+- [`renee run`](run.qmd)
+- [`renee build`](build.qmd)
+- [`renee cache`](cache.qmd)
+- [`renee unlock`](unlock.qmd)
+
+For pipeline parameters, see the
+[User Guide parameter reference](../user-guide/params.qmd). For the recommended
+first-run workflow, see [Getting started](../user-guide/getting-started.qmd).

@@ -1,0 +1,21 @@
+---
+title: Citation
+aliases: [/cite.html]
+---
+
+If you use RENEE in a publication, run `renee cite` to print the citation for
+your installed version. You can also find the citation metadata in
+[`CITATION.cff`](https://github.com/CCBR/RENEE_NF/blob/main/CITATION.cff).
+
+## Acknowledge Biowulf {#biowulf}
+
+If you ran RENEE on NIH's Biowulf cluster, please acknowledge its use:
+
+> This work utilized the computational resources of the NIH HPC Biowulf cluster.
+> (http://hpc.nih.gov)
+
+## RENEE contributors
+
+RENEE is maintained by the
+[CCR Collaborative Bioinformatics Resource](https://bioinformatics.ccr.cancer.gov/ccbr/).
+See the [contributors](contributors.qmd).
