@@ -1,5 +1,6 @@
 ## RENEE development version
 
+- Use hyphenated pipeline flags such as `--small-rna` on the command line and camelCase keys such as `smallRna` in parameter files; reject retired snake_case spellings. (#131, @kelly-sovacool)
 - Fix `CollectRnaSeqMetrics` failures when a STAR BAM contains contigs absent from the configured FASTA, as with `mm10_M25`. (#127, @kelly-sovacool)
 - Accept legacy hyphenated flags in `renee run` and `renee build`. (#125, @kelly-sovacool)
 - Accept RENEE 2 FASTQ naming conventions in `--input`, including lane-suffixed Illumina names. (#125, @kelly-sovacool)
