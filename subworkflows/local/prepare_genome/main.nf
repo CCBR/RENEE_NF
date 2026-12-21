@@ -3,6 +3,7 @@ include { RENAME_DELIM_CONTIGS } from "../../../modules/local/rename_delim_conti
 include { WRITE_GENOME_CONFIG  } from "../../../modules/local/write_genome_config/main.nf"
 
 include { STAR_GENOMEGENERATE } from "../../../modules/nf-core/star/genomegenerate/main.nf"
+include { GUNZIP as GUNZIP_FASTA; GUNZIP as GUNZIP_GTF } from "../../../modules/nf-core/gunzip/main.nf"
 
 // Custom-genome-build helpers -- port of RENEE (classic) workflow/rules/build.smk's
 // remaining rules, so a custom `--build` produces the same reference files a
@@ -29,15 +30,33 @@ workflow PREPARE_GENOME {
 
         ch_genome_conf = Channel.empty()
 
-        if (!params.genome_fasta && params.genome && params.genomes && params.genomes[ params.genome ]) {
+        def genome_config = !params.genome_fasta && params.genome && params.genomes ? params.genomes[params.genome] : null
+        if (!genome_config && !(params.genome_fasta && params.genes_gtf)) {
+            error """
+            Either specify a genome in `conf/genomes.conf`,
+            or specify both `--genome_fasta` and `--genes_gtf`
+            to build a custom STAR reference for bulk RNA-seq.
+            """
+        }
 
-            def g = params.genomes[ params.genome ]
+        def ref_meta = [id: genome_config ? params.genome : 'reference']
+        def fasta_path = file(genome_config ? genome_config.fasta : params.genome_fasta, checkIfExists: true)
+        def gtf_path = file(genome_config ? (params.star_gtf ?: genome_config.genes_gtf) : params.genes_gtf, checkIfExists: true)
+        def fasta_file = Channel.value(tuple(ref_meta, fasta_path))
+        def gtf_file = Channel.value(tuple(ref_meta, gtf_path))
+        if (fasta_path.extension == 'gz') {
+            fasta_file = GUNZIP_FASTA(fasta_file).gunzip.first()
+        }
+        if (gtf_path.extension == 'gz') {
+            gtf_file = GUNZIP_GTF(gtf_file).gunzip.first()
+        }
 
-            ch_fasta     = Channel.value( [[id: params.genome], file( g.fasta, checkIfExists: true )] )
-            ch_genes_gtf = Channel.value( [[id: params.genome], file( (params.star_gtf ?: g.genes_gtf), checkIfExists: true )] )
-            ch_gene_info = Channel.value( file( g.gene_info, checkIfExists: true ) )
+        if (genome_config) {
+            ch_fasta     = fasta_file
+            ch_genes_gtf = gtf_file
+            ch_gene_info = Channel.value( file( genome_config.gene_info, checkIfExists: true ) )
 
-            def star_index_path = params.star_index ?: g.star_index
+            def star_index_path = params.star_index ?: genome_config.star_index
             if (star_index_path) {
                 ch_star_index = Channel.value( [[id: params.genome],file( star_index_path, checkIfExists: true )] )
             } else {
@@ -47,33 +66,27 @@ workflow PREPARE_GENOME {
                 ).index
             }
 
-            // Utils.optionalPathParam(g, key) will create a value channel with a value from the dict g using the key
-            // or an empty channel when no key present
-            ch_organism          = Channel.value( g.organism )
-            ch_annotate          = Utils.optionalPathParam( g, 'annotate' )
-            ch_annotate_isoforms = Utils.optionalPathParam( g, 'annotate_isoforms' )
-            ch_refflat           = Utils.optionalPathParam( g, 'refflat' )
-            ch_bed_ref           = Utils.optionalPathParam( g, 'bed_ref' )
-            ch_qualimap_info     = Utils.optionalPathParam( g, 'qualimap_info' )
-            ch_karyobeds         = Utils.optionalPathParam( g, 'karyobeds' )
-            ch_karyoploter       = Utils.optionalPathParam( g, 'karyoploter' )
-            ch_rsem_ref          = Channel.value( g.rsem_ref )
-            ch_rrna_list         = Utils.optionalPathParam( g, 'rrna_list' )
-            ch_tin_ref           = Utils.optionalPathParam( g, 'tin_ref' )
+            ch_organism          = Channel.value( genome_config.organism )
+            ch_annotate          = Utils.optionalPathParam( genome_config, 'annotate' )
+            ch_annotate_isoforms = Utils.optionalPathParam( genome_config, 'annotate_isoforms' )
+            ch_refflat           = Utils.optionalPathParam( genome_config, 'refflat' )
+            ch_bed_ref           = Utils.optionalPathParam( genome_config, 'bed_ref' )
+            ch_qualimap_info     = Utils.optionalPathParam( genome_config, 'qualimap_info' )
+            ch_karyobeds         = Utils.optionalPathParam( genome_config, 'karyobeds' )
+            ch_karyoploter       = Utils.optionalPathParam( genome_config, 'karyoploter' )
+            ch_rsem_ref          = Channel.value( genome_config.rsem_ref )
+            ch_rrna_list         = Utils.optionalPathParam( genome_config, 'rrna_list' )
+            ch_tin_ref           = Utils.optionalPathParam( genome_config, 'tin_ref' )
 
             // arriba vars
-            ch_fusion_blacklist  = Utils.optionalPathParam( g, 'fusion_blacklist' )
-            ch_fusion_cytoband   = Utils.optionalPathParam( g, 'fusion_cytoband' )
-            ch_fusion_protdomain = Utils.optionalPathParam( g, 'fusion_protdomain' )
+            ch_fusion_blacklist  = Utils.optionalPathParam( genome_config, 'fusion_blacklist' )
+            ch_fusion_cytoband   = Utils.optionalPathParam( genome_config, 'fusion_cytoband' )
+            ch_fusion_protdomain = Utils.optionalPathParam( genome_config, 'fusion_protdomain' )
 
             // fusion channel will often be empty, but will terminate the process if not a value channel
-            ch_fusion_known_fusions = g.fusion_known_fusions ? Channel.value( file( g.fusion_known_fusions, checkIfExists: true ) ) : Channel.value([])
+            ch_fusion_known_fusions = genome_config.fusion_known_fusions ? Channel.value( file( genome_config.fusion_known_fusions, checkIfExists: true ) ) : Channel.value([])
 
-        } else if (params.genome_fasta && params.genes_gtf) {
-            // If no genome config is provided, fall back to user-specified FASTA and GTF files.
-            fasta_file = Channel.value( [[id: 'reference'], file( params.genome_fasta, checkIfExists: true )] )
-            gtf_file   = Channel.value( [[id: 'reference'], file( params.genes_gtf, checkIfExists: true )] )
-
+        } else {
             if (params.rename_contigs) {
 
                 contig_map = file( params.rename_contigs, checkIfExists: true )
@@ -224,13 +237,6 @@ workflow PREPARE_GENOME {
                 WRITE_GENOME_CONFIG.out.files
             )
 
-        } else {
-
-            error """
-            Either specify a genome in `conf/genomes.conf`,
-            or specify both `--genome_fasta` and `--genes_gtf`
-            to build a custom STAR reference for bulk RNA-seq.
-            """
         }
 
 

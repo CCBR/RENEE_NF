@@ -9,6 +9,7 @@
 - Honor the Kraken2 database specified by `--shared_resources` before the site's default. (#125, @kelly-sovacool)
 - Remove `--singularity-cache` from `renee run` and `renee build`; use `SINGULARITY_CACHEDIR` or `APPTAINER_CACHEDIR` instead. (#125, @kelly-sovacool)
 - Fix `--star_2_pass_basic` mode to run STAR with `--alignEndsProtrude 10 ConcordantPair` and `--peOverlapNbasesMin 10`, matching the `star_basic` rule in RENEE v2.7.7. (#124, @kelly-sovacool)
+- Accept gzip-compressed reference FASTA and GTF files for STAR indexing and custom reference builds. (#129, @kelly-sovacool)
 - Fix fastq_screen configuration files to set database indexes as relative paths inside containers. (#113, @kelly-sovacool)
 - Use bundled FastQ Screen configs by default, with HPC profiles providing only the database directory. (#114, @kelly-sovacool)
 - Make `renee cache` use the detected HPC profile instead of assuming Biowulf. (#112, @kelly-sovacool)
@@ -17,6 +18,7 @@
 - Add a standalone `apptainer` profile that can pull uncached images on Nextflow 25.10.0 and forwards proxy and SLURM environment variables into containers. (#112, @kelly-sovacool)
 - Preserve explicit `singularity` selection on Biowulf and reuse the shared CCBR image library with either container engine. (#112, @kelly-sovacool)
 - Forward the configured proxy, SLURM, and other listed environment variables into containers when using the `singularity` profile. (#112, @kelly-sovacool)
+- Use the configured RSEM reference even when multiple indexes share a directory. (#128, @kelly-sovacool)
 
 ## RENEE 3.0.0-alpha.1
 

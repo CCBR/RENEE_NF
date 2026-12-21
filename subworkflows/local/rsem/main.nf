@@ -11,10 +11,10 @@ workflow RSEM {
 
     main:
 
-        // Derive the RSEM index directory (parent of the ref prefix)
-        // e.g. "/path/to/rsemref/hg38_36" → stage "/path/to/rsemref/"
+        // Stage the index directory but keep the exact prefix selected by the genome config.
         ch_rsem_index = ch_rsem_ref.map { rsem_ref ->
-            file(rsem_ref).parent
+            def grp = file("${rsem_ref}.grp", checkIfExists: true)
+            tuple(grp.baseName, grp.parent)
         }
 
         // Pair transcript BAM with strand_info (by meta); fall back to null if empty
