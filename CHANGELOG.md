@@ -1,6 +1,6 @@
 ## RENEE development version
 
-- Open the legacy Snakemake documentation when selecting RENEE 2.5, 2.6, or 2.7 in the docs version menu. (#132, @kelly-sovacool)
+- Open the legacy Snakemake documentation when selecting RENEE 2.5, 2.6, or 2.7 in the docs version menu. (#130, @kelly-sovacool)
 - Fix `CollectRnaSeqMetrics` failures when a STAR BAM contains contigs absent from the configured FASTA, as with `mm10_M25`. (#127, @kelly-sovacool)
 - Accept legacy hyphenated flags in `renee run` and `renee build`. (#125, @kelly-sovacool)
 - Accept RENEE 2 FASTQ naming conventions in `--input`, including lane-suffixed Illumina names. (#125, @kelly-sovacool)
