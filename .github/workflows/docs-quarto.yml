@@ -77,10 +77,35 @@ jobs:
           activate-environment: docs
       # deploy-version sets up its own Python, so point Quarto at the pixi environment.
       - run: echo "QUARTO_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
-      - uses: CCBR/quarto-version-selector/.github/actions/deploy-version@v1.0.0
+      - name: Render Quarto and resolve the version
+        id: docs
+        uses: CCBR/quarto-version-selector/.github/actions/deploy-version@v1.0.0
         env:
           GH_TOKEN: ${{ github.token }} # contributors page queries the GitHub API
         with:
           github-token: ${{ github.token }}
           version-selector-version: v1.0.0
           path: docs
+          # Publish the rendered site and legacy versions together below.
+          dry-run: "true"
+      - name: Publish docs and legacy redirects
+        shell: bash
+        env:
+          DOCS_VERSION: ${{ steps.docs.outputs.version }}
+          DOCS_ALIAS: ${{ steps.docs.outputs.alias }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(--version "$DOCS_VERSION" --site-dir docs/_site)
+          if [[ -n "$DOCS_ALIAS" ]]; then
+            args+=(--alias "$DOCS_ALIAS")
+          fi
+          if [[ "$DOCS_ALIAS" == latest ]]; then
+            args+=(--set-default latest)
+          fi
+          quarto-version-selector deploy "${args[@]}"
+          for version in 2.5 2.6 2.7; do
+            quarto-version-selector deploy --version "$version" --title "$version (legacy)" \
+              --site-dir "docs/_legacy/$version"
+          done
+          git push origin gh-pages
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
