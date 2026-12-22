@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.11.9">
+<meta name="generator" content="quarto-1.11.10">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -44,9 +44,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-0f2d48003d4795890a244ce7500b71cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-57848762e20a3451db10beb870f05df8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2c229b35ee45d20854aa10b86a2471d0.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
@@ -537,28 +537,31 @@ ul.task-list li input[type="checkbox"] {
 <section id="renee-development-version" class="level2">
 <h2 class="anchored" data-anchor-id="renee-development-version">RENEE development version</h2>
 <ul>
-<li>Open the legacy Snakemake documentation when selecting RENEE 2 in the docs version menu. (#130, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Fix <code>CollectRnaSeqMetrics</code> failures when a STAR BAM contains contigs absent from the configured FASTA, as with <code>mm10_M25</code>. (#127, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Accept legacy hyphenated flags in <code>renee run</code> and <code>renee build</code>. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Accept RENEE 2 FASTQ naming conventions in <code>--input</code>, including lane-suffixed Illumina names. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Selecting RENEE 2 in the docs version menu now opens the legacy Snakemake documentation. (#130, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Fix <code>CollectRnaSeqMetrics</code> failures when a STAR BAM contains contigs missing from the configured FASTA, as with <code>mm10_M25</code>. (#127, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li><code>renee run</code> and <code>renee build</code> now accept the legacy hyphenated flags. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li><code>--input</code> accepts RENEE 2 FASTQ names, including Illumina names with lane suffixes. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Default to 2 local CPUs and a SLURM queue limit of 100 jobs. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Add a Biowulf <code>student</code> profile and remove <code>--partition</code>; use <code>-profile student</code> to run on the student partition. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Make <code>--small_genome</code> scale STAR index sizing during reference builds. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Honor the Kraken2 database specified by <code>--shared_resources</code> before the site’s default. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Remove <code>--singularity-cache</code> from <code>renee run</code> and <code>renee build</code>; use <code>SINGULARITY_CACHEDIR</code> or <code>APPTAINER_CACHEDIR</code> instead. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Fix <code>--star_2_pass_basic</code> mode to run STAR with <code>--alignEndsProtrude 10 ConcordantPair</code> and <code>--peOverlapNbasesMin 10</code>, matching the <code>star_basic</code> rule in RENEE v2.7.7. (#124, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Accept gzip-compressed reference FASTA and GTF files for STAR indexing and custom reference builds. (#129, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Fix fastq_screen configuration files to set database indexes as relative paths inside containers. (#113, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Use bundled FastQ Screen configs by default, with HPC profiles providing only the database directory. (#114, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Make <code>renee cache</code> use the detected HPC profile instead of assuming Biowulf. (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Make <code>--sif-cache</code> optional for <code>renee cache</code>, defaulting to the cluster’s per-user image cache. (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Download FRCE images to <code>/scratch/cluster_scratch/$USER/nxf_singularity_cache</code> and reuse the shared CCBR image library. (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Add a standalone <code>apptainer</code> profile that can pull uncached images on Nextflow 25.10.0 and forwards proxy and SLURM environment variables into containers. (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Preserve explicit <code>singularity</code> selection on Biowulf and reuse the shared CCBR image library with either container engine. (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Forward the configured proxy, SLURM, and other listed environment variables into containers when using the <code>singularity</code> profile. (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Replace <code>--partition</code> with a Biowulf <code>student</code> profile. Use <code>-profile student</code> to run on the student partition. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li><code>--small_genome</code> now adjusts STAR index sizing when building references. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>The Kraken2 database set in <code>--shared_resources</code> now takes priority over the site default. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Remove <code>--singularity-cache</code> from <code>renee run</code> and <code>renee build</code>. Set <code>SINGULARITY_CACHEDIR</code> or <code>APPTAINER_CACHEDIR</code> instead. (#125, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Fix <code>--star_2_pass_basic</code> so STAR runs with <code>--alignEndsProtrude 10 ConcordantPair</code> and <code>--peOverlapNbasesMin 10</code>, matching the <code>star_basic</code> rule in RENEE v2.7.7. (#124, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Reference FASTA and GTF files can now be gzip-compressed for STAR indexing and custom reference builds. (#129, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Fix fastq_screen config files so database index paths are relative inside containers. (#113, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>FastQ Screen uses the bundled config files by default, so HPC profiles only need to provide the database directory. (#114, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Improve container support on HPC clusters: (#112, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)
+<ul>
+<li><code>renee cache</code> uses the detected HPC profile instead of assuming Biowulf.</li>
+<li><code>--sif-cache</code> is now optional for <code>renee cache</code> and defaults to the cluster’s per-user image cache.</li>
+<li>On FRCE, images download to <code>/scratch/cluster_scratch/$USER/nxf_singularity_cache</code> and the shared CCBR image library is reused.</li>
+<li>Add a standalone <code>apptainer</code> profile that can pull uncached images on Nextflow 25.10.0. It forwards proxy and SLURM environment variables into containers.</li>
+<li>On Biowulf, an explicit <code>singularity</code> selection is no longer overridden, and either container engine reuses the shared CCBR image library.</li>
+<li>The <code>singularity</code> profile forwards the configured proxy, SLURM, and other listed environment variables into containers.</li>
+</ul></li>
 <li>Port the legacy RENEE user guide to the Quarto site and expand the Snakemake-to-Nextflow migration guide. (#122, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Reject unrecognized pipeline parameters so legacy spellings like <code>--small-rna</code> cannot run with unintended settings. (#122, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
-<li>Use the configured RSEM reference even when multiple indexes share a directory. (#128, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Reject unrecognized pipeline parameters, so a legacy spelling like <code>--small-rna</code> can no longer run with unintended settings. (#122, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Use the configured RSEM reference even when several indexes share a directory. (#128, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 </ul>
 </section>
 <section id="renee-3.0.0-alpha.1" class="level2">
