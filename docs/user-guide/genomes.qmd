@@ -114,17 +114,17 @@ Load RENEE as described in [Getting started](getting-started.qmd). Preview the
 build locally, then submit the full build:
 
 ```bash
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
+renee build --ref-fa GRCh38.primary_assembly.genome.fa \
+    --ref-name hg38 \
+    --ref-gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf-ver 36 \
     --output /data/$USER/hg38_36 \
     --mode local -preview
 
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
+renee build --ref-fa GRCh38.primary_assembly.genome.fa \
+    --ref-name hg38 \
+    --ref-gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf-ver 36 \
     --output /data/$USER/hg38_36 \
     --mode slurm
 ```

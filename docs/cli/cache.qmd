@@ -50,7 +50,7 @@ systems, the cache command falls back to the Singularity profile.
 >
 > _type: path_
 >
-> If you set a custom directory, pass the same path as `--sif_cache` to
+> If you set a custom directory, pass the same path as `--sif-cache` to
 > `renee run` or `renee build`. `renee cache` also accepts `--sif_cache`
 > as an alternate spelling.
 >
@@ -98,7 +98,7 @@ renee cache --sif-cache /data/$USER/cache
 renee run --input samplesheet.csv \
     --output /data/$USER/RENEE_hg38 \
     --genome hg38_36 \
-    --sif_cache /data/$USER/cache \
+    --sif-cache /data/$USER/cache \
     --mode slurm
 ```
 
@@ -109,7 +109,7 @@ example `-profile singularity`, to `renee run`.
 ## Coming from RENEE 2?
 
 RENEE 3 uses different container file names, so a cache made by RENEE 2 is not
-reused. Create a new cache with RENEE 3. The `--sif_cache` folder (shareable,
+reused. Create a new cache with RENEE 3. The `--sif-cache` folder (shareable,
 ready-made images) is different from `--singularity-cache` (your private
 download cache).
 :::

@@ -33,8 +33,7 @@ Here is a list of the available `renee` sub commands:
 ## Used RENEE before version 3?
 
 RENEE 3 runs on Nextflow instead of Snakemake. The `renee` command is the same,
-but pipeline options now use underscores instead of hyphens (for example,
-`--star_2_pass_basic` instead of `--star-2-pass-basic`) and you will find logs
+and matching pipeline flags such as `--star-2-pass-basic` still work. You will find logs
 and results in different places. See
 [Migrating from RENEE 2](../help/migrating-from-renee-2.qmd) for a
 side-by-side comparison.
@@ -179,7 +178,7 @@ the QC reports.
 ### Set pipeline parameters
 
 Add pipeline parameters to `renee run` to customize the analysis. For example,
-add `--create_nidap_folder` to collect files for a portable NIDAP directory.
+add `--create-nidap-folder` to collect files for a portable NIDAP directory.
 
 To reuse analysis settings, [save them in a YAML file](params.qmd#save-choices-in-a-yaml-file)
 and load it with `-params-file params.yml`. See the

@@ -29,11 +29,11 @@ process WRITE_SHARED_RESOURCES_CONFIG {
 
     {
         echo 'params {'
-        echo '    kraken2_db_dir     = "${shared_resources_dir}/${kraken_db_dir.name}"'
-        echo '    fastq_screen_db_dir = "${shared_resources_dir}/fastq_screen_db"'
-        echo '    fastq_screen_conf  = "${shared_resources_dir}/fastq_screen_db/fastq_screen_p1.conf"'
-        echo '    fastq_screen_conf2 = "${shared_resources_dir}/fastq_screen_db/fastq_screen_p2.conf"'
-        echo '    arriba_db_dir      = "${arriba_db_dir}"'
+        echo '    kraken2DbDir     = "${shared_resources_dir}/${kraken_db_dir.name}"'
+        echo '    fastqScreenDbDir = "${shared_resources_dir}/fastq_screen_db"'
+        echo '    fastqScreenConf  = "${shared_resources_dir}/fastq_screen_db/fastq_screen_p1.conf"'
+        echo '    fastqScreenConf2 = "${shared_resources_dir}/fastq_screen_db/fastq_screen_p2.conf"'
+        echo '    arribaDbDir      = "${arriba_db_dir}"'
         echo '}'
     } > shared_resources.config
     """

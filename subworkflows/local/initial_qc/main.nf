@@ -36,8 +36,8 @@ workflow INITIAL_QC {
         // default to using db link than shared resources if both are provided
         // FastQ Screen steps
         def default_fqscreen_db_dir = file("${Utils.sharedResourcesDir(params)}/fastq_screen_db")
-        if (params.fastq_screen_db_dir) {
-            ch_fqscreen_db_dir = Channel.value(file(params.fastq_screen_db_dir))
+        if (params.fastqScreenDbDir) {
+            ch_fqscreen_db_dir = Channel.value(file(params.fastqScreenDbDir))
         } else if (default_fqscreen_db_dir.exists()) {
             ch_fqscreen_db_dir = Channel.value(default_fqscreen_db_dir)
         } else  {
@@ -47,8 +47,8 @@ workflow INITIAL_QC {
 
         def shared_conf1 = file("${Utils.sharedResourcesDir(params)}/fastq_screen_db/fastq_screen_p1.conf")
         def shared_conf2 = file("${Utils.sharedResourcesDir(params)}/fastq_screen_db/fastq_screen_p2.conf")
-        def fqscreen_conf1 = params.fastq_screen_conf ?: (shared_conf1.exists() ? shared_conf1 : null)
-        def fqscreen_conf2 = params.fastq_screen_conf2 ?: (shared_conf2.exists() ? shared_conf2 : null)
+        def fqscreen_conf1 = params.fastqScreenConf ?: (shared_conf1.exists() ? shared_conf1 : null)
+        def fqscreen_conf2 = params.fastqScreenConf2 ?: (shared_conf2.exists() ? shared_conf2 : null)
         if (fqscreen_conf1) {
             FASTQ_SCREEN_1(CUTADAPT.out.reads, file(fqscreen_conf1), ch_fqscreen_db_dir)
             ch_fqscreen_1_txt = FASTQ_SCREEN_1.out.txt
@@ -65,8 +65,8 @@ workflow INITIAL_QC {
         // Kraken2 taxonomic classification step
 
         def default_kraken2_db_dir = file("${Utils.sharedResourcesDir(params)}/20180907_standard_kraken2")
-        if (params.kraken2_db_dir || params.shared_resources || params.site_kraken2_db_dir) {
-            def kraken2_db_dir = params.kraken2_db_dir ?: (params.shared_resources ? default_kraken2_db_dir : params.site_kraken2_db_dir)
+        if (params.kraken2DbDir || params.sharedResources || params.siteKraken2DbDir) {
+            def kraken2_db_dir = params.kraken2DbDir ?: (params.sharedResources ? default_kraken2_db_dir : params.siteKraken2DbDir)
             ch_kraken2_db_dir = Channel.value(file(kraken2_db_dir, checkIfExists: true))
         } else if (default_kraken2_db_dir.exists()) {
             ch_kraken2_db_dir = Channel.value(default_kraken2_db_dir)

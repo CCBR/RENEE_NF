@@ -13,24 +13,8 @@ import click
 from ccbr_tools.pipeline.util import rename
 
 
-LEGACY_PIPELINE_OPTIONS = {
-    "--star-2-pass-basic",
-    "--small-rna",
-    "--shared-resources",
-    "--sif-cache",
-    "--create-nidap-folder",
-    "--tmp-dir",
-    "--max-jobs",
-    "--ref-fa",
-    "--ref-gtf",
-    "--ref-name",
-    "--gtf-ver",
-    "--small-genome",
-}
-
-
 def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
-    """Translate legacy flags and FASTQ lists; resolve paths before changing directory."""
+    """Translate legacy inputs and resolve paths before changing directory."""
     schema = json.loads((base / "nextflow_schema.json").read_text())
     path_options = {"-c", "-config", "-params-file", "-work-dir", "-w"}
     for group in schema["$defs"].values():
@@ -44,6 +28,12 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
     while index < len(args):
         token = args[index]
         option, equals, value = token.partition("=")
+        # Match the schema spelling for path lookup; Nextflow parses the flag itself.
+        schema_option = (
+            "--" + re.sub(r"-([a-z0-9])", lambda match: match[1].upper(), option[2:])
+            if option.startswith("--")
+            else option
+        )
         if option in {"--singularity-cache", "--singularity_cache"}:
             raise click.UsageError(
                 f"{option} has been removed. Set SINGULARITY_CACHEDIR or "
@@ -54,9 +44,6 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
                 "--partition has been removed. Use the Nextflow profile instead, "
                 "e.g. -profile student for the Biowulf student partition."
             )
-        if option in LEGACY_PIPELINE_OPTIONS:
-            option = "--" + option[2:].replace("-", "_")
-            token = f"{option}{equals}{value}"
         if option == "--input":
             inputs = [value] if equals else []
             index += 1
@@ -100,7 +87,7 @@ def prepare_args(args: tuple[str, ...], output: Path, base: Path) -> list[str]:
             else:
                 result.extend(["--genome", value])
             index += 1
-        elif option in path_options:
+        elif schema_option in path_options:
             if not equals:
                 index += 1
                 if index == len(args) or args[index].startswith("-"):
@@ -263,7 +250,7 @@ def cache_images(base: Path, destination: Path | None, dry_run: bool) -> None:
         "json",
     ]
     if destination:
-        command.append(f"--sif_cache={destination}")
+        command.append(f"--sif-cache={destination}")
     if not dry_run:
         command.append("-concretize")
     try:

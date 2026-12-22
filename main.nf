@@ -43,37 +43,47 @@ workflow LOG {
 
 workflow {
     main:
+        // nf-schema skips null-valued keys, so check retired spellings before validation.
+        def retired = params.keySet().findAll { it.contains('_') }.collectEntries { old ->
+            def current = old.replaceAll(/_([a-z0-9])/) { match, letter -> letter.toUpperCase() }
+            current != old && params.containsKey(current) ? [(old): current] : [:]
+        }
+        if (retired) {
+            def replacements = retired.collect { old, current -> "${old} -> ${current}" }.join(', ')
+            error "Retired pipeline parameter spelling: ${replacements}. Use the camelCase names in parameter files or as Nextflow flags."
+        }
+
         LOG()
         validateParameters()
 
-        if (params.build && params.build_shared_resources_only) {
-            error "Parameters --build and --build_shared_resources_only are mutually exclusive."
+        if (params.build && params.buildSharedResourcesOnly) {
+            error "Parameters --build and --build-shared-resources-only are mutually exclusive."
         }
 
-        if (params.small_rna && params.star_2_pass_basic) {
-            error "Parameters --small_rna and --star_2_pass_basic are mutually exclusive."
+        if (params.smallRna && params.star2PassBasic) {
+            error "Parameters --small-rna and --star-2-pass-basic are mutually exclusive."
         }
 
-        analysis_mode = !params.build && !params.build_shared_resources_only
+        analysis_mode = !params.build && !params.buildSharedResourcesOnly
 
         // Download shared databases in either full build mode or resources-only mode.
         // download_shared_resources is the on/off switch. Utils.sharedResourcesDir
-        // selects --shared_resources or <outputDir>/shared_resources, reused by INITIAL_QC.
-        if (params.build_shared_resources_only || (params.build && params.download_shared_resources)) {
+        // selects --shared-resources or <outputDir>/shared_resources, reused by INITIAL_QC.
+        if (params.buildSharedResourcesOnly || (params.build && params.downloadSharedResources)) {
             log.info "Shared resources build enabled. Downloading FastQ Screen and Kraken2 databases."
             DOWNLOAD_DATABASES()
         }
 
         // Directory to search for auto-detected Arriba fusion-calling reference
-        // files during a custom genome build. An explicit --arriba_db_dir always
+        // files during a custom genome build. An explicit --arriba-db-dir always
         // wins (e.g. a directory populated by a prior separate run); otherwise,
         // when this same invocation also downloads shared resources, defer until
         // ARRIBA_DOWNLOAD actually finishes -- .collect() only emits once its
         // source channel closes -- rather than letting PREPARE_GENOME's file-glob
         // lookup run before the download has happened.
-        if (params.arriba_db_dir) {
-            ch_arriba_db_dir = Channel.value(params.arriba_db_dir)
-        } else if (params.build_shared_resources_only || (params.build && params.download_shared_resources)) {
+        if (params.arribaDbDir) {
+            ch_arriba_db_dir = Channel.value(params.arribaDbDir)
+        } else if (params.buildSharedResourcesOnly || (params.build && params.downloadSharedResources)) {
             ch_arriba_db_dir = DOWNLOAD_DATABASES.out.arriba_database
                 .collect()
                 .map { files ->
@@ -85,7 +95,7 @@ workflow {
             ch_arriba_db_dir = Channel.value(shared_arriba.exists() ? shared_arriba.toString() : [])
         }
 
-        if (params.build_shared_resources_only) {
+        if (params.buildSharedResourcesOnly) {
             log.info "Shared resources only mode enabled. Skipping genome preparation and sample analysis."
             prepare_genome_conf = Channel.empty()
         } else {
@@ -93,7 +103,7 @@ workflow {
             PREPARE_GENOME(ch_arriba_db_dir)
         }
 
-        if (params.build && !params.build_shared_resources_only) {
+        if (params.build && !params.buildSharedResourcesOnly) {
             log.info "Build genome only mode enabled. Stopping workflow after genome preparation."
             prepare_genome_conf = PREPARE_GENOME.out.conf
         } else if (analysis_mode) {
@@ -245,7 +255,7 @@ workflow {
             RNA_REPORT(ch_rna_report_input)
         }
         ch_nidap = Channel.empty()
-        if (analysis_mode && params.create_nidap_folder) {
+        if (analysis_mode && params.createNidapFolder) {
             ch_nidap = ch_nidap
                 .mix(RNA_REPORT.out.html.map { meta, report -> report })
                 .mix(MULTIQC.out.report.map { meta, report -> report })
@@ -266,12 +276,12 @@ workflow {
         // In build genome mode, only publish the genome conf file, otherwise publish all outputs
         prepare_genome_conf = params.build ? prepare_genome_conf : Channel.empty()
 
-        fastq_screen_databases = (params.build_shared_resources_only || (params.download_shared_resources && params.build)) ? DOWNLOAD_DATABASES.out.fastq_screen_databases : Channel.empty()
-        kraken_databases       = (params.build_shared_resources_only || (params.download_shared_resources && params.build)) ? DOWNLOAD_DATABASES.out.kraken_databases       : Channel.empty()
-        fastq_screen_conf1     = (params.build_shared_resources_only || (params.download_shared_resources && params.build)) ? DOWNLOAD_DATABASES.out.fastq_screen_conf1     : Channel.empty()
-        fastq_screen_conf2     = (params.build_shared_resources_only || (params.download_shared_resources && params.build)) ? DOWNLOAD_DATABASES.out.fastq_screen_conf2     : Channel.empty()
-        arriba_database        = (params.build_shared_resources_only || (params.download_shared_resources && params.build)) ? DOWNLOAD_DATABASES.out.arriba_database        : Channel.empty()
-        shared_resources_conf  = (params.build_shared_resources_only || (params.download_shared_resources && params.build)) ? DOWNLOAD_DATABASES.out.conf                  : Channel.empty()
+        fastq_screen_databases = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.fastq_screen_databases : Channel.empty()
+        kraken_databases       = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.kraken_databases       : Channel.empty()
+        fastq_screen_conf1     = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.fastq_screen_conf1     : Channel.empty()
+        fastq_screen_conf2     = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.fastq_screen_conf2     : Channel.empty()
+        arriba_database        = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.arriba_database        : Channel.empty()
+        shared_resources_conf  = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.conf                  : Channel.empty()
 
         fastqc_raw     = analysis_mode ? INITIAL_QC.out.fastqc_raw : Channel.empty()
         fastqvalidator = analysis_mode ? INITIAL_QC.out.fastqvalidator : Channel.empty()
@@ -363,19 +373,19 @@ output {
         mode 'copy'
         }
     fastq_screen_databases {
-        path { meta, dir -> "${params.shared_resources ?: 'shared_resources'}/fastq_screen_db/" }
+        path { meta, dir -> "${params.sharedResources ?: 'shared_resources'}/fastq_screen_db/" }
         mode 'copy'
         }
     kraken_databases {
-        path { meta, dir -> "${params.shared_resources ?: 'shared_resources'}/" }
+        path { meta, dir -> "${params.sharedResources ?: 'shared_resources'}/" }
         mode 'copy'
         }
     fastq_screen_conf1 {
-        path { file -> "${params.shared_resources ?: 'shared_resources'}/fastq_screen_db/" }
+        path { file -> "${params.sharedResources ?: 'shared_resources'}/fastq_screen_db/" }
         mode 'copy'
         }
     fastq_screen_conf2 {
-        path { file -> "${params.shared_resources ?: 'shared_resources'}/fastq_screen_db/" }
+        path { file -> "${params.sharedResources ?: 'shared_resources'}/fastq_screen_db/" }
         mode 'copy'
         }
     arriba_database {
@@ -384,7 +394,7 @@ output {
         // Each of the 4 mixed emits (blacklist/cytobands/protein_domains/
         // known_fusions) is a glob match across all genome builds, so this
         // closure receives a list of files, not a single one.
-        path { files -> "${params.shared_resources ?: 'shared_resources'}/arriba_v2.5.0/database/" }
+        path { files -> "${params.sharedResources ?: 'shared_resources'}/arriba_v2.5.0/database/" }
         mode 'copy'
         }
     shared_resources_conf {

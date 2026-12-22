@@ -3,10 +3,10 @@
 A `renee run` command can combine three kinds of options:
 
 - **Pipeline parameters** select what to analyze and how. `--input` selects
-  the samplesheet, `--genome` selects the reference, and `--create_nidap_folder`
-  collects files for NIDAP. Use two hyphens and match the parameter name's
-  capitalization (for example, `--outputDir`). Pass a boolean flag on its own
-  to set it to `true`.
+  the samplesheet, `--genome` selects the reference, and `--create-nidap-folder`
+  collects files for NIDAP. Use two leading hyphens. Nextflow maps hyphenated
+  flags to camelCase: `--small-rna` and `--smallRna` are equivalent. Pass a
+  boolean flag on its own to set it to `true`.
 - **RENEE launcher options** control how RENEE starts the run. `--output`
   sets the run directory, and `--mode` chooses between running locally and
   submitting to Slurm.
@@ -16,20 +16,24 @@ A `renee run` command can combine three kinds of options:
 
 ```bash
 renee run --output analysis --input samplesheet.csv --genome hg38_36 \
-    --create_nidap_folder --mode local -preview
+    --create-nidap-folder --mode local -preview
 ```
 
 ## Save choices in a YAML file
 
-Create `params.yml` in a text editor. Use parameter names without the dashes,
-one `name: value` per line. Use full paths for any files listed in the YAML:
+Create `params.yml` in a text editor. Use camelCase parameter names without
+dashes, one `name: value` per line. JSON parameter files use the same keys
+(for example, `{"smallRna": true}`). Retired snake_case spellings such as
+`small_rna` fail validation; see the [migration guide](../help/migrating-from-renee-2.qmd#parameter-names-on-the-cli-and-in-files).
+
+Use full paths for any files listed in the YAML:
 the launcher resolves the `-params-file` path before changing directories but
 does not rewrite paths inside it.
 
 ```yaml
 input: /data/myproject/samplesheet.csv
 genome: hg38_36
-create_nidap_folder: true
+createNidapFolder: true
 ```
 
 Replace the example input path with yours. Put only pipeline parameters in the
@@ -47,8 +51,8 @@ launcher can convert it.
 
 ## Resources and Nextflow configuration
 
-`--threads` controls the local CPU budget. `--max_memory`, `--max_cpus`, and
-`--max_time` set resource caps; they are not requests to increase every task's
+`--threads` controls the local CPU budget. `--max-memory`, `--max-cpus`, and
+`--max-time` set resource caps; they are not requests to increase every task's
 resources. For site-specific scheduler settings or a per-process override,
 pass a Nextflow config with `-c my-site.config`. See
 [Nextflow configuration](https://www.nextflow.io/docs/latest/config.html) and

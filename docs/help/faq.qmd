@@ -28,10 +28,9 @@ execution.
 **Q. I used RENEE 2 before. What do I need to change?**
 
 **A.** For most people, very little. Load the latest module
-(`module load ccbrpipeliner/9`), write pipeline options with underscores instead
-of hyphens (`--small_rna` instead of `--small-rna`), and use a **new output
-directory**. Your results are now in the `results/` folder of the output
-directory. See [Migrating from RENEE 2](migrating-from-renee-2.qmd)
+(`module load ccbrpipeliner/9`) and use a **new output directory**. Matching
+pipeline flags such as `--small-rna` still work. Your results are now in the
+`results/` folder of the output directory. See [Migrating from RENEE 2](migrating-from-renee-2.qmd)
 for details.
 
 **Q. Do I have to rerun my old RENEE 2 projects?**

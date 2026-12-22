@@ -304,7 +304,7 @@ two-pass mode for better detection of reads spanning novel splice junctions.
 
 By default, RENEE uses a multi-sample two-pass approach: splice junctions found
 in all samples during the first pass are provided to the second pass. With
-`--star_2_pass_basic`, each sample is instead aligned in its own two-pass mode,
+`--star-2-pass-basic`, each sample is instead aligned in its own two-pass mode,
 which is recommended for sets of unrelated samples (see
 [Run RENEE](cli/run.qmd#analysis-options)). For suitable paired-end data,
 RENEE also runs **Arriba** to predict gene fusions.

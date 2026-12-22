@@ -1,6 +1,7 @@
 import csv
 import json
 import os
+import shutil
 import subprocess
 from pathlib import Path
 from unittest.mock import Mock
@@ -83,8 +84,8 @@ def test_auto_init_and_dry_run(tmp_path, monkeypatch):
     launch.assert_called_once()
 
 
-def test_legacy_pipeline_option_spellings(tmp_path, monkeypatch):
-    """Translate legacy flags without rewriting paths or unrelated Nextflow options."""
+def test_pipeline_flag_forwarding(tmp_path, monkeypatch):
+    """Keep native flags while resolving schema-defined paths."""
     monkeypatch.chdir(tmp_path)
     args = (
         "--small-rna",
@@ -110,29 +111,80 @@ def test_legacy_pipeline_option_spellings(tmp_path, monkeypatch):
         "--some-new-option=keep-me",
     )
     assert prepare_args(args, tmp_path, repo_base()) == [
-        "--small_rna",
-        "--star_2_pass_basic",
-        "--create_nidap_folder",
-        "--small_genome",
-        "--max_jobs",
+        "--small-rna",
+        "--star-2-pass-basic",
+        "--create-nidap-folder",
+        "--small-genome",
+        "--max-jobs",
         "7",
-        "--shared_resources",
+        "--shared-resources",
         str(tmp_path / "shared data"),
-        "--tmp_dir",
+        "--tmp-dir",
         "/scratch/$SLURM_JOB_ID",
-        "--sif_cache",
+        "--sif-cache",
         str(tmp_path / "cache"),
-        "--ref_fa",
+        "--ref-fa",
         str(tmp_path / "my refs/genome.fa"),
-        "--ref_gtf",
+        "--ref-gtf",
         str(tmp_path / "my refs/genes.gtf"),
-        "--ref_name",
+        "--ref-name",
         "example",
-        "--gtf_ver=47",
+        "--gtf-ver=47",
         "-work-dir",
         str(tmp_path / "work"),
         "--some-new-option=keep-me",
     ]
+
+
+@pytest.mark.parametrize(
+    ("source", "spelling", "accepted"),
+    [
+        ("cli", "small-rna", True),
+        ("cli", "smallRna", True),
+        ("yaml", "smallRna", True),
+        ("cli", "small_rna", False),
+        ("yaml", "small_rna", False),
+        ("json", "small_rna", False),
+    ],
+)
+def test_nextflow_small_rna_parameter(tmp_path, source, spelling, accepted):
+    """Check real Nextflow parsing against the mutually exclusive STAR mode."""
+    nextflow = shutil.which("nextflow")
+    if nextflow is None:
+        pytest.skip("Nextflow is required to exercise pipeline parameter parsing")
+    command = [
+        nextflow,
+        "run",
+        str(repo_base("main.nf")),
+        "-profile",
+        "ci_stub",
+        "-preview",
+        "-ansi-log",
+        "false",
+        "--input",
+        str(repo_base("tests/test_data/single_end_samplesheet.csv")),
+        "--star-2-pass-basic",
+    ]
+    if source == "cli":
+        command.append(f"--{spelling}")
+    else:
+        params_file = tmp_path / f"params.{source}"
+        params_file.write_text(
+            f"{spelling}: true\n" if source == "yaml" else json.dumps({spelling: None})
+        )
+        command.extend(["-params-file", str(params_file)])
+    result = subprocess.run(
+        command, check=False, cwd=tmp_path, capture_output=True, text=True
+    )
+    output = result.stdout + result.stderr
+    assert result.returncode != 0, output
+    if accepted:
+        assert (
+            "Parameters --small-rna and --star-2-pass-basic are mutually exclusive."
+            in output
+        )
+    else:
+        assert f"Retired pipeline parameter spelling: {spelling} -> smallRna" in output
 
 
 def test_build_forwarding(tmp_path, monkeypatch):
@@ -147,20 +199,20 @@ def test_build_forwarding(tmp_path, monkeypatch):
         "local",
         "--ref-fa",
         str(repo_base("tests/test_data/hg38_stub/genome.fa")),
-        "--ref_gtf",
+        "--refGtf",
         str(repo_base("tests/test_data/hg38_stub/genes.gtf")),
-        "--ref_name",
+        "--refName",
         "hg38",
         "--gtf-ver",
         "47",
-        "--small_genome",
+        "--small-genome",
         "--time",
         "12:00:00",
         "--wait",
     )
     args = launch.call_args.args
     assert args[4][0] == "--build"
-    assert "--small_genome" in args[4]
+    assert "--small-genome" in args[4]
     assert args[5:7] == (True, "12:00:00")
 
 
@@ -202,7 +254,7 @@ def test_fastq_inputs(tmp_path, monkeypatch, paired):
     (output / "log").mkdir(parents=True)
     monkeypatch.chdir(tmp_path)
     args = prepare_args(
-        ("--input", "sample.R?.fastq.gz", "--small_rna", "-profile", "ci_stub"),
+        ("--input", "sample.R?.fastq.gz", "--small-rna", "-profile", "ci_stub"),
         output,
         repo_base(),
     )
@@ -216,7 +268,7 @@ def test_fastq_inputs(tmp_path, monkeypatch, paired):
             "fastq_2": str(files[1]) if paired else "",
         }
     ]
-    assert args[2:] == ["--small_rna", "-profile", "ci_stub"]
+    assert args[2:] == ["--small-rna", "-profile", "ci_stub"]
 
 
 @pytest.mark.parametrize(
@@ -264,21 +316,21 @@ def test_cli_paths_and_native_arguments(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     args = prepare_args(
         (
-            "--ref_fa=genome.fa",
+            "--refFa=genome.fa",
             "-c",
             "one.config",
             "-c",
             "two.config",
             "-params-file",
             "params.yml",
-            "--star_pass2_args",
+            "--star-pass2-args",
             "--foo bar",
         ),
         tmp_path,
         repo_base(),
     )
     assert args == [
-        "--ref_fa",
+        "--refFa",
         str(tmp_path / "genome.fa"),
         "-c",
         str(tmp_path / "one.config"),
@@ -286,7 +338,7 @@ def test_cli_paths_and_native_arguments(tmp_path, monkeypatch):
         str(tmp_path / "two.config"),
         "-params-file",
         str(tmp_path / "params.yml"),
-        "--star_pass2_args",
+        "--star-pass2-args",
         "--foo bar",
     ]
 
@@ -343,13 +395,13 @@ def test_local_quoting_and_failures(tmp_path, monkeypatch):
         tmp_path,
         "local",
         False,
-        ["--star_pass2_args", "--foo bar", "-c", "one config", "-c", "two config"],
+        ["--star-pass2-args", "--foo bar", "-c", "one config", "-c", "two config"],
     )
     args = json.loads((tmp_path / "argv.json").read_text())
     assert args == [
         "run",
         "main file.nf",
-        "--star_pass2_args",
+        "--star-pass2-args",
         "--foo bar",
         "-c",
         "one config",
@@ -422,7 +474,7 @@ def test_shared_runner_delegation(tmp_path, monkeypatch, command):
         force_all=False,
         nextflow_args=[
             *args,
-            "--sif_cache",
+            "--sif-cache",
             str(cache),
             "-preview",
             "--time",
@@ -481,7 +533,7 @@ def test_cache_inspection(tmp_path, monkeypatch, site, profile):
     invoke("cache", "--sif-cache", str(destination))
     assert process.call_args.args[0] == [
         *expected,
-        f"--sif_cache={destination}",
+        f"--sif-cache={destination}",
         "-concretize",
     ]
 

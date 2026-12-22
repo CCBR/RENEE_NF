@@ -68,15 +68,15 @@ Nextflow options:
 -preview              Preview the processes that will run without executing them
 --input <csv|FASTQs>  Samplesheet CSV or sample.R1/R2.fastq.gz files
 --genome <name>       Reference genome (default: hg38_36)
---small_rna           Small RNA analysis (single-end only)
---star_2_pass_basic   Per-sample STAR two-pass alignment
---shared_resources   Shared FastQ Screen/Kraken2/Arriba resources directory
+--small-rna           Small RNA analysis (single-end only)
+--star-2-pass-basic   Per-sample STAR two-pass alignment
+--shared-resources   Shared FastQ Screen/Kraken2/Arriba resources directory
 --time <walltime>    SLURM walltime for driver and tasks
---max_jobs <int>     Maximum queued SLURM tasks
+--max-jobs <int>     Maximum queued SLURM tasks
 --threads <int>      Total CPUs available in local mode
---tmp_dir <path>     Task scratch directory
---sif_cache <path>   Nextflow SIF image cache
---create_nidap_folder  Copy portable reports and FPKM tables to NIDAP/
+--tmp-dir <path>     Task scratch directory
+--sif-cache <path>   Nextflow SIF image cache
+--create-nidap-folder  Copy portable reports and FPKM tables to NIDAP/
 
 \b
 EXAMPLES:
@@ -153,8 +153,8 @@ def run(
     """
     Run the workflow
 
-    New output directories are initialized automatically. Pipeline parameters use
-    underscores; legacy hyphenated parameters are also accepted by this launcher.
+    New output directories are initialized automatically. Use hyphenated pipeline
+    flags (e.g. --small-rna) on the command line and camelCase in parameter files.
 
     docs: https://ccbr.github.io/RENEE_NF
     """
@@ -225,11 +225,11 @@ def build(
     walltime,
     nextflow_args,
 ):
-    """Build references using --ref_fa, --ref_gtf, --ref_name and --gtf_ver.
+    """Build references using --ref-fa, --ref-gtf, --ref-name and --gtf-ver.
 
-    Legacy hyphenated spellings work too. Use --small_genome to scale STAR's
-    index to the genome size. --shared_resources optionally downloads shared
-    databases. Use run --build_shared_resources_only for databases alone.
+    Use --small-genome to scale STAR's index to the genome size.
+    --shared-resources optionally downloads shared databases.
+    Use run --build-shared-resources-only for databases alone.
     """
     ctx.invoke(
         run,

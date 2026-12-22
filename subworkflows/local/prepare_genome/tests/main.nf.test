@@ -16,9 +16,9 @@ nextflow_workflow {
             params {
                 // These are loaded before  test_data.config so the paths must be hard coded.
                 genome         = null
-                genome_fasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
-                genes_gtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
-                rename_contigs = null
+                genomeFasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
+                genesGtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
+                renameContigs = null
             }
         }
 
@@ -28,7 +28,16 @@ nextflow_workflow {
                 { assert snapshot(
                     file(workflow.out.star_index[0][1]).listFiles().collect { it.getName() }.sort().toString(),
                     workflow.out.findAll { key, val -> key.startsWith('versions') }
-                ).match() }
+                ).match() },
+                {
+                    def configFile = file(workflow.out.conf.find { it.endsWith(".config") })
+                    def configParams = new ConfigSlurper().parse(configFile.text).params
+                    assert !configParams.containsKey("index_dir")
+                    def bundle = path(configParams.indexDir).resolve("custom_genome")
+                    assert bundle.isAbsolute()
+                    assert path(configParams.genomes.custom_genome.fasta) == bundle.resolve("genome.fasta")
+                    assert path(configParams.genomes.custom_genome.genes_gtf) == bundle.resolve("genome.gtf")
+                }
             )
         }
     }
@@ -45,9 +54,9 @@ nextflow_workflow {
             }
             params {
                 genome         = null
-                genome_fasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
-                genes_gtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
-                rename_contigs = null
+                genomeFasta   = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.fasta"
+                genesGtf      = "https://raw.githubusercontent.com/nf-core/test-datasets/modules/data/genomics/homo_sapiens/genome/genome.gtf"
+                renameContigs = null
             }
         }
 
@@ -81,17 +90,17 @@ nextflow_workflow {
             }
             params {
                 genome = null
-                genome_fasta = "${outputDir}/genome.fasta.gz"
-                genes_gtf = "${outputDir}/genome.gtf.gz"
-                rename_contigs = null
+                genomeFasta = "${outputDir}/genome.fasta.gz"
+                genesGtf = "${outputDir}/genome.gtf.gz"
+                renameContigs = null
 
                 new File(outputDir.toString()).mkdirs()
-                new File(genome_fasta.toString()).withOutputStream { stream ->
+                new File(genomeFasta.toString()).withOutputStream { stream ->
                     new java.util.zip.GZIPOutputStream(stream).withWriter("UTF-8") { writer ->
                         writer.write(">chr1\nACGT\n")
                     }
                 }
-                new File(genes_gtf.toString()).withOutputStream { stream ->
+                new File(genesGtf.toString()).withOutputStream { stream ->
                     new java.util.zip.GZIPOutputStream(stream).withWriter("UTF-8") { writer ->
                         writer.write('chr1\ttest\texon\t1\t4\t.\t+\t.\tgene_id "gene"; transcript_id "tx";\n')
                     }

@@ -21,7 +21,7 @@ workflow PREPARE_GENOME {
         // Directory to search for auto-detected Arriba fusion-calling reference
         // files during a custom genome build (may emit null); ignored for a
         // preset --genome, which sources its own fusion_* paths from conf/genomes.
-        // Built in main.nf so a same-invocation --download_shared_resources run
+        // Built in main.nf so a same-invocation --download-shared-resources run
         // can defer this until ARRIBA_DOWNLOAD actually finishes -- see the
         // .map{} usage below.
         ch_arriba_db_dir
@@ -30,18 +30,18 @@ workflow PREPARE_GENOME {
 
         ch_genome_conf = Channel.empty()
 
-        def genome_config = !params.genome_fasta && params.genome && params.genomes ? params.genomes[params.genome] : null
-        if (!genome_config && !(params.genome_fasta && params.genes_gtf)) {
+        def genome_config = !params.genomeFasta && params.genome && params.genomes ? params.genomes[params.genome] : null
+        if (!genome_config && !(params.genomeFasta && params.genesGtf)) {
             error """
             Either specify a genome in `conf/genomes.conf`,
-            or specify both `--genome_fasta` and `--genes_gtf`
+            or specify both `--genome-fasta` and `--genes-gtf`
             to build a custom STAR reference for bulk RNA-seq.
             """
         }
 
         def ref_meta = [id: genome_config ? params.genome : 'reference']
-        def fasta_path = file(genome_config ? genome_config.fasta : params.genome_fasta, checkIfExists: true)
-        def gtf_path = file(genome_config ? (params.star_gtf ?: genome_config.genes_gtf) : params.genes_gtf, checkIfExists: true)
+        def fasta_path = file(genome_config ? genome_config.fasta : params.genomeFasta, checkIfExists: true)
+        def gtf_path = file(genome_config ? (params.starGtf ?: genome_config.genes_gtf) : params.genesGtf, checkIfExists: true)
         def fasta_file = Channel.value(tuple(ref_meta, fasta_path))
         def gtf_file = Channel.value(tuple(ref_meta, gtf_path))
         if (fasta_path.extension == 'gz') {
@@ -56,7 +56,7 @@ workflow PREPARE_GENOME {
             ch_genes_gtf = gtf_file
             ch_gene_info = Channel.value( file( genome_config.gene_info, checkIfExists: true ) )
 
-            def star_index_path = params.star_index ?: genome_config.star_index
+            def star_index_path = params.starIndex ?: genome_config.star_index
             if (star_index_path) {
                 ch_star_index = Channel.value( [[id: params.genome],file( star_index_path, checkIfExists: true )] )
             } else {
@@ -87,9 +87,9 @@ workflow PREPARE_GENOME {
             ch_fusion_known_fusions = genome_config.fusion_known_fusions ? Channel.value( file( genome_config.fusion_known_fusions, checkIfExists: true ) ) : Channel.value([])
 
         } else {
-            if (params.rename_contigs) {
+            if (params.renameContigs) {
 
-                contig_map = file( params.rename_contigs, checkIfExists: true )
+                contig_map = file( params.renameContigs, checkIfExists: true )
 
                 ch_fasta = RENAME_FASTA_CONTIGS_REF(
                     fasta_file,
@@ -139,32 +139,32 @@ workflow PREPARE_GENOME {
             BUILD_ANNOTATE(ch_gtf_file)
             ch_gene_info         = BUILD_ANNOTATE.out.gene_info
             ch_annotate          = params.annotate          ? Utils.optionalPathParam(params, 'annotate')          : BUILD_ANNOTATE.out.genes
-            ch_annotate_isoforms = params.annotate_isoforms ? Utils.optionalPathParam(params, 'annotate_isoforms') : BUILD_ANNOTATE.out.isoforms
+            ch_annotate_isoforms = params.annotateIsoforms ? Utils.optionalPathParam(params, 'annotateIsoforms') : BUILD_ANNOTATE.out.isoforms
             ch_refflat           = params.refflat           ? Utils.optionalPathParam(params, 'refflat')           : BUILD_ANNOTATE.out.refflat
-            ch_bed_ref           = params.bed_ref           ? Utils.optionalPathParam(params, 'bed_ref')           : BUILD_ANNOTATE.out.bed_ref
+            ch_bed_ref           = params.bedRef           ? Utils.optionalPathParam(params, 'bedRef')           : BUILD_ANNOTATE.out.bed_ref
             ch_karyobeds         = params.karyobeds         ? Utils.optionalPathParam(params, 'karyobeds')         : BUILD_ANNOTATE.out.karyobeds
             ch_karyoploter       = params.karyoploter       ? Utils.optionalPathParam(params, 'karyoploter')       : BUILD_ANNOTATE.out.karyoploter
 
-            if (params.qualimap_info) {
-                ch_qualimap_info = Utils.optionalPathParam(params, 'qualimap_info')
+            if (params.qualimapInfo) {
+                ch_qualimap_info = Utils.optionalPathParam(params, 'qualimapInfo')
             } else {
                 ch_qualimap_info = BUILD_QUALIMAP_INFO(ch_fasta_file, ch_gtf_file).qualimap_info
             }
 
-            if (params.rrna_list) {
-                ch_rrna_list = Utils.optionalPathParam(params, 'rrna_list')
+            if (params.rrnaList) {
+                ch_rrna_list = Utils.optionalPathParam(params, 'rrnaList')
             } else {
                 ch_rrna_list = BUILD_RRNA_LIST(ch_fasta_file, ch_gtf_file, genome_name).rrna_list
             }
 
-            if (params.tin_ref) {
-                ch_tin_ref = Utils.optionalPathParam(params, 'tin_ref')
+            if (params.tinRef) {
+                ch_tin_ref = Utils.optionalPathParam(params, 'tinRef')
             } else {
                 ch_tin_ref = BUILD_TIN_REF(ch_gtf_file).tin_ref
             }
 
             // rsem_ref is a --reference *prefix* string, not a single file/dir (see
-            // WRITE_GENOME_CONFIG). An explicit --rsem_ref points at an
+            // WRITE_GENOME_CONFIG). An explicit --rsem-ref points at an
             // already-built external reference, so BUILD_RSEM_REF only runs when
             // one isn't given.
             //
@@ -177,9 +177,9 @@ workflow PREPARE_GENOME {
             // make WRITE_GENOME_CONFIG treat the just-built reference as an
             // external one and skip staging it, leaving the generated config
             // pointing at Nextflow's (ephemeral) work directory.
-            ch_rsem_ref_explicit = Channel.value(params.rsem_ref ?: '')
-            if (params.rsem_ref) {
-                ch_rsem_ref     = Channel.value(params.rsem_ref)
+            ch_rsem_ref_explicit = Channel.value(params.rsemRef ?: '')
+            if (params.rsemRef) {
+                ch_rsem_ref     = Channel.value(params.rsemRef)
                 ch_rsem_ref_dir = Channel.value([])
             } else {
                 ch_rsem_ref_dir = BUILD_RSEM_REF(ch_fasta_file, ch_gtf_file, genome_name).rsem_ref
@@ -188,25 +188,25 @@ workflow PREPARE_GENOME {
             // Arriba fusion-calling references. If not explicitly set, fall back to
             // auto-detecting them in ch_arriba_db_dir by matching params.genome
             // against known assembly names (hg19/hg38/mm10/mm39) -- this is how
-            // `--build --download_shared_resources` output gets picked up for a custom build.
+            // `--build --download-shared-resources` output gets picked up for a custom build.
             // The glob-matching runs inside .map{} so it only fires once
             // ch_arriba_db_dir actually emits a value: for a same-invocation
-            // `--download_shared_resources` run that's after ARRIBA_DOWNLOAD
+            // `--download-shared-resources` run that's after ARRIBA_DOWNLOAD
             // finishes (see main.nf), not eagerly before it has run.
             ch_fusion_blacklist = ch_arriba_db_dir.map { dir ->
-                def path = params.fusion_blacklist ?: Utils.arribaReferenceFile( dir, params.genome, 'blacklist_', '.tsv.gz' )
+                def path = params.fusionBlacklist ?: Utils.arribaReferenceFile( dir, params.genome, 'blacklist_', '.tsv.gz' )
                 path ? file( path, checkIfExists: true ) : []
             }
             ch_fusion_cytoband = ch_arriba_db_dir.map { dir ->
-                def path = params.fusion_cytoband ?: Utils.arribaReferenceFile( dir, params.genome, 'cytobands_', '.tsv' )
+                def path = params.fusionCytoband ?: Utils.arribaReferenceFile( dir, params.genome, 'cytobands_', '.tsv' )
                 path ? file( path, checkIfExists: true ) : []
             }
             ch_fusion_protdomain = ch_arriba_db_dir.map { dir ->
-                def path = params.fusion_protdomain ?: Utils.arribaReferenceFile( dir, params.genome, 'protein_domains_', '.gff3' )
+                def path = params.fusionProtdomain ?: Utils.arribaReferenceFile( dir, params.genome, 'protein_domains_', '.gff3' )
                 path ? file( path, checkIfExists: true ) : []
             }
             ch_fusion_known_fusions = ch_arriba_db_dir.map { dir ->
-                def path = params.fusion_known_fusions ?: Utils.arribaReferenceFile( dir, params.genome, 'known_fusions_', '.tsv.gz' )
+                def path = params.fusionKnownFusions ?: Utils.arribaReferenceFile( dir, params.genome, 'known_fusions_', '.tsv.gz' )
                 path ? file( path, checkIfExists: true ) : []
             }
 

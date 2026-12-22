@@ -42,7 +42,7 @@ Paths must be readable from the compute nodes. Use absolute paths (beginning
 with `/`) inside the CSV: relative paths are resolved from the run directory
 selected by `--output`, not from the CSV's directory. Single- and paired-end
 rows can be mixed in a CSV, but steps that require paired reads skip single-end
-libraries. `--small_rna` requires all libraries to be single-end.
+libraries. `--small-rna` requires all libraries to be single-end.
 
 ## Or pass legacy FASTQ names directly
 

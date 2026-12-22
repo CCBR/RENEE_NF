@@ -6,21 +6,6 @@ nextflow_pipeline {
 
     tag "workflow"
 
-    test("legacy hyphenated pipeline options fail validation") {
-        options "-preview --small-rna"
-
-        when {
-            params {
-                input = "${projectDir}/tests/test_data/single_end_samplesheet.csv"
-            }
-        }
-
-        then {
-            assert !workflow.success
-            assert workflow.stderr.join("\n").contains("--smallRna: true")
-        }
-    }
-
     test("single-end-only run emits MultiQC matrix and RNA report") {
         tag "single_end"
         config "./nextflow.config"
@@ -30,7 +15,7 @@ nextflow_pipeline {
             params {
                 input = "${projectDir}/tests/test_data/single_end_samplesheet.csv"
                 outputDir = "${outputDir}"
-                create_nidap_folder = true
+                createNidapFolder = true
             }
         }
 
@@ -99,9 +84,9 @@ nextflow_pipeline {
         when {
             params {
                 build = true
-                download_shared_resources = true
+                downloadSharedResources = true
                 input = "${projectDir}/assets/samplesheet.csv"
-                shared_resources = "${outputDir}/shared_resources"
+                sharedResources = "${outputDir}/shared_resources"
                 outputDir = "${outputDir}"
             }
         }
@@ -124,9 +109,9 @@ nextflow_pipeline {
 
         when {
             params {
-                build_shared_resources_only = true
+                buildSharedResourcesOnly = true
                 input = "${projectDir}/assets/samplesheet.csv"
-                shared_resources = "${outputDir}/custom_databases"
+                sharedResources = "${outputDir}/custom_databases"
                 outputDir = "${outputDir}/results"
             }
         }
@@ -151,12 +136,12 @@ nextflow_pipeline {
             params {
                 build = true
                 input = "${projectDir}/assets/samplesheet.csv"
-                download_shared_resources = false
-                ref_fa = "${projectDir}/tests/test_data/hg38_stub/genome.fa"
-                ref_gtf = "${projectDir}/tests/test_data/hg38_stub/genes.gtf"
-                ref_name = "hg38_legacy"
-                gtf_ver = 47
-                small_genome = true
+                downloadSharedResources = false
+                refFa = "${projectDir}/tests/test_data/hg38_stub/genome.fa"
+                refGtf = "${projectDir}/tests/test_data/hg38_stub/genes.gtf"
+                refName = "hg38_legacy"
+                gtfVer = 47
+                smallGenome = true
                 outputDir = "${outputDir}"
             }
         }
@@ -177,7 +162,7 @@ nextflow_pipeline {
         when {
             params {
                 build = true
-                build_shared_resources_only = true
+                buildSharedResourcesOnly = true
                 input = "${projectDir}/assets/samplesheet_small.csv"
                 outputDir = "${outputDir}"
             }
@@ -185,7 +170,7 @@ nextflow_pipeline {
 
         then {
             assert workflow.failed
-            assert workflow.stdout.any { it.contains("Parameters --build and --build_shared_resources_only are mutually exclusive.") }
+            assert workflow.stdout.any { it.contains("Parameters --build and --build-shared-resources-only are mutually exclusive.") }
         }
     }
 }

@@ -26,16 +26,16 @@ Setting up the RENEE build pipeline is fast and easy! In its most basic form,
 
 ```text
 $ renee build [--help] \
-              [--shared_resources SHARED_RESOURCES] [--small_genome] \
+              [--shared-resources SHARED_RESOURCES] [--small-genome] \
               [-preview | -stub | --dry-run] [--mode {slurm,local}] [--wait] \
               [--partition PARTITION] [--time TIME] \
               [--singularity-cache SINGULARITY_CACHE] \
-              [--sif_cache SIF_CACHE] [--tmp_dir TMP_DIR] \
+              [--sif-cache SIF_CACHE] [--tmp-dir TMP_DIR] \
               [-profile PROFILE] \
-              --ref_fa REF_FA \
-              --ref_name REF_NAME \
-              --ref_gtf REF_GTF \
-              --gtf_ver GTF_VER \
+              --ref-fa REF_FA \
+              --ref-name REF_NAME \
+              --ref-gtf REF_GTF \
+              --gtf-ver GTF_VER \
               --output OUTPUT
 ```
 
@@ -43,9 +43,9 @@ The synopsis for each command shows its options and their usage. Optional
 options are shown in square brackets.
 
 You **must** provide the genome sequence of the reference assembly in FASTA
-format via the `--ref_fa` argument, a short name for the reference genome via
-`--ref_name`, a gene annotation for the same assembly via `--ref_gtf`, a name or
-version for the gene annotation via `--gtf_ver`, and an output directory to store
+format via the `--ref-fa` argument, a short name for the reference genome via
+`--ref-name`, a gene annotation for the same assembly via `--ref-gtf`, a name or
+version for the gene annotation via `--gtf-ver`, and an output directory to store
 the built reference files via `--output`.
 
 For [human](https://www.gencodegenes.org/human/) and
@@ -56,7 +56,7 @@ contain chromosome and scaffold sequences.
 
 The build pipeline creates a configuration file that tells
 <code>renee <b>run</b></code> where to find all of the reference files it needs.
-Its name depends on the values given to `--ref_name` and `--gtf_ver`:
+Its name depends on the values given to `--ref-name` and `--gtf-ver`:
 `{OUTPUT}/results/genome/{REF_NAME}_{GTF_VER}.config`. Once the build pipeline
 completes, pass this file to the `--genome` option of
 <code>renee <b>run</b></code>.
@@ -64,8 +64,8 @@ completes, pass this file to the `--genome` option of
 ::: {.callout-note}
 ## Coming from RENEE 2?
 
-The options are the same, but spelled with **underscores** (`--ref_fa` instead
-of `--ref-fa`). The build now produces a `.config` file instead of a `.json`
+Matching reference flags keep their hyphens (for example, `--ref-fa`).
+The build now produces a `.config` file instead of a `.json`
 file, and it is written to the `results/genome/` folder inside `--output`.
 :::
 
@@ -76,7 +76,7 @@ You can always use the `-h` option for information on a specific command.
 Each of the following arguments is required. Failure to provide a required
 argument will result in an error.
 
-`--ref_fa REF_FA`
+`--ref-fa REF_FA`
 
 > **Genomic FASTA file of the reference genome.**
 >
@@ -86,13 +86,13 @@ argument will result in an error.
 > downloading from GENCODE, select the _PRI_ genome FASTA file, which contains the
 > primary genome assembly (chromosomes and scaffolds). This file should not be
 > compressed; unzip it with `gzip -d` first. Sequence names (chromosome names) in
-> this file must match the sequence names in the GTF file given to `--ref_gtf`.
+> this file must match the sequence names in the GTF file given to `--ref-gtf`.
 >
-> **_Example:_** `--ref_fa GRCh38.primary_assembly.genome.fa`
+> **_Example:_** `--ref-fa GRCh38.primary_assembly.genome.fa`
 
 ---
 
-`--ref_name REF_NAME`
+`--ref-name REF_NAME`
 
 > **Name of the reference genome.**
 >
@@ -107,11 +107,11 @@ argument will result in an error.
 > RENEE uses Arriba's matching fusion blacklist and annotation files for gene
 > fusion detection.
 >
-> **_Example:_** `--ref_name hg38`
+> **_Example:_** `--ref-name hg38`
 
 ---
 
-`--ref_gtf REF_GTF`
+`--ref-gtf REF_GTF`
 
 > **Gene annotation (GTF) file for the reference genome.**
 >
@@ -121,15 +121,15 @@ argument will result in an error.
 > from GENCODE, select the _PRI_ GTF file, which contains gene annotations for
 > the primary assembly (chromosomes and scaffolds). This file should not be
 > compressed. Sequence names (column 1) in this file must match the sequence
-> names in the FASTA file given to `--ref_fa`. If your source only provides a
+> names in the FASTA file given to `--ref-fa`. If your source only provides a
 > GFF3 file, get a matching GTF from the provider or convert it with a tool such
 > as [gffread](https://github.com/gpertea/gffread).
 >
-> **_Example:_** `--ref_gtf gencode.v36.primary_assembly.annotation.gtf`
+> **_Example:_** `--ref-gtf gencode.v36.primary_assembly.annotation.gtf`
 
 ---
 
-`--gtf_ver GTF_VER`
+`--gtf-ver GTF_VER`
 
 > **Version of the gene annotation (GTF) file provided.**
 >
@@ -139,7 +139,7 @@ argument will result in an error.
 > use the release number (for example _M25_ for mouse or _36_ for human). Visit
 > [gencodegenes.org](https://www.gencodegenes.org/) for more details.
 >
-> **_Example:_** `--gtf_ver 36`
+> **_Example:_** `--gtf-ver 36`
 
 ---
 
@@ -160,11 +160,11 @@ argument will result in an error.
 ### Build options
 
 Each of the following arguments is optional. If you are running the pipeline
-outside of Biowulf or FRCE, the `--shared_resources` option only needs to be
+outside of Biowulf or FRCE, the `--shared-resources` option only needs to be
 provided once. This downloads reference files that are shared across genomes.
 
 []{#shared-resources}
-`--shared_resources SHARED_RESOURCES`
+`--shared-resources SHARED_RESOURCES`
 
 > **Local path to shared resources.**
 >
@@ -176,14 +176,14 @@ provided once. This downloads reference files that are shared across genomes.
 > files are **downloaded** to this path. They only need to be downloaded once; we
 > recommend storing them in a shared location that other people can access. If
 > you are running the pipeline on Biowulf or FRCE, you do NOT need to download
-> them. On other systems, give the same path to `renee run --shared_resources`
+> them. On other systems, give the same path to `renee run --shared-resources`
 > every time you run the pipeline.
 >
 > To download only the shared resources, without building a genome:
 >
 > ```bash
-> renee run --build_shared_resources_only \
->     --shared_resources /data/shared/renee \
+> renee run --build-shared-resources-only \
+>     --shared-resources /data/shared/renee \
 >     --output /data/$USER/renee-database-build --mode slurm
 > ```
 >
@@ -191,11 +191,11 @@ provided once. This downloads reference files that are shared across genomes.
 > `arriba_v2.5.0/database/`. The download is large, so make sure you have
 > enough space.
 >
-> **_Example:_** `--shared_resources /data/shared/renee`
+> **_Example:_** `--shared-resources /data/shared/renee`
 
 ---
 
-`--small_genome`
+`--small-genome`
 
 > **Builds a small genome index.**
 >
@@ -205,7 +205,7 @@ provided once. This downloads reference files that are shared across genomes.
 > settings are now adjusted automatically for the size of every custom genome,
 > including small genomes.
 >
-> **_Example:_** `--small_genome`
+> **_Example:_** `--small-genome`
 
 ### Orchestration options
 
@@ -222,7 +222,7 @@ provided once. This downloads reference files that are shared across genomes.
 > **Test the build with a stub run.**
 >
 > Use `--mode local` and a separate output directory. If you also test the
-> shared database build, give it a separate `--shared_resources` path so
+> shared database build, give it a separate `--shared-resources` path so
 > placeholder files do not mix with real databases. See
 > [`renee run` orchestration options](run.qmd#orchestration-options) for how
 > Nextflow runs stubs.
@@ -264,13 +264,13 @@ provided once. This downloads reference files that are shared across genomes.
 
 ---
 
-`--singularity-cache SINGULARITY_CACHE`, `--sif_cache SIF_CACHE`, `--tmp_dir TMP_DIR`
+`--singularity-cache SINGULARITY_CACHE`, `--sif-cache SIF_CACHE`, `--tmp-dir TMP_DIR`
 
 > **Container and scratch locations.**
 >
 > Same as for [`renee run`](run.qmd#orchestration-options).
 >
-> **_Example:_** `--sif_cache /data/$USER/SIFs`
+> **_Example:_** `--sif-cache /data/$USER/SIFs`
 
 ### Misc options
 
@@ -303,18 +303,18 @@ wget https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencod
 gzip -d GRCh38.primary_assembly.genome.fa.gz gencode.v36.primary_assembly.annotation.gtf.gz
 
 # Step 2.) Preview the build locally
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
+renee build --ref-fa GRCh38.primary_assembly.genome.fa \
+    --ref-name hg38 \
+    --ref-gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf-ver 36 \
     --output /data/$USER/refs/hg38_36 \
     --mode local -preview
 
 # Step 3.) Build the reference files
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
+renee build --ref-fa GRCh38.primary_assembly.genome.fa \
+    --ref-name hg38 \
+    --ref-gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf-ver 36 \
     --output /data/$USER/refs/hg38_36 \
     --mode slurm
 ```
@@ -322,7 +322,7 @@ renee build --ref_fa GRCh38.primary_assembly.genome.fa \
 ### Generic SLURM cluster
 
 The first time you build a reference on a cluster other than Biowulf or FRCE,
-also download the shared resources by adding `--shared_resources`, and select
+also download the shared resources by adding `--shared-resources`, and select
 your container engine with `-profile`.
 
 ```bash
@@ -330,22 +330,22 @@ your container engine with `-profile`.
 # Make sure nextflow, singularity (or apptainer), and renee are in your $PATH.
 
 # Step 1.) Preview the build locally
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
+renee build --ref-fa GRCh38.primary_assembly.genome.fa \
+    --ref-name hg38 \
+    --ref-gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf-ver 36 \
     --output /data/$USER/refs/hg38_36 \
-    --shared_resources /data/shared/renee \
+    --shared-resources /data/shared/renee \
     -profile singularity \
     --mode local -preview
 
 # Step 2.) Build the reference files and download the shared resources
-renee build --ref_fa GRCh38.primary_assembly.genome.fa \
-    --ref_name hg38 \
-    --ref_gtf gencode.v36.primary_assembly.annotation.gtf \
-    --gtf_ver 36 \
+renee build --ref-fa GRCh38.primary_assembly.genome.fa \
+    --ref-name hg38 \
+    --ref-gtf gencode.v36.primary_assembly.annotation.gtf \
+    --gtf-ver 36 \
     --output /data/$USER/refs/hg38_36 \
-    --shared_resources /data/shared/renee \
+    --shared-resources /data/shared/renee \
     -profile singularity \
     --mode slurm
 ```
@@ -359,7 +359,7 @@ renee run --input samplesheet.csv \
     --mode slurm
 ```
 
-Add `--shared_resources /data/shared/renee` and `-profile singularity` when
+Add `--shared-resources /data/shared/renee` and `-profile singularity` when
 running outside of Biowulf and FRCE.
 
 ## Special cases
@@ -367,7 +367,7 @@ running outside of Biowulf and FRCE.
 - **Combining a host genome with spike-ins or a transgene:** make sure the
   sequence names and gene/transcript IDs in the two sets of files are different,
   then concatenate the FASTA files and the GTF files before building. If you need
-  to rename sequences, `--rename_contigs` accepts a two-column, tab-separated file
+  to rename sequences, `--rename-contigs` accepts a two-column, tab-separated file
   of old and new names and applies it to both the FASTA and the GTF.
 - **Other organisms:** gene fusion detection only runs for paired-end samples
   with a human or mouse reference that has matching Arriba resources. All other

@@ -34,13 +34,13 @@ nextflow_workflow {
             when {
                 params {
                     outputDir = "${outputDir}"
-                    kraken2_db_dir = null
+                    kraken2DbDir = null
 
                     if (mode == 'portable') {
-                        fastq_screen_db_dir = "${outputDir}/fastq_screen_db"
-                        shared_resources = "${outputDir}/shared"
-                        site_kraken2_db_dir = "${outputDir}/unused-site-database"
-                        new File("${shared_resources}/20180907_standard_kraken2").mkdirs()
+                        fastqScreenDbDir = "${outputDir}/fastq_screen_db"
+                        sharedResources = "${outputDir}/shared"
+                        siteKraken2DbDir = "${outputDir}/unused-site-database"
+                        new File("${sharedResources}/20180907_standard_kraken2").mkdirs()
                         databasePrefixes.each { prefix ->
                             indexParts.each { part ->
                                 def index = new File("${outputDir}/${prefix}.${part}.bt2").toPath()
