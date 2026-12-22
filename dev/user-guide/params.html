@@ -591,7 +591,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="save-choices-in-a-yaml-file" class="level2">
 <h2 class="anchored" data-anchor-id="save-choices-in-a-yaml-file">Save choices in a YAML file</h2>
-<p>Create <code>params.yml</code> in a text editor. Use camelCase parameter names without dashes, one <code>name: value</code> per line. JSON parameter files use the same keys (for example, <code>{"smallRna": true}</code>). Retired snake_case spellings such as <code>small_rna</code> fail validation; see the <a href="../help/migrating-from-renee-2.html#parameter-names-on-the-cli-and-in-files">migration guide</a>.</p>
+<p>Create <code>params.yml</code> in a text editor. Use camelCase parameter names without dashes, one <code>name: value</code> per line. JSON parameter files use the same keys (for example, <code>{"smallRna": true}</code>).</p>
 <p>Use full paths for any files listed in the YAML: the launcher resolves the <code>-params-file</code> path before changing directories but does not rewrite paths inside it.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">input</span><span class="kw">:</span><span class="at"> /data/myproject/samplesheet.csv</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">genome</span><span class="kw">:</span><span class="at"> hg38_36</span></span>

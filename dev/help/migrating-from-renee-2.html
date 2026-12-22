@@ -749,20 +749,6 @@ Work dir:
 <section id="parameter-names-on-the-cli-and-in-files" class="level2">
 <h2 class="anchored" data-anchor-id="parameter-names-on-the-cli-and-in-files">Parameter names on the CLI and in files</h2>
 <p>You can still use flags like <code>--small-rna</code> with <code>renee run</code>, <code>renee build</code>, or <code>nextflow run</code>. <a href="https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251">Nextflow converts hyphenated flags to camelCase</a>, so <code>--small-rna</code> and <code>--smallRna</code> mean the same thing on the command line. Check the <a href="#complete-option-mapping">complete option mapping</a> before reusing a command that sets <code>--partition</code>, <code>--singularity-cache</code>, or <code>--forceall</code>.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Don’t use underscores in pipeline parameter names. For example, replace <code>--small_rna</code> with <code>--small-rna</code> on the command line. In YAML, write <code>smallRna: true</code>; in JSON, write <code>{"smallRna": true}</code>. Use <code>smallRna</code> for top-level <code>params</code> settings in Nextflow configs too. RENEE stops if it finds an old pipeline parameter name. If you submitted to SLURM without <code>--wait</code>, look for the error in the driver log.</p>
-<p>Leave sample sheet columns, keys inside <code>params.genomes</code> presets, and launcher options such as <code>--dry_run</code> and <code>renee cache --sif_cache</code> as they are.</p>
-</div>
-</div>
 </section>
 <section id="quick-start" class="level2">
 <h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
