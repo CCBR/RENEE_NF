@@ -398,7 +398,7 @@ def init(output, **kwargs):
 @click.option("--time", "walltime")
 @click.option(
     "--import-legacy-json",
-    type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path),
+    type=click.Path(dir_okay=False, path_type=pathlib.Path),
     help="Convert a RENEE 2 genome JSON into a config without rebuilding indexes.",
 )
 @click.argument("nextflow_args", nargs=-1)
@@ -425,6 +425,12 @@ def build(
         if nextflow_args or dry_run or wait or walltime or mode != "slurm":
             raise click.UsageError(
                 "--import-legacy-json cannot be combined with workflow options."
+            )
+        import_legacy_json = import_legacy_json.expanduser()
+        if not import_legacy_json.is_file():
+            raise click.BadParameter(
+                f"Genome JSON not found: {import_legacy_json}",
+                param_hint="--import-legacy-json",
             )
         config = import_legacy_genome(
             import_legacy_json, pathlib.Path(output).expanduser().resolve()

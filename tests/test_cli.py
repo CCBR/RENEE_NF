@@ -415,6 +415,7 @@ def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
     source.write_text(original)
     launch = Mock()
     monkeypatch.setattr("ccbr_tools.pipeline.nextflow.run", launch)
+    monkeypatch.setenv("HOME", str(tmp_path))
     output = tmp_path / "reference"
 
     result = CliRunner().invoke(
@@ -422,7 +423,7 @@ def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
         [
             "build",
             "--import-legacy-json",
-            str(source),
+            f"~/{source.name}",
             "--output",
             str(output),
         ],
