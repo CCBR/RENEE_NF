@@ -110,6 +110,8 @@ from RENEE 2 to RENEE 3, give `--output` a new directory instead.
 ## Parameter names on the CLI and in files
 
 Both `renee run` and `renee build` accept `--small-rna` and `--smallRna`.
+[Nextflow converts hyphenated CLI flags to
+camelCase parameters](https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251).
 Use camelCase names such as `smallRna` in parameter files.
 Check the [complete option mapping](#complete-option-mapping) before reusing a
 command that sets `--partition`, `--singularity-cache`, or `--forceall`.
