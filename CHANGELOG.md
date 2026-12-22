@@ -1,16 +1,15 @@
 ## RENEE development version
 
-- Replace snake_case pipeline parameters with hyphenated flags on the command line (`--small-rna`) and camelCase keys in parameter files (`smallRna`). (#131, @kelly-sovacool)
 - Selecting RENEE 2 in the docs version menu now opens the legacy Snakemake documentation. (#130, @kelly-sovacool)
 - Fix `CollectRnaSeqMetrics` failures when a STAR BAM contains contigs missing from the configured FASTA, as with `mm10_M25`. (#127, @kelly-sovacool)
 - `renee run` and `renee build` now accept the legacy hyphenated flags. (#125, @kelly-sovacool)
 - `--input` accepts RENEE 2 FASTQ names, including Illumina names with lane suffixes. (#125, @kelly-sovacool)
 - Default to 2 local CPUs and a SLURM queue limit of 100 jobs. (#125, @kelly-sovacool)
 - Replace `--partition` with a Biowulf `student` profile. Use `-profile student` to run on the student partition. (#125, @kelly-sovacool)
-- `--small_genome` now adjusts STAR index sizing when building references. (#125, @kelly-sovacool)
+- `--small-genome` now adjusts STAR index sizing when building references. (#125, @kelly-sovacool)
 - The Kraken2 database set in `--shared_resources` now takes priority over the site default. (#125, @kelly-sovacool)
 - Remove `--singularity-cache` from `renee run` and `renee build`. Set `SINGULARITY_CACHEDIR` or `APPTAINER_CACHEDIR` instead. (#125, @kelly-sovacool)
-- Fix `--star_2_pass_basic` so STAR runs with `--alignEndsProtrude 10 ConcordantPair` and `--peOverlapNbasesMin 10`, matching the `star_basic` rule in RENEE v2.7.7. (#124, @kelly-sovacool)
+- Fix `--star-2-pass-basic` so STAR runs with `--alignEndsProtrude 10 ConcordantPair` and `--peOverlapNbasesMin 10`, matching the `star_basic` rule in RENEE v2.7.7. (#124, @kelly-sovacool)
 - Reference FASTA and GTF files can now be gzip-compressed for STAR indexing and custom reference builds. (#129, @kelly-sovacool)
 - Fix fastq_screen config files so database index paths are relative inside containers. (#113, @kelly-sovacool)
 - FastQ Screen uses the bundled config files by default, so HPC profiles only need to provide the database directory. (#114, @kelly-sovacool)
@@ -22,7 +21,7 @@
   - On Biowulf, an explicit `singularity` selection is no longer overridden, and either container engine reuses the shared CCBR image library.
   - The `singularity` profile forwards the configured proxy, SLURM, and other listed environment variables into containers.
 - Port the legacy RENEE user guide to the Quarto site and expand the Snakemake-to-Nextflow migration guide. (#122, @kelly-sovacool)
-- Reject unrecognized pipeline parameters, so a legacy spelling like `--small-rna` can no longer run with unintended settings. (#122, @kelly-sovacool)
+- Reject retired parameter spellings such as `--small_rna`, which could otherwise run with unintended settings. (#122, @kelly-sovacool)
 - Use the configured RSEM reference even when several indexes share a directory. (#128, @kelly-sovacool)
 
 ## RENEE 3.0.0-alpha.1

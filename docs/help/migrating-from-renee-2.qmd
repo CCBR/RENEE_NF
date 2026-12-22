@@ -116,18 +116,6 @@ so `--small-rna` and `--smallRna` mean the same thing on the command line.
 Check the [complete option mapping](#complete-option-mapping) before reusing a
 command that sets `--partition`, `--singularity-cache`, or `--forceall`.
 
-::: {.callout-warning}
-Don't use underscores in pipeline parameter names. For example, replace
-`--small_rna` with `--small-rna` on the command line. In YAML, write
-`smallRna: true`; in JSON, write `{"smallRna": true}`. Use `smallRna` for
-top-level `params` settings in Nextflow configs too. RENEE stops if it finds an
-old pipeline parameter name. If you submitted to SLURM without `--wait`, look
-for the error in the driver log.
-
-Leave sample sheet columns, keys inside `params.genomes` presets, and launcher
-options such as `--dry_run` and `renee cache --sif_cache` as they are.
-:::
-
 ## Quick start
 
 This paired-end command works in both RENEE 2 and RENEE 3:

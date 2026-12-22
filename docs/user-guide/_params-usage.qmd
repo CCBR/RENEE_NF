@@ -23,8 +23,7 @@ renee run --output analysis --input samplesheet.csv --genome hg38_36 \
 
 Create `params.yml` in a text editor. Use camelCase parameter names without
 dashes, one `name: value` per line. JSON parameter files use the same keys
-(for example, `{"smallRna": true}`). Retired snake_case spellings such as
-`small_rna` fail validation; see the [migration guide](../help/migrating-from-renee-2.qmd#parameter-names-on-the-cli-and-in-files).
+(for example, `{"smallRna": true}`).
 
 Use full paths for any files listed in the YAML:
 the launcher resolves the `-params-file` path before changing directories but
