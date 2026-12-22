@@ -1,5 +1,6 @@
 ## RENEE development version
 
+- Add `renee build --import-legacy-json` to convert RENEE 2 genome JSON files into configs for RENEE 3 runs. (#135, @kelly-sovacool)
 - Publish `results/pipeline_info/samplesheet.valid.csv` for both CSV and direct FASTQ inputs. (#134, @kelly-sovacool)
 - Selecting RENEE 2 in the docs version menu now opens the legacy Snakemake documentation. (#130, @kelly-sovacool)
 - Fix `CollectRnaSeqMetrics` failures when a STAR BAM contains contigs missing from the configured FASTA, as with `mm10_M25`. (#127, @kelly-sovacool)
