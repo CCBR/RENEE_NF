@@ -4,7 +4,7 @@ nextflow_workflow {
     script "../main.nf"
     workflow "CHECK_INPUT"
 
-    test("projectDir FASTQ paths resolve") {
+    test("CSV paths resolve in the read channel and validated samplesheet") {
         when {
             workflow {
                 """
@@ -16,8 +16,71 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
-                { assert workflow.out.reads[0][1].every { new File(it.toString()).exists() } }
+                { assert workflow.out.reads[0][1].every { new File(it.toString()).exists() } },
+                {
+                    assert path(workflow.out.samplesheet[0]).readLines() == [
+                        'sample,replicate,fastq_1,fastq_2',
+                        "WT,S1,${projectDir}/tests/test_data/WT_S1.R1.fastq.gz,${projectDir}/tests/test_data/WT_S1.R2.fastq.gz".toString()
+                    ]
+                }
             )
+        }
+    }
+
+    test("a legacy FASTQ list emits single-end metadata and resolves symlinks") {
+        when {
+            workflow {
+                """
+                def target = file('sequencer, "download".gz')
+                target.text = ''
+                java.nio.file.Files.createSymbolicLink(file('sample_1.fq.gz'), target)
+                input[0] = ['sample_1.fq.gz']
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            def (meta, reads) = workflow.out.reads[0]
+            assert meta == [id: 'sample', sample: 'sample', replicate: '', single_end: true]
+            assert reads.collect { new File(it.toString()).name } == ['sequencer, "download".gz']
+            assert path(workflow.out.samplesheet[0]).text.endsWith('/sequencer, ""download"".gz",\n')
+        }
+    }
+
+    test("a samplesheet with a missing FASTQ fails validation") {
+        when {
+            workflow {
+                """
+                def sheet = file('missing_read.csv')
+                sheet.text = 'sample,replicate,fastq_1,fastq_2\\nWT,,missing.R1.fastq.gz,\\n'
+                input[0] = sheet
+                """
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.stdout.any { it.contains("FASTQ file not found:") && it.contains("missing.R1.fastq.gz") }
+        }
+    }
+
+    test("sample and replicate labels must produce distinct sample IDs") {
+        when {
+            workflow {
+                """
+                def sheet = file('duplicate_ids.csv')
+                sheet.text = 'sample,replicate,fastq_1\\n' +
+                    'WT,S1,${projectDir}/tests/test_data/WT_S1.R1.fastq.gz\\n' +
+                    'WT_S1,,${projectDir}/tests/test_data/WT_S1.R1.fastq.gz\\n'
+                input[0] = sheet
+                """
+            }
+        }
+
+        then {
+            assert workflow.failed
+            assert workflow.stdout.any { it.contains("Duplicate sample ID WT_S1") }
         }
     }
 }

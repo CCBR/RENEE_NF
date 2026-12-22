@@ -5,7 +5,7 @@ class Utils {
     public static String genomeName(params) {
         return params.refName
             ? "${params.refName}_${params.gtfVer ?: 'custom'}"
-            : (params.genome ?: 'custom_genome')
+            : (LegacyInputs.genomeName(params.genome) ?: 'custom_genome')
     }
 
     // Shared download destination and analysis lookup directory.

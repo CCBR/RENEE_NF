@@ -109,10 +109,9 @@ from RENEE 2 to RENEE 3, give `--output` a new directory instead.
 
 ## Parameter names on the CLI and in files
 
-You can still use flags like `--small-rna` with `renee run`, `renee build`, or
-`nextflow run`. [Nextflow converts hyphenated flags to
-camelCase](https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251),
-so `--small-rna` and `--smallRna` mean the same thing on the command line.
+You can still use flags like `--small-rna` with `renee run` and `renee build`.
+On the command line, `--small-rna` and `--smallRna` mean the same thing.
+Use camelCase names such as `smallRna` in parameter files.
 Check the [complete option mapping](#complete-option-mapping) before reusing a
 command that sets `--partition`, `--singularity-cache`, or `--forceall`.
 
@@ -181,7 +180,7 @@ change those executor settings.
 | `--wait`                  | Unchanged                                 | Adds `sbatch --wait` so the launcher waits for the SLURM driver and reports its failure. Local execution always waits.                                                                                                                |
 | `--tmp-dir DIR`           | Unchanged                                 | Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with `-work-dir DIR`; do not delete it if you want to resume.                                                                                 |
 | `--partition NAME`        | `-profile student`                        | Removed. On Biowulf, `-profile student` sends tasks and the SLURM driver to the student partition with its limits. Use `-c` with `process.queue` for other partitions.                                                                |
-| `--time TIME`             | Unchanged                                 | SLURM walltime for the driver and maximum task walltime. Use `D-HH:MM:SS` or `HH:MM:SS` with the launcher. Direct Nextflow use also accepts durations such as `12 h` for tasks. Existing resource limits can further constrain tasks. |
+| `--time TIME`             | Unchanged                                 | SLURM walltime for the driver and maximum task walltime. Use `D-HH:MM:SS` or `HH:MM:SS`. Existing resource limits can further constrain tasks. |
 | `--max-jobs N`            | Unchanged                                 | Positive integer SLURM executor queue size. Defaults to 100, or 10 with the `student` profile.                                                                                                                                        |
 | `--threads N`             | Unchanged                                 | Positive integer local CPU budget and local per-task CPU cap; does not limit SLURM tasks. Defaults to 2, matching Snakemake's local `--cores` budget.                                                                                 |
 | Not available             | `--forceall`, `-F`                        | Start without Nextflow `-resume`, forcing new task execution.                                                                                                                                                                         |
@@ -301,16 +300,17 @@ profiles, so use `--sif-cache DIR` to choose a different directory there.
 
 You can give `--input` a list of FASTQs named the way you named them for RENEE 2:
 `sample.R1.fastq.gz`, `sample_R1_001.fastq.gz`, and `sample_1.fq.gz` all work.
-You can quote a glob pattern or let your shell expand it. For single-end
-data, give RENEE only the R1 files. As in RENEE 2, a FASTQ list can't contain
-duplicates, missing mates, or a mix of single- and paired-end samples.
+You can quote a glob pattern (for example, `--input 'reads/*.fastq.gz'`) or
+let your shell expand it. For single-end data, give RENEE only the R1 files.
+A FASTQ list can't contain duplicates, missing mates, or a mix of single- and
+paired-end samples.
 
-RENEE turns the list into `log/launcher_samplesheet.csv`, with absolute FASTQ
-paths and a blank `replicate` column. For example, `sample_R1_001.fastq.gz`
-gets the sample name `sample_001`, just as it did in RENEE 2. Use a samplesheet
-if you want to set sample names and replicates yourself, use other FASTQ
-naming conventions, or mix single- and paired-end data. If you fill in
-`replicate`, Nextflow uses `sample_replicate` as the sample ID:
+RENEE saves the validated inputs to `results/pipeline_info/samplesheet.valid.csv`
+whether you supplied a CSV or FASTQ files. For FASTQ lists, `replicate` is
+blank and `sample_R1_001.fastq.gz` gets the sample name `sample_001`, just as
+it did in RENEE 2. Use a samplesheet to set sample names and replicates
+yourself, use other FASTQ naming conventions, or mix single- and paired-end
+data. If you fill in `replicate`, RENEE uses `sample_replicate` as the sample ID:
 
 ```csv
 sample,replicate,fastq_1,fastq_2
@@ -324,12 +324,17 @@ example, a relative FASTQ path in a CSV starts from the launch directory, not
 from the CSV's directory. Use absolute paths to avoid surprises. The bundled
 samplesheets use `${projectDir}` placeholders.
 
-If all you have is a RENEE 2 reference JSON, pass `--genome custom.json`.
-RENEE reads `references.rnaseq` and writes `log/imported_genome.config` without
-changing your JSON. Make sure the reference paths still exist and that the
-files work with your tools and containers; importing the JSON doesn't check
-that. If you already have a Nextflow reference config, `--genome NAME.config`
-is shorthand for `-c NAME.config --genome NAME`.
+If all you have is a RENEE 2 reference JSON, pass `--genome custom.json` to
+`renee run`. RENEE reads `references.rnaseq` and
+writes `log/imported_genome.config` without changing the JSON. Relative paths
+inside the JSON are resolved from the directory where you typed the command.
+Make sure the reference files still exist and work with your tools and
+containers. If you already have a Nextflow reference config,
+`renee run --genome NAME.config` is shorthand for `-c NAME.config --genome NAME`.
+
+Nextflow checks these inputs when the workflow starts. For a SLURM run, use
+`--wait` to get input errors back in the terminal, or check the driver log
+after submitting.
 
 ## Output, profiles, and resuming
 

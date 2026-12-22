@@ -47,7 +47,7 @@ libraries. `--small-rna` requires all libraries to be single-end.
 ## Or pass legacy FASTQ names directly
 
 If the files already follow `sample.R1.fastq.gz` and `sample.R2.fastq.gz`
-naming, the launcher can make the samplesheet for you:
+naming, you can pass the FASTQs to `renee run`:
 
 ```bash
 renee run --input 'reads/*.R?.fastq.gz' --genome hg38_36 \
@@ -58,5 +58,9 @@ The quoted pattern matches files such as `WT_S1.R1.fastq.gz` and
 `WT_S1.R2.fastq.gz` (`.fq.gz` also works); the text before `.R1` becomes the
 sample name. Single-end data works too if every sample has only an R1 file. Use
 a samplesheet instead for arbitrary filenames or mixed single- and paired-end
-libraries. For long-term reproducibility, keep a copy
-of the samplesheet alongside your [pipeline parameters](params.qmd).
+libraries.
+
+RENEE records the samples and FASTQ paths it used in
+`results/pipeline_info/samplesheet.valid.csv`, for both CSV and direct FASTQ
+input. Keep it alongside your [pipeline parameters](params.qmd) to reproduce
+the run.
