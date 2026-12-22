@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Reference Genomes – RENEE</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../user-guide/output.html" rel="next">
+<link href="../user-guide/params.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-2c229b35ee45d20854aa10b86a2471d0.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1e301069f73e79db995f62b051ce6bf2.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-34c0d094362b71e1f1366f9be9cd525d.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-636c3b44e8d89343f9f7bd065f97a3a7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<meta name="version-selector:versions-file" content="versions.json">
+<meta name="version-selector:placement" content="navbar-left">
+
+
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">RENEE</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/CCBR/RENEE_NF"> <i class="bi bi-github" role="img" aria-label="CCBR/RENEE_NF on GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User guide</a></li><li class="breadcrumb-item"><a href="../user-guide/genomes.html">Reference Genomes</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../theory.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">RNA-seq theory</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">User guide</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Toggle section: User guide">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/getting-started.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting started</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/test-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run RENEE with test data</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/preparing-files.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preparing input files</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/params.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Pipeline Parameters</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/genomes.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Reference Genomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/output.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Output files</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../user-guide/monitoring-runs.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Monitoring runs</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../cli/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Command line</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Toggle section: Command line">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/init.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">init</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/run.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">run</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/build.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">build</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/cache.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">cache</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../cli/gui.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">gui</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Help</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Toggle section: Help">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/faq.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">FAQ</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/troubleshooting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Troubleshooting</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/migrating-from-renee-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Migrating from RENEE 2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../help/getting-help.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Getting help</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">About</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Toggle section: About">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../citation.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Citation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributors.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Contributors</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../contributing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to contribute</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../license.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">License</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../changelog.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Changelog</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#reference-genomes" id="toc-reference-genomes" class="nav-link active" data-scroll-target="#reference-genomes">Supported reference genomes</a></li>
+  <li><a href="#build-a-custom-reference" id="toc-build-a-custom-reference" class="nav-link" data-scroll-target="#build-a-custom-reference">Custom reference genomes</a>
+  <ul class="collapse">
+  <li><a href="#download-the-genome-and-annotation" id="toc-download-the-genome-and-annotation" class="nav-link" data-scroll-target="#download-the-genome-and-annotation">Download the genome and annotation</a></li>
+  <li><a href="#build-the-reference" id="toc-build-the-reference" class="nav-link" data-scroll-target="#build-the-reference">Build the reference</a></li>
+  <li><a href="#use-the-custom-reference" id="toc-use-the-custom-reference" class="nav-link" data-scroll-target="#use-the-custom-reference">Use the custom reference</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/genomes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../user-guide/getting-started.html">User guide</a></li><li class="breadcrumb-item"><a href="../user-guide/genomes.html">Reference Genomes</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Reference Genomes</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>On <a href="https://hpc.nih.gov/">Biowulf</a> and FRCE, RENEE provides pre-built reference genomes. Use a preset name with <code>--genome</code> or select it in the <a href="../cli/gui.html">graphical interface</a>. The default is <code>hg38_36</code>.</p>
+<p>The preset name identifies the assembly and annotation release. Human presets use GRCh37 (<code>hg19</code>) or GRCh38 (<code>hg38</code>); mouse presets use GRCm38 (<code>mm10</code>) or GRCm39 (<code>mm39</code>). See <a href="https://www.gencodegenes.org/human/">GENCODE human</a> and <a href="https://www.gencodegenes.org/mouse/">GENCODE mouse</a><sup>1</sup> for release details. <code>mCalJac1_2021</code> is the <a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_011100555.1/">white-tufted-ear marmoset</a> preset, and <code>mmul10_108</code> is the <a href="https://ftp.ensembl.org/pub/release-108/gtf/macaca_mulatta/">rhesus macaque Ensembl 108</a> preset.</p>
+<p>All hg19 and hg38 indices were built using the <a href="https://gdc.cancer.gov/about-data/gdc-data-processing/gdc-reference-files">NCI Genomic Data Commons reference fasta</a>, which contains the primary genome from Encode plus virus and decoy sequences. The hg38 fasta files were downloaded from the GDC with virus and decoy sequences already added, while these sequences were manually added to the hg19 fasta from Encode. See details in the <a href="https://github.com/CCBR/build-renee-refs">build-renee-refs repository</a>.</p>
+<section id="reference-genomes" class="level2">
+<h2 class="anchored" data-anchor-id="reference-genomes">Supported reference genomes</h2>
+<p>This list is generated from the genome configs in <a href="https://github.com/CCBR/RENEE_NF/tree/main/conf/genomes"><code>conf/genomes/</code></a>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Genome (<code>--genome</code>)</th>
+<th>Biowulf annotation file</th>
+<th>FRCE annotation file</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>hg19_19</code></td>
+<td><code>gencode.v19.annotation.gtf</code></td>
+<td><code>gencode.v19.annotation.gtf</code></td>
+</tr>
+<tr class="even">
+<td><code>hg19_36</code></td>
+<td><code>gencode.v36lift37.annotation.gtf</code></td>
+<td><code>gencode.v36lift37.annotation.gtf</code></td>
+</tr>
+<tr class="odd">
+<td><code>hg38_30</code></td>
+<td><code>gencode.v30.primary_assembly.annotation.gtf</code></td>
+<td><code>gencode.v30.primary_assembly.annotation.gtf</code></td>
+</tr>
+<tr class="even">
+<td><code>hg38_34</code></td>
+<td><code>gencode.v34.primary_assembly.annotation.gtf</code></td>
+<td><code>gencode.v34.primary_assembly.annotation.gtf</code></td>
+</tr>
+<tr class="odd">
+<td><code>hg38_36</code></td>
+<td><code>gencode.v36.primary_assembly.annotation.gtf</code></td>
+<td><code>gencode.v36.primary_assembly.annotation.gtf</code></td>
+</tr>
+<tr class="even">
+<td><code>hg38_38</code></td>
+<td><code>gencode.v38.primary_assembly.annotation.gtf</code></td>
+<td><code>gencode.v38.primary_assembly.annotation.gtf</code></td>
+</tr>
+<tr class="odd">
+<td><code>hg38_41</code></td>
+<td><code>gencode.v41.primary_assembly.annotation.gtf</code></td>
+<td><code>gencode.v41.primary_assembly.annotation.gtf</code></td>
+</tr>
+<tr class="even">
+<td><code>hg38_45</code></td>
+<td><code>gencode.v45.primary_assembly.annotation.gtf</code></td>
+<td><code>gencode.v45.primary_assembly.annotation.gtf</code></td>
+</tr>
+<tr class="odd">
+<td><code>hg38_48</code></td>
+<td><code>gencode.v48.primary_assembly.annotation.gtf.reformat.gtf</code></td>
+<td>Not available</td>
+</tr>
+<tr class="even">
+<td><code>mCalJac1_2021</code></td>
+<td><code>GCF_011100555.1_mCalJa1.2.pat.X_genomic.gtf.reformat.gtf</code></td>
+<td>Not available</td>
+</tr>
+<tr class="odd">
+<td><code>mm10_M21</code></td>
+<td><code>M21.gtf</code></td>
+<td><code>M21.gtf</code></td>
+</tr>
+<tr class="even">
+<td><code>mm10_M23</code></td>
+<td><code>M23.gtf</code></td>
+<td><code>M23.gtf</code></td>
+</tr>
+<tr class="odd">
+<td><code>mm10_M25</code></td>
+<td><code>gencode.vM25.annotation.gtf</code></td>
+<td><code>M25.gtf</code></td>
+</tr>
+<tr class="even">
+<td><code>mm39_M36</code></td>
+<td><code>gencode.vM36.primary_assembly.annotation.gtf.reformat.gtf</code></td>
+<td>Not available</td>
+</tr>
+<tr class="odd">
+<td><code>mm39_M37</code></td>
+<td><code>gencode.vM37.primary_assembly.annotation.gtf.reformat.gtf</code></td>
+<td>Not available</td>
+</tr>
+<tr class="even">
+<td><code>mmul10_108</code></td>
+<td><code>mmul10_108.gtf</code></td>
+<td>Not available</td>
+</tr>
+</tbody>
+</table>
+<p>Give the genome name from the <strong>Genome</strong> column to <code>--genome</code>. See the full configuration paths below for details on each cluster.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Biowulf</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">FRCE</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<section id="hg19_19" class="level4">
+<h4 class="anchored" data-anchor-id="hg19_19"><code>hg19_19</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/GRCh37.p13.genome.d1.vd1.genome.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/gencode.v19.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/rsemref/hg19_19</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/hg19_19.rRNA_interval_list</code></li>
+<li>organism: <code>hg19</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_19/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg19_hs37d5_GRCh37_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg19_hs37d5_GRCh37_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg19_hs37d5_GRCh37_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg19_36" class="level4">
+<h4 class="anchored" data-anchor-id="hg19_36"><code>hg19_36</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/GRCh37.p13.genome.d1.vd1.genome.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/gencode.v36lift37.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/rsemref/hg19_36lift37</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/hg19_36lift37.rRNA_interval_list</code></li>
+<li>organism: <code>hg19</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg19_36lift37/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg19_hs37d5_GRCh37_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg19_hs37d5_GRCh37_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg19_hs37d5_GRCh37_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_30" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_30"><code>hg38_30</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/gencode.v30.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/rsemref/hg38_30</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/hg38_30.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_30/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_34" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_34"><code>hg38_34</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/gencode.v34.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/rsemref/hg38_34</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/hg38_34.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_34/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_36" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_36"><code>hg38_36</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/gencode.v36.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/rsemref/hg38_36</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/hg38_36.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_36/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_38" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_38"><code>hg38_38</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/gencode.v38.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/rsemref/hg38_38</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/hg38_38.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_38/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_41" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_41"><code>hg38_41</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/gencode.v41.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/rsemref/hg38_41</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/hg38_41.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_41/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_45" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_45"><code>hg38_45</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/gencode.v45.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/rsemref/hg38_45</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/hg38_45.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_45/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_48" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_48"><code>hg38_48</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/gencode.v48.primary_assembly.annotation.gtf.reformat.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/rsemref/hg38_48</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/hg38_48.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/GDC_refs/hg38_48/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mcaljac1_2021" class="level4">
+<h4 class="anchored" data-anchor-id="mcaljac1_2021"><code>mCalJac1_2021</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/GCF_011100555.1_mCalJa1.2.pat.X_genomic.fna</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/GCF_011100555.1_mCalJa1.2.pat.X_genomic.gtf.reformat.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/rsemref/mCalJac1_2021</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/mCalJac1_2021.rRNA_interval_list</code></li>
+<li>organism: <code>mCalJac1</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mCalJac1_2021/transcripts.protein_coding_only.bed12</code></li>
+</ul>
+</section>
+<section id="mm10_m21" class="level4">
+<h4 class="anchored" data-anchor-id="mm10_m21"><code>mm10_M21</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/mm10.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/M21.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/rsemref/mm10_M21</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/mm10_M21.rRNA_interval_list</code></li>
+<li>organism: <code>mm10</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M21/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_mm10_GRCm38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_mm10_GRCm38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_mm10_GRCm38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mm10_m23" class="level4">
+<h4 class="anchored" data-anchor-id="mm10_m23"><code>mm10_M23</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/mm10.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/M23.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/rsemref/mm10_M23</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/mm10_M23.rRNA_interval_list</code></li>
+<li>organism: <code>mm10</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M23/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_mm10_GRCm38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_mm10_GRCm38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_mm10_GRCm38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mm10_m25" class="level4">
+<h4 class="anchored" data-anchor-id="mm10_m25"><code>mm10_M25</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm10_basic/indexes/mm10.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/GTFs/mm10/gencode.vM25.annotation.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/rsemref/mm10_M25</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/mm10_M25.rRNA_interval_list</code></li>
+<li>organism: <code>mm10</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mm10/M25/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_mm10_GRCm38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_mm10_GRCm38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_mm10_GRCm38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mm39_m36" class="level4">
+<h4 class="anchored" data-anchor-id="mm39_m36"><code>mm39_M36</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/GRCm39.primary_assembly.genome.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/gencode.vM36.primary_assembly.annotation.gtf.reformat.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/rsemref/mm39_M36</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/mm39_M36.rRNA_interval_list</code></li>
+<li>organism: <code>mm39</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M36/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_mm39_GRCm39_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_mm39_GRCm39_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_mm39_GRCm39_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mm39_m37" class="level4">
+<h4 class="anchored" data-anchor-id="mm39_m37"><code>mm39_M37</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/GRCm39.primary_assembly.genome.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/gencode.vM37.primary_assembly.annotation.gtf.reformat.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/rsemref/mm39_M37</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/mm39_M37.rRNA_interval_list</code></li>
+<li>organism: <code>mm39</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/db/PipeDB/Indices/mm39_M37/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/blacklist_mm39_GRCm39_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/cytobands_mm39_GRCm39_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/data/CCBR_Pipeliner/db/PipeDB/arriba/arriba_v2.4.0/database/protein_domains_mm39_GRCm39_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mmul10_108" class="level4">
+<h4 class="anchored" data-anchor-id="mmul10_108"><code>mmul10_108</code></h4>
+<ul>
+<li>fasta: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/mmul10.fa</code></li>
+<li>genes_gtf: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/mmul10_108.gtf</code></li>
+<li>star_index: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/refFlat.txt</code></li>
+<li>bed_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/genes.ref.bed</code></li>
+<li>gene_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/karyobeds/</code></li>
+<li>karyoploter: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/rsemref/mmul10</code></li>
+<li>rrna_list: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/mmul10.rRNA_interval_list</code></li>
+<li>organism: <code>mmul10</code></li>
+<li>tin_ref: <code>/data/CCBR_Pipeliner/Pipelines/RENEE/resources/mmul10/mmul10_108/transcripts.protein_coding_only.bed12</code></li>
+</ul>
+</section>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<section id="hg19_19-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg19_19-1"><code>hg19_19</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/GRCh37.p13.genome.d1.vd1.genome.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/gencode.v19.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/rsemref/hg19_19</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/hg19_19.rRNA_interval_list</code></li>
+<li>organism: <code>hg19</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_19/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg19_hs37d5_GRCh37_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg19_hs37d5_GRCh37_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg19_hs37d5_GRCh37_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg19_36-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg19_36-1"><code>hg19_36</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/GRCh37.p13.genome.d1.vd1.genome.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/gencode.v36lift37.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/rsemref/hg19_36lift37</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/hg19_36lift37.rRNA_interval_list</code></li>
+<li>organism: <code>hg19</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg19_36lift37/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg19_hs37d5_GRCh37_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg19_hs37d5_GRCh37_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg19_hs37d5_GRCh37_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_30-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_30-1"><code>hg38_30</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/gencode.v30.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/rsemref/hg38_30</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/hg38_30.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_30/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_34-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_34-1"><code>hg38_34</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/gencode.v34.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/rsemref/hg38_34</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/hg38_34.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_34/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_36-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_36-1"><code>hg38_36</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/gencode.v36.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/rsemref/hg38_36</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/hg38_36.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_36/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_38-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_38-1"><code>hg38_38</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/gencode.v38.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/rsemref/hg38_38</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/hg38_38.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_38/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_41-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_41-1"><code>hg38_41</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/gencode.v41.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/rsemref/hg38_41</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/hg38_41.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_41/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="hg38_45-1" class="level4">
+<h4 class="anchored" data-anchor-id="hg38_45-1"><code>hg38_45</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/GRCh38.d1.vd1.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/gencode.v45.primary_assembly.annotation.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/rsemref/hg38_45</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/hg38_45.rRNA_interval_list</code></li>
+<li>organism: <code>hg38</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/db/GDC_refs/hg38_45/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_hg38_GRCh38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_hg38_GRCh38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_hg38_GRCh38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mm10_m21-1" class="level4">
+<h4 class="anchored" data-anchor-id="mm10_m21-1"><code>mm10_M21</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/mm10.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/M21.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/rsemref/mm10_M21</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/mm10_M21.rRNA_interval_list</code></li>
+<li>organism: <code>mm10_M21</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M21/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_mm10_GRCm38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_mm10_GRCm38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_mm10_GRCm38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mm10_m23-1" class="level4">
+<h4 class="anchored" data-anchor-id="mm10_m23-1"><code>mm10_M23</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/mm10.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/M23.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/rsemref/mm10_M23</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/mm10_M23.rRNA_interval_list</code></li>
+<li>organism: <code>mm10_M23</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M23/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_mm10_GRCm38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_mm10_GRCm38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_mm10_GRCm38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+<section id="mm10_m25-1" class="level4">
+<h4 class="anchored" data-anchor-id="mm10_m25-1"><code>mm10_M25</code></h4>
+<ul>
+<li>fasta: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/mm10.fa</code></li>
+<li>genes_gtf: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/M25.gtf</code></li>
+<li>star_index: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/STAR/2.7.6a/genome</code></li>
+<li>annotate: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/annotate.genes.txt</code></li>
+<li>annotate_isoforms: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/annotate.isoforms.txt</code></li>
+<li>refflat: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/refFlat.txt</code></li>
+<li>bed_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/genes.ref.bed</code></li>
+<li>gene_info: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/geneinfo.bed</code></li>
+<li>qualimap_info: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/qualimap_info.txt</code></li>
+<li>karyobeds: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/karyobeds/</code></li>
+<li>karyoploter: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/karyoplot_gene_coordinates.txt</code></li>
+<li>rsem_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/rsemref/mm10_M25</code></li>
+<li>rrna_list: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/mm10_M25.rRNA_interval_list</code></li>
+<li>organism: <code>mm10_M25</code></li>
+<li>tin_ref: <code>/mnt/projects/CCBR-Pipelines/pipelines/RENEE/resources/mm10/M25/transcripts.protein_coding_only.bed12</code></li>
+<li>fusion_blacklist: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/blacklist_mm10_GRCm38_v2.4.0.tsv.gz</code></li>
+<li>fusion_cytoband: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/cytobands_mm10_GRCm38_v2.4.0.tsv</code></li>
+<li>fusion_protdomain: <code>/mnt/projects/CCBR-Pipelines/db/arriba/arriba_v2.4.0/database/protein_domains_mm10_GRCm38_v2.4.0.gff3</code></li>
+</ul>
+</section>
+</div>
+</div>
+</div>
+<p>The genome configs are maintained in the <a href="https://github.com/CCBR/RENEE_NF/tree/main/conf/genomes"><code>conf/genomes/</code></a> directory. Newer annotation versions may be available upon request; contact <a href="mailto:CCBR_Pipeliner@mail.nih.gov">CCBR_Pipeliner@mail.nih.gov</a>. See <a href="../theory.html#references">References</a> for the GENCODE citation.</p>
+</section>
+<section id="build-a-custom-reference" class="level2">
+<h2 class="anchored" data-anchor-id="build-a-custom-reference">Custom reference genomes</h2>
+<p>A <strong>reference</strong> combines a genome sequence (FASTA) with a matching gene annotation (GTF). On Biowulf and FRCE, check the <a href="#reference-genomes">prebuilt references</a> first. You only need to build a custom reference if your genome and annotation combination is unavailable. If it would benefit other RENEE users, consider <a href="https://github.com/CCBR/RENEE_NF/issues">requesting it on GitHub</a>.</p>
+<section id="download-the-genome-and-annotation" class="level3">
+<h3 class="anchored" data-anchor-id="download-the-genome-and-annotation">Download the genome and annotation</h3>
+<p>This example shows how to build a reference from <a href="https://www.gencodegenes.org/">GENCODE</a> on a Slurm cluster. GRCh38 with GENCODE release 36 is already available on Biowulf as <code>hg38_36</code>; use the example as a model for a combination that is not available. Choose the <code>PRI</code> genome FASTA and matching annotation, which contain the primary chromosomes and scaffolds, rather than the <code>CHR</code> files.</p>
+<p>On Biowulf, <a href="../user-guide/getting-started.html#grab-an-interactive-node">start an interactive session</a> and move to a directory with enough space before building:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /data/<span class="va">$USER</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/GRCh38.primary_assembly.genome.fa.gz</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-d</span> GRCh38.primary_assembly.genome.fa.gz</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_36/gencode.v36.primary_assembly.annotation.gtf.gz</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-d</span> gencode.v36.primary_assembly.annotation.gtf.gz</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="build-the-reference" class="level3">
+<h3 class="anchored" data-anchor-id="build-the-reference">Build the reference</h3>
+<p>Load RENEE as described in <a href="../user-guide/getting-started.html">Getting started</a>. Preview the build locally, then submit the full build:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref-fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-name</span> hg38 <span class="dt">\</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf-ver</span> 36 <span class="dt">\</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/hg38_36 <span class="dt">\</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> local <span class="at">-preview</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref-fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-name</span> hg38 <span class="dt">\</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf-ver</span> 36 <span class="dt">\</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/hg38_36 <span class="dt">\</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>See <a href="../cli/build.html"><code>renee build</code></a> for options and examples for other systems.</p>
+</section>
+<section id="use-the-custom-reference" class="level3">
+<h3 class="anchored" data-anchor-id="use-the-custom-reference">Use the custom reference</h3>
+<p>When the build finishes, pass the path to the generated <code>.config</code> file to <code>--genome</code> instead of a preset name:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> samplesheet.csv <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> /data/<span class="va">$USER</span>/hg38_36/results/genome/hg38_36.config <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/my_rnaseq_project <span class="dt">\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>See <a href="../cli/run.html"><code>renee run</code></a> for additional options.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ccbr\.github\.io\/RENEE_NF");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../user-guide/params.html" class="pagination-link" aria-label="Pipeline Parameters">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Pipeline Parameters</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../user-guide/output.html" class="pagination-link" aria-label="Output files">
+        <span class="nav-page-text">Output files</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Copyright © 2023 <a href="https://github.com/CCBR">CCR Collaborative Bioinformatics Resource</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/CCBR/RENEE_NF/edit/main/docs/user-guide/genomes.qmd" class="toc-action"><i class="bi bi-github"></i>Edit this page</a></li><li><a href="https://github.com/CCBR/RENEE_NF/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://bioinformatics.ccr.cancer.gov/">
+<p>bioinformatics.ccr.cancer.gov</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-contrib/version-selector-1.0.0/version-selector.js"></script>
+</body></html>
