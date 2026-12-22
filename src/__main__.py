@@ -351,42 +351,14 @@ def build(
 @click.option("--dry-run", "--dry_run", is_flag=True)
 def cache(sif_cache, dry_run):
     """Cache workflow containers using the detected cluster's Nextflow profile."""
-    destination = pathlib.Path(sif_cache).expanduser().resolve() if sif_cache else None
-    cluster = ccbr_tools.pipeline.nextflow.get_hpc()
-    profile = cluster.name if cluster else "singularity"
-    command = [
-        "nextflow",
-        "inspect",
-        str(repo_base("main.nf")),
-        "-profile",
-        profile,
-        "-format",
-        "json",
-    ]
-    if destination:
-        command.append(f"--sif-cache={destination}")
-    if not dry_run:
-        command.append("-concretize")
     try:
-        inspection = subprocess.run(command, check=True, capture_output=True, text=True)
-        processes = json.loads(inspection.stdout)["processes"]
-        images = sorted(
-            {process["container"] for process in processes if process.get("container")}
+        images = ccbr_tools.pipeline.nextflow.cache_images(
+            repo_base("main.nf"), destination=sif_cache or None, dry_run=dry_run
         )
-        if not images:
-            raise click.ClickException(
-                "Nextflow inspection did not report any containers."
-            )
-        for image in images:
-            click.echo(image)
-    except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as error:
-        detail = (
-            # Nextflow may report errors on stdout rather than stderr.
-            "\n".join(filter(None, (error.stderr, error.stdout))).strip()
-            if isinstance(error, subprocess.CalledProcessError)
-            else str(error)
-        )
-        raise click.ClickException(f"Container caching failed: {detail}") from error
+    except (OSError, RuntimeError) as error:
+        raise click.ClickException(f"Container caching failed: {error}") from error
+    for image in images:
+        click.echo(image)
 
 
 @click.command()

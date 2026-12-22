@@ -566,7 +566,7 @@ def test_cache_inspection(tmp_path, monkeypatch, site, profile):
             stdout=json.dumps({"processes": [{"container": "quay.io/org/tool:1"}]})
         )
     )
-    monkeypatch.setattr("src.__main__.subprocess.run", process)
+    monkeypatch.setattr("ccbr_tools.pipeline.nextflow.subprocess.run", process)
     destination = tmp_path / "cache"
     expected = [
         "nextflow",
@@ -577,7 +577,7 @@ def test_cache_inspection(tmp_path, monkeypatch, site, profile):
         "-format",
         "json",
     ]
-    invoke("cache", "--dry-run")
+    assert invoke("cache", "--dry-run") == "quay.io/org/tool:1\n"
     assert process.call_args.args[0] == expected
     invoke("cache", "--sif-cache", str(destination))
     assert process.call_args.args[0] == [
@@ -585,6 +585,21 @@ def test_cache_inspection(tmp_path, monkeypatch, site, profile):
         f"--sif-cache={destination}",
         "-concretize",
     ]
+
+
+def test_cache_inspection_failure(monkeypatch):
+    monkeypatch.setattr("ccbr_tools.pipeline.nextflow.get_hpc", lambda: None)
+    process = Mock(
+        side_effect=subprocess.CalledProcessError(
+            1, ["nextflow"], output="Cannot pull image"
+        )
+    )
+    monkeypatch.setattr("ccbr_tools.pipeline.nextflow.subprocess.run", process)
+    result = CliRunner().invoke(cli, ["cache"])
+
+    assert result.exit_code == 1
+    assert "Error: Container caching failed:" in result.output
+    assert "Cannot pull image" in result.output
 
 
 def test_invalid_mode(tmp_path):
