@@ -109,8 +109,7 @@ from RENEE 2 to RENEE 3, give `--output` a new directory instead.
 
 ## Parameter names on the CLI and in files
 
-You can still use flags like `--small-rna` with `renee run` and `renee build`.
-On the command line, `--small-rna` and `--smallRna` mean the same thing.
+Both `renee run` and `renee build` accept `--small-rna` and `--smallRna`.
 Use camelCase names such as `smallRna` in parameter files.
 Check the [complete option mapping](#complete-option-mapping) before reusing a
 command that sets `--partition`, `--singularity-cache`, or `--forceall`.
@@ -167,7 +166,7 @@ change those executor settings.
 | ------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--input FILE [FILE ...]` | Same, or `--input samplesheet.csv`        | Legacy FASTQ lists are converted to a samplesheet automatically. See input details below.                                                                                                                                             |
 | `--output DIR`            | Unchanged                                 | Working/launch directory, not the published-results directory. Defaults to the current directory; see directory layout below.                                                                                                         |
-| `--genome NAME`           | Unchanged                                 | Default is `hg38_36`; available presets depend on the profile. Also accepts a genome config made by `renee build`. RENEE 2 reference JSON files are not supported.                                                                    |
+| `--genome NAME`           | Unchanged                                 | Defaults to `hg38_36`. Presets vary by profile. For a custom reference, pass the config from `renee build`. RENEE 2 reference JSON files won't work.                                                                                  |
 | `--small-rna`             | Unchanged                                 | Single-end small RNA analysis. Cannot be combined with `--star-2-pass-basic`.                                                                                                                                                         |
 | `--star-2-pass-basic`     | Unchanged                                 | Per-sample STAR two-pass mode rather than pooled splice junctions.                                                                                                                                                                    |
 | `--dry-run`               | `-preview`; `--dry-run` and `--dry_run` still accepted | Use `--mode local -preview` to see the workflow without executing tasks. It does not list the exact jobs Snakemake would run. The legacy flag maps to `-preview`. |
@@ -300,10 +299,10 @@ profiles, so use `--sif-cache DIR` to choose a different directory there.
 
 You can give `--input` a list of FASTQs named the way you named them for RENEE 2:
 `sample.R1.fastq.gz`, `sample_R1_001.fastq.gz`, and `sample_1.fq.gz` all work.
-You can quote a glob pattern (for example, `--input 'reads/*.fastq.gz'`) or
-let your shell expand it. For single-end data, give RENEE only the R1 files.
-A FASTQ list can't contain duplicates, missing mates, or a mix of single- and
-paired-end samples.
+Quote a glob (for example, `--input 'reads/*.fastq.gz'`) or let your shell
+expand it. For single-end data, pass only R1 files. For paired-end data, pass
+both mates for every sample. Don't list a file twice or mix single- and
+paired-end samples in the same FASTQ list.
 
 RENEE saves the validated inputs to `results/pipeline_info/samplesheet.valid.csv`
 whether you supplied a CSV or FASTQ files. For FASTQ lists, `replicate` is
@@ -324,15 +323,14 @@ example, a relative FASTQ path in a CSV starts from the launch directory, not
 from the CSV's directory. Use absolute paths to avoid surprises. The bundled
 samplesheets use `${projectDir}` placeholders.
 
-RENEE 3 can't read RENEE 2 reference JSON files. If you built a custom
-reference with RENEE 2, rebuild it with `renee build` from the same FASTA and
-GTF (see [Reference building](#reference-building-build)), then pass the
-generated config with `renee run --genome NAME.config`. That's shorthand for
+RENEE 3 can't read RENEE 2 reference JSON files. To use a custom reference from
+RENEE 2, rebuild it from the original FASTA and GTF with `renee build` (see
+[Reference building](#reference-building-build)). Pass the new config with
+`renee run --genome NAME.config`, which is shorthand for
 `-c NAME.config --genome NAME`.
 
-Nextflow checks these inputs when the workflow starts. For a SLURM run, use
-`--wait` to get input errors back in the terminal, or check the driver log
-after submitting.
+Nextflow checks inputs when the workflow starts. On SLURM, pass `--wait` to see
+input errors in your terminal, or check the driver log after submitting.
 
 ## Output, profiles, and resuming
 
