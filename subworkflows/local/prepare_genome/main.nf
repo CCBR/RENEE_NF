@@ -30,22 +30,8 @@ workflow PREPARE_GENOME {
 
         ch_genome_conf = Channel.empty()
 
-        if (params.genome?.toString()?.endsWith('.json')) {
-            error """
-            RENEE 3 no longer accepts RENEE 2 reference JSON files (--genome ${params.genome}).
-            Run `renee build` with your FASTA and GTF to create a Nextflow genome config,
-            then pass it with `renee run --genome path/to/NAME.config`.
-            """
-        }
-
+        // main.nf validates the genome parameters before any channels start.
         def genome_config = !params.genomeFasta && params.genome && params.genomes ? params.genomes[params.genome] : null
-        if (!genome_config && !(params.genomeFasta && params.genesGtf)) {
-            error """
-            Either specify a genome in `conf/genomes.conf`,
-            or specify both `--genome-fasta` and `--genes-gtf`
-            to build a custom STAR reference for bulk RNA-seq.
-            """
-        }
 
         def ref_meta = [id: genome_config ? params.genome : 'reference']
         def fasta_path = file(genome_config ? genome_config.fasta : params.genomeFasta, checkIfExists: true)
