@@ -26,6 +26,7 @@ Setting up the RENEE build pipeline is fast and easy! In its most basic form,
 
 ```text
 $ renee build [--help] \
+              [--import-legacy-json LEGACY_JSON] \
               [--shared-resources SHARED_RESOURCES] [--small-genome] \
               [-preview | -stub | --dry-run] [--mode {slurm,local}] [--wait] \
               [--partition PARTITION] [--time TIME] \
@@ -37,16 +38,18 @@ $ renee build [--help] \
               --ref-gtf REF_GTF \
               --gtf-ver GTF_VER \
               --output OUTPUT
+
+$ renee build --import-legacy-json LEGACY_JSON --output OUTPUT
 ```
 
 The synopsis for each command shows its options and their usage. Optional
 options are shown in square brackets.
 
-You **must** provide the genome sequence of the reference assembly in FASTA
-format via the `--ref-fa` argument, a short name for the reference genome via
-`--ref-name`, a gene annotation for the same assembly via `--ref-gtf`, a name or
-version for the gene annotation via `--gtf-ver`, and an output directory to store
-the built reference files via `--output`.
+To build a new reference, provide the genome sequence in FASTA format with
+`--ref-fa`, a short reference name with `--ref-name`, a gene annotation for the
+same assembly with `--ref-gtf`, a name or version for the annotation with
+`--gtf-ver`, and an output directory with `--output`. To convert an existing
+RENEE 2 reference instead, use `--import-legacy-json` and `--output`.
 
 For [human](https://www.gencodegenes.org/human/) and
 [mouse](https://www.gencodegenes.org/mouse/) data, we highly recommend
@@ -67,6 +70,8 @@ completes, pass this file to the `--genome` option of
 Matching reference flags keep their hyphens (for example, `--ref-fa`).
 The build now produces a `.config` file instead of a `.json`
 file, and it is written to the `results/genome/` folder inside `--output`.
+To reuse an existing RENEE 2 custom reference, convert its JSON with
+`--import-legacy-json` as described below.
 :::
 
 You can always use the `-h` option for information on a specific command.
@@ -162,6 +167,25 @@ argument will result in an error.
 Each of the following arguments is optional. If you are running the pipeline
 outside of Biowulf or FRCE, the `--shared-resources` option only needs to be
 provided once. This downloads reference files that are shared across genomes.
+
+[]{#import-legacy-json}
+`--import-legacy-json LEGACY_JSON`
+
+> **Convert a RENEE 2 reference JSON without rebuilding its indexes.**
+>
+> _type: file_
+>
+> Reads the `references.rnaseq` section and writes a Nextflow genome config to
+> `{OUTPUT}/results/genome/{JSON_NAME}.config`. The import fails if that config
+> already exists. Paths in the JSON are resolved from the directory where you
+> run the command. The referenced paths must exist.
+> This converts the config only; it does not rebuild or check compatibility of
+> reference indexes with RENEE 3 tools. If you need fresh indexes, use the
+> standard `renee build --ref-fa ... --ref-gtf ...` options instead.
+>
+> **_Example:_** `renee build --import-legacy-json custom.json --output custom-reference`
+
+---
 
 []{#shared-resources}
 `--shared-resources SHARED_RESOURCES`
