@@ -1,4 +1,4 @@
-## RENEE development version
+## RENEE 3.0.0-alpha.2
 
 - Add `renee build --import-legacy-json` to convert RENEE 2 genome JSON files into configs for RENEE 3 runs. (#135, @kelly-sovacool)
 - Publish `results/pipeline_info/samplesheet.valid.csv` for both CSV and direct FASTQ inputs. (#134, @kelly-sovacool)
