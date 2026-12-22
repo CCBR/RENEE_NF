@@ -587,21 +587,21 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="synopsis" class="level2">
 <h2 class="anchored" data-anchor-id="synopsis">Synopsis</h2>
 <pre class="text"><code>$ renee build [--help] \
-              [--shared_resources SHARED_RESOURCES] [--small_genome] \
+              [--shared-resources SHARED_RESOURCES] [--small-genome] \
               [-preview | -stub | --dry-run] [--mode {slurm,local}] [--wait] \
               [--partition PARTITION] [--time TIME] \
               [--singularity-cache SINGULARITY_CACHE] \
-              [--sif_cache SIF_CACHE] [--tmp_dir TMP_DIR] \
+              [--sif-cache SIF_CACHE] [--tmp-dir TMP_DIR] \
               [-profile PROFILE] \
-              --ref_fa REF_FA \
-              --ref_name REF_NAME \
-              --ref_gtf REF_GTF \
-              --gtf_ver GTF_VER \
+              --ref-fa REF_FA \
+              --ref-name REF_NAME \
+              --ref-gtf REF_GTF \
+              --gtf-ver GTF_VER \
               --output OUTPUT</code></pre>
 <p>The synopsis for each command shows its options and their usage. Optional options are shown in square brackets.</p>
-<p>You <strong>must</strong> provide the genome sequence of the reference assembly in FASTA format via the <code>--ref_fa</code> argument, a short name for the reference genome via <code>--ref_name</code>, a gene annotation for the same assembly via <code>--ref_gtf</code>, a name or version for the gene annotation via <code>--gtf_ver</code>, and an output directory to store the built reference files via <code>--output</code>.</p>
+<p>You <strong>must</strong> provide the genome sequence of the reference assembly in FASTA format via the <code>--ref-fa</code> argument, a short name for the reference genome via <code>--ref-name</code>, a gene annotation for the same assembly via <code>--ref-gtf</code>, a name or version for the gene annotation via <code>--gtf-ver</code>, and an output directory to store the built reference files via <code>--output</code>.</p>
 <p>For <a href="https://www.gencodegenes.org/human/">human</a> and <a href="https://www.gencodegenes.org/mouse/">mouse</a> data, we highly recommend downloading the latest available <strong>PRI</strong> genome assembly and the matching gene annotation from <a href="https://www.gencodegenes.org/">GENCODE</a>. These reference files contain chromosome and scaffold sequences.</p>
-<p>The build pipeline creates a configuration file that tells <code>renee <b>run</b></code> where to find all of the reference files it needs. Its name depends on the values given to <code>--ref_name</code> and <code>--gtf_ver</code>: <code>{OUTPUT}/results/genome/{REF_NAME}_{GTF_VER}.config</code>. Once the build pipeline completes, pass this file to the <code>--genome</code> option of <code>renee <b>run</b></code>.</p>
+<p>The build pipeline creates a configuration file that tells <code>renee <b>run</b></code> where to find all of the reference files it needs. Its name depends on the values given to <code>--ref-name</code> and <code>--gtf-ver</code>: <code>{OUTPUT}/results/genome/{REF_NAME}_{GTF_VER}.config</code>. Once the build pipeline completes, pass this file to the <code>--genome</code> option of <code>renee <b>run</b></code>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -612,44 +612,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The options are the same, but spelled with <strong>underscores</strong> (<code>--ref_fa</code> instead of <code>--ref-fa</code>). The build now produces a <code>.config</code> file instead of a <code>.json</code> file, and it is written to the <code>results/genome/</code> folder inside <code>--output</code>.</p>
+<p>Matching reference flags keep their hyphens (for example, <code>--ref-fa</code>). The build now produces a <code>.config</code> file instead of a <code>.json</code> file, and it is written to the <code>results/genome/</code> folder inside <code>--output</code>.</p>
 </div>
 </div>
 <p>You can always use the <code>-h</code> option for information on a specific command.</p>
 <section id="required-arguments" class="level3">
 <h3 class="anchored" data-anchor-id="required-arguments">Required arguments</h3>
 <p>Each of the following arguments is required. Failure to provide a required argument will result in an error.</p>
-<p><code>--ref_fa REF_FA</code></p>
+<p><code>--ref-fa REF_FA</code></p>
 <blockquote class="blockquote">
 <p><strong>Genomic FASTA file of the reference genome.</strong></p>
 <p><em>type: file</em></p>
-<p>The genome sequence of the reference assembly in FASTA format. If you are downloading from GENCODE, select the <em>PRI</em> genome FASTA file, which contains the primary genome assembly (chromosomes and scaffolds). This file should not be compressed; unzip it with <code>gzip -d</code> first. Sequence names (chromosome names) in this file must match the sequence names in the GTF file given to <code>--ref_gtf</code>.</p>
-<p><strong><em>Example:</em></strong> <code>--ref_fa GRCh38.primary_assembly.genome.fa</code></p>
+<p>The genome sequence of the reference assembly in FASTA format. If you are downloading from GENCODE, select the <em>PRI</em> genome FASTA file, which contains the primary genome assembly (chromosomes and scaffolds). This file should not be compressed; unzip it with <code>gzip -d</code> first. Sequence names (chromosome names) in this file must match the sequence names in the GTF file given to <code>--ref-gtf</code>.</p>
+<p><strong><em>Example:</em></strong> <code>--ref-fa GRCh38.primary_assembly.genome.fa</code></p>
 </blockquote>
 <hr>
-<p><code>--ref_name REF_NAME</code></p>
+<p><code>--ref-name REF_NAME</code></p>
 <blockquote class="blockquote">
 <p><strong>Name of the reference genome.</strong></p>
 <p><em>type: string</em></p>
 <p>A short name for the reference genome. This can be the common name of the assembly. Common examples for model organisms: mm10, mm39, hg38, rn6, danRer11, dm6, canFam3, sacCer3, ce11.</p>
 <p>If the name contains one of the following (in any case): <code>hg19</code>, <code>hs37d</code>, <code>grch37</code>, <code>hg38</code>, <code>hs38d</code>, <code>grch38</code>, <code>mm10</code>, <code>grcm38</code>, <code>mm39</code>, or <code>grcm39</code>, RENEE uses Arriba’s matching fusion blacklist and annotation files for gene fusion detection.</p>
-<p><strong><em>Example:</em></strong> <code>--ref_name hg38</code></p>
+<p><strong><em>Example:</em></strong> <code>--ref-name hg38</code></p>
 </blockquote>
 <hr>
-<p><code>--ref_gtf REF_GTF</code></p>
+<p><code>--ref-gtf REF_GTF</code></p>
 <blockquote class="blockquote">
 <p><strong>Gene annotation (GTF) file for the reference genome.</strong></p>
 <p><em>type: file</em></p>
-<p>The reference genome’s gene annotation in GTF format. If you are downloading from GENCODE, select the <em>PRI</em> GTF file, which contains gene annotations for the primary assembly (chromosomes and scaffolds). This file should not be compressed. Sequence names (column 1) in this file must match the sequence names in the FASTA file given to <code>--ref_fa</code>. If your source only provides a GFF3 file, get a matching GTF from the provider or convert it with a tool such as <a href="https://github.com/gpertea/gffread">gffread</a>.</p>
-<p><strong><em>Example:</em></strong> <code>--ref_gtf gencode.v36.primary_assembly.annotation.gtf</code></p>
+<p>The reference genome’s gene annotation in GTF format. If you are downloading from GENCODE, select the <em>PRI</em> GTF file, which contains gene annotations for the primary assembly (chromosomes and scaffolds). This file should not be compressed. Sequence names (column 1) in this file must match the sequence names in the FASTA file given to <code>--ref-fa</code>. If your source only provides a GFF3 file, get a matching GTF from the provider or convert it with a tool such as <a href="https://github.com/gpertea/gffread">gffread</a>.</p>
+<p><strong><em>Example:</em></strong> <code>--ref-gtf gencode.v36.primary_assembly.annotation.gtf</code></p>
 </blockquote>
 <hr>
-<p><code>--gtf_ver GTF_VER</code></p>
+<p><code>--gtf-ver GTF_VER</code></p>
 <blockquote class="blockquote">
 <p><strong>Version of the gene annotation (GTF) file provided.</strong></p>
 <p><em>type: string or int</em></p>
 <p>The version of the gene annotation. If you are using a GTF file from GENCODE, use the release number (for example <em>M25</em> for mouse or <em>36</em> for human). Visit <a href="https://www.gencodegenes.org/">gencodegenes.org</a> for more details.</p>
-<p><strong><em>Example:</em></strong> <code>--gtf_ver 36</code></p>
+<p><strong><em>Example:</em></strong> <code>--gtf-ver 36</code></p>
 </blockquote>
 <hr>
 <p><code>--output OUTPUT</code></p>
@@ -662,26 +662,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="build-options" class="level3">
 <h3 class="anchored" data-anchor-id="build-options">Build options</h3>
-<p>Each of the following arguments is optional. If you are running the pipeline outside of Biowulf or FRCE, the <code>--shared_resources</code> option only needs to be provided once. This downloads reference files that are shared across genomes.</p>
-<p><span id="shared-resources"></span> <code>--shared_resources SHARED_RESOURCES</code></p>
+<p>Each of the following arguments is optional. If you are running the pipeline outside of Biowulf or FRCE, the <code>--shared-resources</code> option only needs to be provided once. This downloads reference files that are shared across genomes.</p>
+<p><span id="shared-resources"></span> <code>--shared-resources SHARED_RESOURCES</code></p>
 <blockquote class="blockquote">
 <p><strong>Local path to shared resources.</strong></p>
 <p><em>type: path</em></p>
-<p>The pipeline uses a set of shared reference files that are reused across reference genomes: databases for Kraken2 and FastQ Screen (contamination screening), and for Arriba (gene fusions). When given to <code>renee build</code>, these files are <strong>downloaded</strong> to this path. They only need to be downloaded once; we recommend storing them in a shared location that other people can access. If you are running the pipeline on Biowulf or FRCE, you do NOT need to download them. On other systems, give the same path to <code>renee run --shared_resources</code> every time you run the pipeline.</p>
+<p>The pipeline uses a set of shared reference files that are reused across reference genomes: databases for Kraken2 and FastQ Screen (contamination screening), and for Arriba (gene fusions). When given to <code>renee build</code>, these files are <strong>downloaded</strong> to this path. They only need to be downloaded once; we recommend storing them in a shared location that other people can access. If you are running the pipeline on Biowulf or FRCE, you do NOT need to download them. On other systems, give the same path to <code>renee run --shared-resources</code> every time you run the pipeline.</p>
 <p>To download only the shared resources, without building a genome:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--build_shared_resources_only</span> <span class="dt">\</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--shared_resources</span> /data/shared/renee <span class="dt">\</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--build-shared-resources-only</span> <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--shared-resources</span> /data/shared/renee <span class="dt">\</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/renee-database-build <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The folder will contain <code>fastq_screen_db/</code>, <code>20180907_standard_kraken2/</code>, and <code>arriba_v2.5.0/database/</code>. The download is large, so make sure you have enough space.</p>
-<p><strong><em>Example:</em></strong> <code>--shared_resources /data/shared/renee</code></p>
+<p><strong><em>Example:</em></strong> <code>--shared-resources /data/shared/renee</code></p>
 </blockquote>
 <hr>
-<p><code>--small_genome</code></p>
+<p><code>--small-genome</code></p>
 <blockquote class="blockquote">
 <p><strong>Builds a small genome index.</strong></p>
 <p><em>type: boolean</em></p>
 <p>Accepted for compatibility with RENEE 2, but no longer needed: STAR’s index settings are now adjusted automatically for the size of every custom genome, including small genomes.</p>
-<p><strong><em>Example:</em></strong> <code>--small_genome</code></p>
+<p><strong><em>Example:</em></strong> <code>--small-genome</code></p>
 </blockquote>
 </section>
 <section id="orchestration-options" class="level3">
@@ -695,7 +695,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><code>-stub</code></p>
 <blockquote class="blockquote">
 <p><strong>Test the build with a stub run.</strong></p>
-<p>Use <code>--mode local</code> and a separate output directory. If you also test the shared database build, give it a separate <code>--shared_resources</code> path so placeholder files do not mix with real databases. See <a href="../cli/run.html#orchestration-options"><code>renee run</code> orchestration options</a> for how Nextflow runs stubs.</p>
+<p>Use <code>--mode local</code> and a separate output directory. If you also test the shared database build, give it a separate <code>--shared-resources</code> path so placeholder files do not mix with real databases. See <a href="../cli/run.html#orchestration-options"><code>renee run</code> orchestration options</a> for how Nextflow runs stubs.</p>
 <p><strong><em>Example:</em></strong> <code>--output reference-stub --mode local -stub</code></p>
 </blockquote>
 <hr>
@@ -720,11 +720,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong><em>Example:</em></strong> <code>--partition norm --time 12:00:00</code></p>
 </blockquote>
 <hr>
-<p><code>--singularity-cache SINGULARITY_CACHE</code>, <code>--sif_cache SIF_CACHE</code>, <code>--tmp_dir TMP_DIR</code></p>
+<p><code>--singularity-cache SINGULARITY_CACHE</code>, <code>--sif-cache SIF_CACHE</code>, <code>--tmp-dir TMP_DIR</code></p>
 <blockquote class="blockquote">
 <p><strong>Container and scratch locations.</strong></p>
 <p>Same as for <a href="../cli/run.html#orchestration-options"><code>renee run</code></a>.</p>
-<p><strong><em>Example:</em></strong> <code>--sif_cache /data/$USER/SIFs</code></p>
+<p><strong><em>Example:</em></strong> <code>--sif-cache /data/$USER/SIFs</code></p>
 </blockquote>
 </section>
 <section id="misc-options" class="level3">
@@ -755,44 +755,44 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-d</span> GRCh38.primary_assembly.genome.fa.gz gencode.v36.primary_assembly.annotation.gtf.gz</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2.) Preview the build locally</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref_fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_name</span> hg38 <span class="dt">\</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf_ver</span> 36 <span class="dt">\</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref-fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-name</span> hg38 <span class="dt">\</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf-ver</span> 36 <span class="dt">\</span></span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/refs/hg38_36 <span class="dt">\</span></span>
 <span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> local <span class="at">-preview</span></span>
 <span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 3.) Build the reference files</span></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref_fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_name</span> hg38 <span class="dt">\</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf_ver</span> 36 <span class="dt">\</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref-fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-name</span> hg38 <span class="dt">\</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf-ver</span> 36 <span class="dt">\</span></span>
 <span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/refs/hg38_36 <span class="dt">\</span></span>
 <span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="generic-slurm-cluster" class="level3">
 <h3 class="anchored" data-anchor-id="generic-slurm-cluster">Generic SLURM cluster</h3>
-<p>The first time you build a reference on a cluster other than Biowulf or FRCE, also download the shared resources by adding <code>--shared_resources</code>, and select your container engine with <code>-profile</code>.</p>
+<p>The first time you build a reference on a cluster other than Biowulf or FRCE, also download the shared resources by adding <code>--shared-resources</code>, and select your container engine with <code>-profile</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 0.) Grab an interactive node (do not run on head node)</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Make sure nextflow, singularity (or apptainer), and renee are in your $PATH.</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 1.) Preview the build locally</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref_fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_name</span> hg38 <span class="dt">\</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf_ver</span> 36 <span class="dt">\</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref-fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-name</span> hg38 <span class="dt">\</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf-ver</span> 36 <span class="dt">\</span></span>
 <span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/refs/hg38_36 <span class="dt">\</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--shared_resources</span> /data/shared/renee <span class="dt">\</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">--shared-resources</span> /data/shared/renee <span class="dt">\</span></span>
 <span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">-profile</span> singularity <span class="dt">\</span></span>
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> local <span class="at">-preview</span></span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Step 2.) Build the reference files and download the shared resources</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref_fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_name</span> hg38 <span class="dt">\</span></span>
-<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf_ver</span> 36 <span class="dt">\</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref-fa</span> GRCh38.primary_assembly.genome.fa <span class="dt">\</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-name</span> hg38 <span class="dt">\</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-gtf</span> gencode.v36.primary_assembly.annotation.gtf <span class="dt">\</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">--gtf-ver</span> 36 <span class="dt">\</span></span>
 <span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/refs/hg38_36 <span class="dt">\</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">--shared_resources</span> /data/shared/renee <span class="dt">\</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">--shared-resources</span> /data/shared/renee <span class="dt">\</span></span>
 <span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">-profile</span> singularity <span class="dt">\</span></span>
 <span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
@@ -802,13 +802,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> /data/<span class="va">$USER</span>/refs/hg38_36/results/genome/hg38_36.config <span class="dt">\</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/RENEE_hg38 <span class="dt">\</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Add <code>--shared_resources /data/shared/renee</code> and <code>-profile singularity</code> when running outside of Biowulf and FRCE.</p>
+<p>Add <code>--shared-resources /data/shared/renee</code> and <code>-profile singularity</code> when running outside of Biowulf and FRCE.</p>
 </section>
 </section>
 <section id="special-cases" class="level2">
 <h2 class="anchored" data-anchor-id="special-cases">Special cases</h2>
 <ul>
-<li><strong>Combining a host genome with spike-ins or a transgene:</strong> make sure the sequence names and gene/transcript IDs in the two sets of files are different, then concatenate the FASTA files and the GTF files before building. If you need to rename sequences, <code>--rename_contigs</code> accepts a two-column, tab-separated file of old and new names and applies it to both the FASTA and the GTF.</li>
+<li><strong>Combining a host genome with spike-ins or a transgene:</strong> make sure the sequence names and gene/transcript IDs in the two sets of files are different, then concatenate the FASTA files and the GTF files before building. If you need to rename sequences, <code>--rename-contigs</code> accepts a two-column, tab-separated file of old and new names and applies it to both the FASTA and the GTF.</li>
 <li><strong>Other organisms:</strong> gene fusion detection only runs for paired-end samples with a human or mouse reference that has matching Arriba resources. All other steps work for any organism with a genome FASTA and GTF.</li>
 </ul>
 

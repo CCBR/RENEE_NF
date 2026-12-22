@@ -599,7 +599,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>RENEE 3 runs on Nextflow instead of Snakemake. The <code>renee</code> command is the same, but pipeline options now use underscores instead of hyphens (for example, <code>--star_2_pass_basic</code> instead of <code>--star-2-pass-basic</code>) and you will find logs and results in different places. See <a href="../help/migrating-from-renee-2.html">Migrating from RENEE 2</a> for a side-by-side comparison.</p>
+<p>RENEE 3 runs on Nextflow instead of Snakemake. The <code>renee</code> command is the same, and matching pipeline flags such as <code>--star-2-pass-basic</code> still work. You will find logs and results in different places. See <a href="../help/migrating-from-renee-2.html">Migrating from RENEE 2</a> for a side-by-side comparison.</p>
 </div>
 </div>
 </section>
@@ -694,7 +694,7 @@ treated,1,/data/myproject/reads/trt1_R1.fastq.gz,/data/myproject/reads/trt1_R2.f
 </section>
 <section id="set-pipeline-parameters" class="level3">
 <h3 class="anchored" data-anchor-id="set-pipeline-parameters">Set pipeline parameters</h3>
-<p>Add pipeline parameters to <code>renee run</code> to customize the analysis. For example, add <code>--create_nidap_folder</code> to collect files for a portable NIDAP directory.</p>
+<p>Add pipeline parameters to <code>renee run</code> to customize the analysis. For example, add <code>--create-nidap-folder</code> to collect files for a portable NIDAP directory.</p>
 <p>To reuse analysis settings, <a href="../user-guide/params.html#save-choices-in-a-yaml-file">save them in a YAML file</a> and load it with <code>-params-file params.yml</code>. See the <a href="../user-guide/params.html">Pipeline parameters guide</a> for command-line syntax and defaults.</p>
 <p>Prefer pointing and clicking? See the <a href="../cli/gui.html">graphical interface</a>.</p>
 

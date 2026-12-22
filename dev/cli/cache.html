@@ -598,7 +598,7 @@ Tip
 <blockquote class="blockquote">
 <p><strong>Use a different directory for container images.</strong></p>
 <p><em>type: path</em></p>
-<p>If you set a custom directory, pass the same path as <code>--sif_cache</code> to <code>renee run</code> or <code>renee build</code>. <code>renee cache</code> also accepts <code>--sif_cache</code> as an alternate spelling.</p>
+<p>If you set a custom directory, pass the same path as <code>--sif-cache</code> to <code>renee run</code> or <code>renee build</code>. <code>renee cache</code> also accepts <code>--sif_cache</code> as an alternate spelling.</p>
 <p><strong><em>Example:</em></strong> <code>--sif-cache /data/$USER/cache</code></p>
 </blockquote>
 <p><code>-h, --help</code></p>
@@ -637,7 +637,7 @@ Tip
 <span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> samplesheet.csv <span class="dt">\</span></span>
 <span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> /data/<span class="va">$USER</span>/RENEE_hg38 <span class="dt">\</span></span>
 <span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">--sif_cache</span> /data/<span class="va">$USER</span>/cache <span class="dt">\</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">--sif-cache</span> /data/<span class="va">$USER</span>/cache <span class="dt">\</span></span>
 <span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>On a cluster other than Biowulf or FRCE, also add your container profile, for example <code>-profile singularity</code>, to <code>renee run</code>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -650,7 +650,7 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>RENEE 3 uses different container file names, so a cache made by RENEE 2 is not reused. Create a new cache with RENEE 3. The <code>--sif_cache</code> folder (shareable, ready-made images) is different from <code>--singularity-cache</code> (your private download cache).</p>
+<p>RENEE 3 uses different container file names, so a cache made by RENEE 2 is not reused. Create a new cache with RENEE 3. The <code>--sif-cache</code> folder (shareable, ready-made images) is different from <code>--singularity-cache</code> (your private download cache).</p>
 </div>
 </div>
 

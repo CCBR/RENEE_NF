@@ -607,7 +607,7 @@ treated,1,/data/myproject/reads/trt1_R1.fastq.gz,/data/myproject/reads/trt1_R2.f
 </tbody>
 </table>
 <p>With a replicate label, output files use <code>sample_replicate</code>, such as <code>control_1</code>; without one, they use <code>sample</code>. Keep these final names unique and stick to letters, numbers, and underscores. The labels identify libraries; they do not tell RENEE to compare conditions.</p>
-<p>Paths must be readable from the compute nodes. Use absolute paths (beginning with <code>/</code>) inside the CSV: relative paths are resolved from the run directory selected by <code>--output</code>, not from the CSV’s directory. Single- and paired-end rows can be mixed in a CSV, but steps that require paired reads skip single-end libraries. <code>--small_rna</code> requires all libraries to be single-end.</p>
+<p>Paths must be readable from the compute nodes. Use absolute paths (beginning with <code>/</code>) inside the CSV: relative paths are resolved from the run directory selected by <code>--output</code>, not from the CSV’s directory. Single- and paired-end rows can be mixed in a CSV, but steps that require paired reads skip single-end libraries. <code>--small-rna</code> requires all libraries to be single-end.</p>
 </section>
 <section id="or-pass-legacy-fastq-names-directly" class="level2">
 <h2 class="anchored" data-anchor-id="or-pass-legacy-fastq-names-directly">Or pass legacy FASTQ names directly</h2>

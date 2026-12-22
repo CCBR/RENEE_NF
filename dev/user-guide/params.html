@@ -582,26 +582,27 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="set-parameters-on-the-command-line">Set parameters on the command line</h2>
 <p>A <code>renee run</code> command can combine three kinds of options:</p>
 <ul>
-<li><strong>Pipeline parameters</strong> select what to analyze and how. <code>--input</code> selects the samplesheet, <code>--genome</code> selects the reference, and <code>--create_nidap_folder</code> collects files for NIDAP. Use two hyphens and match the parameter name’s capitalization (for example, <code>--outputDir</code>). Pass a boolean flag on its own to set it to <code>true</code>.</li>
+<li><strong>Pipeline parameters</strong> select what to analyze and how. <code>--input</code> selects the samplesheet, <code>--genome</code> selects the reference, and <code>--create-nidap-folder</code> collects files for NIDAP. Use two leading hyphens. Nextflow maps hyphenated flags to camelCase: <code>--small-rna</code> and <code>--smallRna</code> are equivalent. Pass a boolean flag on its own to set it to <code>true</code>.</li>
 <li><strong>RENEE launcher options</strong> control how RENEE starts the run. <code>--output</code> sets the run directory, and <code>--mode</code> chooses between running locally and submitting to Slurm.</li>
 <li><strong>Nextflow options</strong> control the workflow engine and use one hyphen. <code>-preview</code> shows the workflow without running tasks, and <code>-params-file</code> loads pipeline parameters from YAML.</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--output</span> analysis <span class="at">--input</span> samplesheet.csv <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--create_nidap_folder</span> <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--create-nidap-folder</span> <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="save-choices-in-a-yaml-file" class="level2">
 <h2 class="anchored" data-anchor-id="save-choices-in-a-yaml-file">Save choices in a YAML file</h2>
-<p>Create <code>params.yml</code> in a text editor. Use parameter names without the dashes, one <code>name: value</code> per line. Use full paths for any files listed in the YAML: the launcher resolves the <code>-params-file</code> path before changing directories but does not rewrite paths inside it.</p>
+<p>Create <code>params.yml</code> in a text editor. Use camelCase parameter names without dashes, one <code>name: value</code> per line. JSON parameter files use the same keys (for example, <code>{"smallRna": true}</code>). Retired snake_case spellings such as <code>small_rna</code> fail validation; see the <a href="../help/migrating-from-renee-2.html#parameter-names-on-the-cli-and-in-files">migration guide</a>.</p>
+<p>Use full paths for any files listed in the YAML: the launcher resolves the <code>-params-file</code> path before changing directories but does not rewrite paths inside it.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">input</span><span class="kw">:</span><span class="at"> /data/myproject/samplesheet.csv</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">genome</span><span class="kw">:</span><span class="at"> hg38_36</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">create_nidap_folder</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">createNidapFolder</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Replace the example input path with yours. Put only pipeline parameters in the YAML file; keep RENEE launcher and Nextflow options on the command line:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--output</span> analysis <span class="at">-params-file</span> params.yml <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Once the preview looks right, remove <code>-preview</code> and switch to <code>--mode slurm</code> to submit to a cluster. Command-line pipeline values override the same keys in the parameter file. To pass a legacy FASTQ list or import a legacy <code>.json</code> genome reference, use <code>--input</code> or <code>--genome</code> on the command line so the launcher can convert it.</p>
 </section>
 <section id="resources-and-nextflow-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="resources-and-nextflow-configuration">Resources and Nextflow configuration</h2>
-<p><code>--threads</code> controls the local CPU budget. <code>--max_memory</code>, <code>--max_cpus</code>, and <code>--max_time</code> set resource caps; they are not requests to increase every task’s resources. For site-specific scheduler settings or a per-process override, pass a Nextflow config with <code>-c my-site.config</code>. See <a href="https://www.nextflow.io/docs/latest/config.html">Nextflow configuration</a> and <a href="../help/troubleshooting.html">Troubleshooting</a> before adjusting a failed task.</p>
+<p><code>--threads</code> controls the local CPU budget. <code>--max-memory</code>, <code>--max-cpus</code>, and <code>--max-time</code> set resource caps; they are not requests to increase every task’s resources. For site-specific scheduler settings or a per-process override, pass a Nextflow config with <code>-c my-site.config</code>. See <a href="https://www.nextflow.io/docs/latest/config.html">Nextflow configuration</a> and <a href="../help/troubleshooting.html">Troubleshooting</a> before adjusting a failed task.</p>
 </section>
 <section id="parameter-reference" class="level2">
 <h2 class="anchored" data-anchor-id="parameter-reference">Parameter reference</h2>
@@ -629,39 +630,39 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>ref_fa</code></td>
-<td>Legacy-compatible alias for genome_fasta.</td>
+<td><code>refFa</code></td>
+<td>Legacy-compatible alias for genomeFasta.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><code>ref_gtf</code></td>
-<td>Legacy-compatible alias for genes_gtf.</td>
+<td><code>refGtf</code></td>
+<td>Legacy-compatible alias for genesGtf.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>ref_name</code></td>
-<td>Reference name; combined with gtf_ver to name the built genome.</td>
+<td><code>refName</code></td>
+<td>Reference name; combined with gtfVer to name the built genome.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><code>gtf_ver</code></td>
-<td>Annotation version used with ref_name.</td>
+<td><code>gtfVer</code></td>
+<td>Annotation version used with refName.</td>
 <td><code>string</code> | <code>integer</code> | <code>number</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>small_genome</code></td>
+<td><code>smallGenome</code></td>
 <td>During a reference build, scale STAR genomeSAindexNbases to the genome size instead of using 14.</td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
@@ -669,7 +670,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>shared_resources</code></td>
+<td><code>sharedResources</code></td>
 <td>Shared database root. Build mode downloads databases here; analysis reuses FastQ Screen, Kraken2 and Arriba resources here.</td>
 <td><code>string</code></td>
 <td></td>
@@ -677,7 +678,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>create_nidap_folder</code></td>
+<td><code>createNidapFolder</code></td>
 <td>Copy RNA and MultiQC reports and gene/isoform FPKM tables into a portable NIDAP directory.</td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
@@ -693,7 +694,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>max_jobs</code></td>
+<td><code>maxJobs</code></td>
 <td>Maximum tasks queued by the executor. Defaults to 100 on SLURM, or 10 with the student profile.</td>
 <td><code>integer</code></td>
 <td></td>
@@ -709,7 +710,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>tmp_dir</code></td>
+<td><code>tmpDir</code></td>
 <td>Task scratch directory. Nextflow’s persistent work directory is controlled separately with -work-dir.</td>
 <td><code>string</code></td>
 <td></td>
@@ -717,7 +718,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>sif_cache</code></td>
+<td><code>sifCache</code></td>
 <td>Nextflow Singularity/Apptainer image cache directory.</td>
 <td><code>string</code></td>
 <td></td>
@@ -725,7 +726,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>site_kraken2_db_dir</code></td>
+<td><code>siteKraken2DbDir</code></td>
 <td>Site profile’s fallback Kraken2 database directory.</td>
 <td><code>string</code></td>
 <td></td>
@@ -775,7 +776,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>star_index</code></td>
+<td><code>starIndex</code></td>
 <td>Path to STAR genome index directory. If unset, the pipeline attempts params.genomes[genome].star_index.</td>
 <td><code>string</code></td>
 <td></td>
@@ -783,7 +784,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>star_gtf</code></td>
+<td><code>starGtf</code></td>
 <td>Path to GTF annotation for STAR. If unset, the pipeline attempts params.genomes[genome].genes_gtf.</td>
 <td><code>string</code></td>
 <td></td>
@@ -791,7 +792,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>star_pass1_args</code></td>
+<td><code>starPass1Args</code></td>
 <td>Additional command-line arguments passed to nf-core STAR_ALIGN in pass 1.</td>
 <td><code>string</code></td>
 <td></td>
@@ -799,7 +800,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>star_pass2_args</code></td>
+<td><code>starPass2Args</code></td>
 <td>Additional command-line arguments appended to STAR in pass 2.</td>
 <td><code>string</code></td>
 <td></td>
@@ -807,7 +808,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>star_2_pass_basic</code></td>
+<td><code>star2PassBasic</code></td>
 <td>Run STAR in per-sample two-pass basic mode (–twopassMode Basic) instead of the default multi-sample two-pass alignment.</td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
@@ -815,15 +816,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>small_rna</code></td>
-<td>Use ENCODE’s recommendations for single-end small RNA libraries (rRNA-depleted and size-selected below 200 bp). Reads are trimmed to a minimum length of 16 bp and aligned in a single STAR pass. Cannot be combined with star_2_pass_basic.</td>
+<td><code>smallRna</code></td>
+<td>Use ENCODE’s recommendations for single-end small RNA libraries (rRNA-depleted and size-selected below 200 bp). Reads are trimmed to a minimum length of 16 bp and aligned in a single STAR pass. Cannot be combined with star2PassBasic.</td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>picard_strand_specificity</code></td>
+<td><code>picardStrandSpecificity</code></td>
 <td>Strand specificity passed to Picard CollectRnaSeqMetrics. (accepted: <code>NONE</code> | <code>FIRST_READ_TRANSCRIPTION_STRAND</code> | <code>SECOND_READ_TRANSCRIPTION_STRAND</code>)</td>
 <td><code>string</code></td>
 <td><code>SECOND_READ_TRANSCRIPTION_STRAND</code></td>
@@ -847,7 +848,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td>yes</td>
 </tr>
 <tr class="even">
-<td><code>publish_dir_mode</code></td>
+<td><code>publishDirMode</code></td>
 <td>How to publish results. The default (link) creates hard links, which remain readable after work/ is removed. Keep work/ to resume a run. Use copy when the work and results directories are on different filesystems. (accepted: <code>link</code> | <code>copy</code> | <code>move</code> | <code>copyNoFollow</code> | <code>rellink</code> | <code>symlink</code>)</td>
 <td><code>string</code></td>
 <td><code>link</code></td>
@@ -881,23 +882,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>genome_fasta</code></td>
-<td>Path to reference genome FASTA file. Required when building a custom reference with –genes_gtf.</td>
+<td><code>genomeFasta</code></td>
+<td>Path to reference genome FASTA file. Required when building a custom reference with –genes-gtf.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><code>genes_gtf</code></td>
-<td>Path to gene annotation GTF file. Required when building a custom reference with –genome_fasta.</td>
+<td><code>genesGtf</code></td>
+<td>Path to gene annotation GTF file. Required when building a custom reference with –genome-fasta.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>rename_contigs</code></td>
+<td><code>renameContigs</code></td>
 <td>Path to a two-column tab-delimited file mapping old contig names (column 1) to new contig names (column 2). Applied to both the FASTA and GTF when building a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -914,15 +915,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>annotate</code></td>
-<td>Path to annotate.genes.txt for a custom genome. Used when supplying a custom genome via –genome_fasta/–genes_gtf.</td>
+<td>Path to annotate.genes.txt for a custom genome. Used when supplying a custom genome via –genome-fasta/–genes-gtf.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><code>annotate_isoforms</code></td>
-<td>Path to annotate.isoforms.txt for a custom genome. Used when supplying a custom genome via –genome_fasta/–genes_gtf.</td>
+<td><code>annotateIsoforms</code></td>
+<td>Path to annotate.isoforms.txt for a custom genome. Used when supplying a custom genome via –genome-fasta/–genes-gtf.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
@@ -930,14 +931,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td><code>refflat</code></td>
-<td>Path to refFlat.txt for a custom genome. Used when supplying a custom genome via –genome_fasta/–genes_gtf.</td>
+<td>Path to refFlat.txt for a custom genome. Used when supplying a custom genome via –genome-fasta/–genes-gtf.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="even">
-<td><code>bed_ref</code></td>
+<td><code>bedRef</code></td>
 <td>Path to genes.ref.bed for RSeQC when using a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -945,7 +946,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>qualimap_info</code></td>
+<td><code>qualimapInfo</code></td>
 <td>Path to qualimap_info.txt for a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -969,15 +970,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>rsem_ref</code></td>
-<td>Path prefix to a pre-built RSEM reference (e.g.&nbsp;/path/to/rsemref/hg38_30). Used when supplying a custom genome via –genome_fasta/–genes_gtf.</td>
+<td><code>rsemRef</code></td>
+<td>Path prefix to a pre-built RSEM reference (e.g.&nbsp;/path/to/rsemref/hg38_30). Used when supplying a custom genome via –genome-fasta/–genes-gtf.</td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>rrna_list</code></td>
+<td><code>rrnaList</code></td>
 <td>Path to an rRNA interval list for a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -985,7 +986,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>tin_ref</code></td>
+<td><code>tinRef</code></td>
 <td>Path to transcripts.protein_coding_only.bed12 for RSeQC TIN when using a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -993,7 +994,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>fusion_blacklist</code></td>
+<td><code>fusionBlacklist</code></td>
 <td>Path to an Arriba fusion blacklist file for a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -1001,7 +1002,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>fusion_cytoband</code></td>
+<td><code>fusionCytoband</code></td>
 <td>Path to an Arriba cytobands file for a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -1009,7 +1010,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>fusion_protdomain</code></td>
+<td><code>fusionProtdomain</code></td>
 <td>Path to an Arriba protein domains GFF3 file for a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -1017,7 +1018,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>fusion_known_fusions</code></td>
+<td><code>fusionKnownFusions</code></td>
 <td>Path to an Arriba known fusions file for a custom genome.</td>
 <td><code>string</code></td>
 <td></td>
@@ -1025,7 +1026,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>index_dir</code></td>
+<td><code>indexDir</code></td>
 <td>Root directory containing pre-built genome indices. Used by HPC profiles (biowulf, frce) to locate references when –genome is set.</td>
 <td><code>string</code></td>
 <td></td>
@@ -1041,7 +1042,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>build_shared_resources_only</code></td>
+<td><code>buildSharedResourcesOnly</code></td>
 <td>When true, download and publish only the shared FastQ Screen and Kraken2 databases without preparing a genome or analyzing samples.</td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
@@ -1049,15 +1050,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>download_shared_resources</code></td>
-<td>With –build, also download and publish the shared FastQ Screen, Kraken2, and Arriba databases to <outputdir>/shared_resources, alongside a shared_resources.config a later analysis run can <code>-c</code> in directly. Has no effect with –build_shared_resources_only, which always downloads them.</outputdir></td>
+<td><code>downloadSharedResources</code></td>
+<td>With –build, also download and publish the shared FastQ Screen, Kraken2, and Arriba databases to <outputdir>/shared_resources, alongside a shared_resources.config a later analysis run can <code>-c</code> in directly. Has no effect with –build-shared-resources-only, which always downloads them.</outputdir></td>
 <td><code>boolean</code></td>
 <td><code>false</code></td>
 <td></td>
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>kraken2_db_dir</code></td>
+<td><code>kraken2DbDir</code></td>
 <td>Path to an existing Kraken2 database directory. Takes precedence over the default <outputdir>/shared_resources/20180907_standard_kraken2; Kraken2 is skipped when neither exists.</outputdir></td>
 <td><code>string</code></td>
 <td></td>
@@ -1065,7 +1066,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>database_urls</code></td>
+<td><code>databaseUrls</code></td>
 <td>Map of database names to archive URLs consumed by the DOWNLOAD_DATABASES subworkflow.</td>
 <td><code>object</code></td>
 <td></td>
@@ -1099,7 +1100,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>fastq_screen_conf</code></td>
+<td><code>fastqScreenConf</code></td>
 <td>Path to the primary FastQ Screen configuration file. Defaults to the bundled primary panel.</td>
 <td><code>string</code></td>
 <td></td>
@@ -1107,7 +1108,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>fastq_screen_conf2</code></td>
+<td><code>fastqScreenConf2</code></td>
 <td>Path to the secondary FastQ Screen configuration file. Defaults to the bundled second panel.</td>
 <td><code>string</code></td>
 <td></td>
@@ -1115,7 +1116,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>fastq_screen_db_dir</code></td>
+<td><code>fastqScreenDbDir</code></td>
 <td>Path to the FastQ Screen database directory. Set automatically by HPC profiles (biowulf, frce).</td>
 <td><code>string</code></td>
 <td></td>
@@ -1123,8 +1124,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>arriba_db_dir</code></td>
-<td>Directory containing Arriba’s blacklist/cytobands/protein_domains/known_fusions files for all genome builds (e.g.&nbsp;<outputdir>/shared_resources/arriba_v<version>/database/ from –build –download_shared_resources). Used to auto-detect fusion_* references for a custom genome build by matching –genome against known assembly names.</version></outputdir></td>
+<td><code>arribaDbDir</code></td>
+<td>Directory containing Arriba’s blacklist/cytobands/protein_domains/known_fusions files for all genome builds (e.g.&nbsp;<outputdir>/shared_resources/arriba_v<version>/database/ from –build –download-shared-resources). Used to auto-detect fusion_* references for a custom genome build by matching –genome against known assembly names.</version></outputdir></td>
 <td><code>string</code></td>
 <td></td>
 <td></td>
@@ -1157,7 +1158,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>sjdb_placeholder_tab</code></td>
+<td><code>sjdbPlaceholderTab</code></td>
 <td>Path to an empty splice-junction placeholder file passed to STAR_ALIGN pass 1 in place of a real SJDB file.</td>
 <td><code>string</code></td>
 <td><code>${projectDir}/assets/sjdb_placeholder.SJ.out.tab</code></td>
@@ -1191,7 +1192,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>max_cpus</code></td>
+<td><code>maxCpus</code></td>
 <td>Maximum number of CPUs that can be requested for any single job.</td>
 <td><code>integer</code></td>
 <td><code>32</code></td>
@@ -1199,7 +1200,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="even">
-<td><code>max_memory</code></td>
+<td><code>maxMemory</code></td>
 <td>Maximum amount of memory that can be requested for any single job (e.g.&nbsp;‘224 GB’).</td>
 <td><code>string</code></td>
 <td><code>224 GB</code></td>
@@ -1207,7 +1208,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <td></td>
 </tr>
 <tr class="odd">
-<td><code>max_time</code></td>
+<td><code>maxTime</code></td>
 <td>Maximum wall-time that can be requested for any single job (e.g.&nbsp;‘72 h’).</td>
 <td><code>string</code></td>
 <td><code>72 h</code></td>

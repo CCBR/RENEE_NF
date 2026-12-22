@@ -613,7 +613,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> Reports/</span>
 <span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> RSeQC/</span>
 <span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> STAR_files/</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> NIDAP/         <span class="co"># only with --create_nidap_folder</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> NIDAP/         <span class="co"># only with --create-nidap-folder</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -643,7 +643,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>By default (<code>--publish_dir_mode link</code>), Nextflow publishes files as <strong>hard links</strong>. After the run finishes, the published files in <code>results/</code> remain readable if you remove <code>work/</code>, but Nextflow needs both <code>work/</code> and <code>.nextflow/</code> to resume without repeating completed tasks.</p>
+<p>By default (<code>--publish-dir-mode link</code>), Nextflow publishes files as <strong>hard links</strong>. After the run finishes, the published files in <code>results/</code> remain readable if you remove <code>work/</code>, but Nextflow needs both <code>work/</code> and <code>.nextflow/</code> to resume without repeating completed tasks.</p>
 </div>
 </div>
 </section>
@@ -781,11 +781,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="nidap" class="level3">
 <h3 class="anchored" data-anchor-id="nidap"><code>NIDAP</code></h3>
-<p>Only created with <a href="../cli/run.html#analysis-options"><code>--create_nidap_folder</code></a>. Contains copies of the files needed to continue the analysis on NIDAP: the RNA report, the MultiQC report, and the gene and isoform FPKM tables.</p>
+<p>Only created with <a href="../cli/run.html#analysis-options"><code>--create-nidap-folder</code></a>. Contains copies of the files needed to continue the analysis on NIDAP: the RNA report, the MultiQC report, and the gene and isoform FPKM tables.</p>
 </section>
 <section id="reference-build-output" class="level3">
 <h3 class="anchored" data-anchor-id="reference-build-output">Reference build output</h3>
-<p>When you <a href="../cli/build.html">build a reference genome</a>, <code>results/</code> instead contains <code>genome/</code> (the new reference files and the <code>.config</code> file to give to <code>renee run --genome</code>) and, with <code>--shared_resources</code>, the downloaded shared databases.</p>
+<p>When you <a href="../cli/build.html">build a reference genome</a>, <code>results/</code> instead contains <code>genome/</code> (the new reference files and the <code>.config</code> file to give to <code>renee run --genome</code>) and, with <code>--shared-resources</code>, the downloaded shared databases.</p>
 
 
 </section>

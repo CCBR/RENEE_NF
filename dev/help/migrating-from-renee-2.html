@@ -544,7 +544,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#error-directory-cannot-be-locked.-..." id="toc-error-directory-cannot-be-locked.-..." class="nav-link" data-scroll-target="#error-directory-cannot-be-locked.-..."><code>Error: Directory cannot be locked. ...</code></a></li>
   <li><a href="#missinginputexception-in-line-..." id="toc-missinginputexception-in-line-..." class="nav-link" data-scroll-target="#missinginputexception-in-line-..."><code>MissingInputException in line ...</code></a></li>
   </ul></li>
-  <li><a href="#parameter-names-kebab-case-to-snake_case" id="toc-parameter-names-kebab-case-to-snake_case" class="nav-link" data-scroll-target="#parameter-names-kebab-case-to-snake_case">Parameter names: kebab-case to snake_case</a></li>
+  <li><a href="#parameter-names-on-the-cli-and-in-files" id="toc-parameter-names-on-the-cli-and-in-files" class="nav-link" data-scroll-target="#parameter-names-on-the-cli-and-in-files">Parameter names on the CLI and in files</a></li>
   <li><a href="#quick-start" id="toc-quick-start" class="nav-link" data-scroll-target="#quick-start">Quick start</a></li>
   <li><a href="#complete-option-mapping" id="toc-complete-option-mapping" class="nav-link" data-scroll-target="#complete-option-mapping">Complete option mapping</a>
   <ul class="collapse">
@@ -582,8 +582,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>RENEE 3 and later use Nextflow; RENEE 2 and earlier use Snakemake. The installed command is still <code>renee</code>. The <code>ccbrpipeliner</code> module includes RENEE v3.0.0 as of module release 9.</p>
-<p>If you are moving an existing project, keep your original FASTQs, sample names, and genome/annotation release, but start in a <strong>new run directory</strong>. Check <code>renee --version</code> first. Do not copy the old <code>.snakemake</code> directory, try to resume old intermediates, or assume results will be numerically identical across versions.</p>
+<p>If you’ve used RENEE 2, you can still start a run with <code>renee</code>. What’s changed is the workflow engine: RENEE 3 uses Nextflow instead of Snakemake. On Biowulf, RENEE v3.0.0 is included in release 9 of the <code>ccbrpipeliner</code> module. Run <code>renee --version</code> to check which version you’re using.</p>
+<p>To reprocess an existing project, use the same FASTQs, sample names, genome, and annotation release, but give RENEE a <strong>new run directory</strong>. Leave the old <code>.snakemake</code> directory and intermediate files where they are. Nextflow can’t resume a Snakemake run, and the results may differ between versions.</p>
 <section id="what-changed-at-a-glance" class="level2">
 <h2 class="anchored" data-anchor-id="what-changed-at-a-glance">What changed at a glance</h2>
 <table class="caption-top table">
@@ -616,15 +616,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>Most pipeline flags use hyphens, e.g.&nbsp;<code>--small-rna</code>.</td>
-<td>Pipeline flags use underscores, e.g.&nbsp;<code>--small_rna</code>. Launcher options such as <code>--dry-run</code> retain their spelling.</td>
+<td>Matching flags keep their hyphens. Use camelCase in Nextflow parameter files, e.g.&nbsp;<code>smallRna</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>See <a href="../help/troubleshooting.html">Troubleshooting</a> for a step-by-step guide and <a href="../user-guide/output.html">Expected output</a> before updating any scripts that read result paths.</p>
+<p>If a run fails, start with <a href="../help/troubleshooting.html">Troubleshooting</a>. If your own scripts read RENEE results, check <a href="../user-guide/output.html">Expected output</a> for the new file locations.</p>
 </section>
 <section id="rules-processes-and-tasks" class="level2">
 <h2 class="anchored" data-anchor-id="rules-processes-and-tasks">Rules, processes, and tasks</h2>
-<p>Both workflow managers split the analysis into named steps, but use different words for them:</p>
+<p>When you look through a job log, you’ll see <em>process</em> where you used to see <em>rule</em>, and <em>task</em> where you used to see <em>job</em>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 35%">
@@ -659,7 +659,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>Process names are written in capital letters. A name such as <code>STAR_ALIGN_WF:STAR_ALIGN_PASS2</code> means “the <code>STAR_ALIGN_PASS2</code> process inside the <code>STAR_ALIGN_WF</code> group of steps”.</p>
+<p>In the log, look for process names in capital letters. For example, <code>STAR_ALIGN_WF:STAR_ALIGN_PASS2</code> is the <code>STAR_ALIGN_PASS2</code> step in the <code>STAR_ALIGN_WF</code> group.</p>
 </section>
 <section id="debugging-a-failed-run" class="level2">
 <h2 class="anchored" data-anchor-id="debugging-a-failed-run">Debugging a failed run</h2>
@@ -714,7 +714,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 </tbody>
 </table>
-<p>A typical Nextflow error message in <code>log/slurm_JOB_ID.log</code> looks like this (shortened):</p>
+<p>Here’s an example of what you might see in <code>log/slurm_JOB_ID.log</code>:</p>
 <pre class="text"><code>ERROR ~ Error executing process &gt; 'STAR_ALIGN_WF:STAR_ALIGN_PASS2 (WT_S1)'
 
 Caused by:
@@ -728,28 +728,27 @@ Command error:
 
 Work dir:
   /data/user/analysis/work/3f/a1b2c3d4e5f6...</code></pre>
-<p>This tells you the step (<code>STAR_ALIGN_PASS2</code>), the sample (<code>WT_S1</code>), the exit status, the last lines of the error, and the folder with all of the details:</p>
+<p>In this example, <code>STAR_ALIGN_PASS2</code> failed for sample <code>WT_S1</code> with exit code 137. To see the full error and the command that failed, go to the <code>Work dir</code> shown in the log:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> /data/user/analysis/work/3f/a1b2c3d4e5f6...</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .command.err   <span class="co"># full error message</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> .command.sh    <span class="co"># the command that was run</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>See <a href="../help/troubleshooting.html#q-failed">Troubleshooting</a> for more help.</p>
+<p>For more ways to track down a failed task, see <a href="../help/troubleshooting.html#q-failed">Troubleshooting</a>.</p>
 </section>
 <section id="renee-2-errors" class="level2">
 <h2 class="anchored" data-anchor-id="renee-2-errors">RENEE 2 error messages</h2>
 <p>If you see either of these errors, you are probably still running RENEE 2.</p>
 <section id="error-directory-cannot-be-locked.-..." class="level3">
 <h3 class="anchored" data-anchor-id="error-directory-cannot-be-locked.-..."><code>Error: Directory cannot be locked. ...</code></h3>
-<p>This error came from Snakemake, which was used by RENEE 2. RENEE 3 does not lock output directories in this way, and you do not need to run <code>renee unlock</code> (see <a href="../cli/unlock.html">renee unlock</a>). If you see this message, you are probably still using RENEE 2. Check your version with <code>renee --version</code>, and load the latest version with <code>module load ccbrpipeliner/9</code> on Biowulf.</p>
+<p>This is a Snakemake error. Check <code>renee --version</code>; if you meant to use RENEE 3 on Biowulf, run <code>module load ccbrpipeliner/9</code>. Nextflow doesn’t lock the output directory the way Snakemake did, so you don’t need to run <a href="../cli/unlock.html"><code>renee unlock</code></a> to restart a RENEE 3 run.</p>
 </section>
 <section id="missinginputexception-in-line-..." class="level3">
 <h3 class="anchored" data-anchor-id="missinginputexception-in-line-..."><code>MissingInputException in line ...</code></h3>
-<p>This error also came from Snakemake (RENEE 2), usually after a run was stopped abruptly, and was fixed by renaming the hidden <code>.snakemake/</code> folder. In RENEE 3 this is not needed, and you should <strong>not</strong> rename or delete the hidden <code>.nextflow/</code> folder if you want to resume a run.</p>
-<p>Note that an output directory created by RENEE 2 cannot be resumed by RENEE 3. Use a new <code>--output</code> directory when you switch to RENEE 3.</p>
+<p>In RENEE 2, you might see this after a run stops unexpectedly. Renaming <code>.snakemake/</code> was a workaround for Snakemake. <strong>Don’t do the same to <code>.nextflow/</code></strong>: Nextflow needs that folder to resume a run. If you’re switching from RENEE 2 to RENEE 3, give <code>--output</code> a new directory instead.</p>
 </section>
 </section>
-<section id="parameter-names-kebab-case-to-snake_case" class="level2">
-<h2 class="anchored" data-anchor-id="parameter-names-kebab-case-to-snake_case">Parameter names: kebab-case to snake_case</h2>
-<p>RENEE 2 options were written in “kebab-case”, with hyphens between words (<code>--small-rna</code>). RENEE 3 pipeline options are written in “snake_case”, with underscores (<code>--small_rna</code>). The <a href="#complete-option-mapping">complete option mapping</a> below lists every option. A few launcher options keep their old spelling (for example <code>--dry-run</code>, <code>--singularity-cache</code>), and some accept both spellings.</p>
+<section id="parameter-names-on-the-cli-and-in-files" class="level2">
+<h2 class="anchored" data-anchor-id="parameter-names-on-the-cli-and-in-files">Parameter names on the CLI and in files</h2>
+<p>You can still use flags like <code>--small-rna</code> with <code>renee run</code>, <code>renee build</code>, or <code>nextflow run</code>. <a href="https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251">Nextflow converts hyphenated flags to camelCase</a>, so <code>--small-rna</code> and <code>--smallRna</code> mean the same thing on the command line. Check the <a href="#complete-option-mapping">complete option mapping</a> before reusing a command that sets <code>--partition</code>, <code>--singularity-cache</code>, or <code>--forceall</code>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -760,21 +759,19 @@ Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>If you use the old spelling for a pipeline option (for example <code>--small-rna</code>), RENEE stops before running any analysis tasks. <a href="https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251">Nextflow converts hyphenated pipeline flags to camel case</a> before validation, so the error may show <code>--smallRna</code>. Neither spelling sets the <code>small_rna</code> parameter. Use <code>--small_rna</code> instead. For a SLURM submission without <code>--wait</code>, check the driver log for the validation error.</p>
+<p>Don’t use underscores in pipeline parameter names. For example, replace <code>--small_rna</code> with <code>--small-rna</code> on the command line. In YAML, write <code>smallRna: true</code>; in JSON, write <code>{"smallRna": true}</code>. Use <code>smallRna</code> for top-level <code>params</code> settings in Nextflow configs too. RENEE stops if it finds an old pipeline parameter name. If you submitted to SLURM without <code>--wait</code>, look for the error in the driver log.</p>
+<p>Leave sample sheet columns, keys inside <code>params.genomes</code> presets, and launcher options such as <code>--dry_run</code> and <code>renee cache --sif_cache</code> as they are.</p>
 </div>
 </div>
 </section>
 <section id="quick-start" class="level2">
 <h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
-<p>An old paired-end command:</p>
+<p>This paired-end command works in both RENEE 2 and RENEE 3:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="at">--mode</span> slurm <span class="at">--star-2-pass-basic</span> <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>now becomes:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> hg38_36 <span class="at">--mode</span> slurm <span class="at">--star_2_pass_basic</span> <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>New working directories are initialized automatically. Existing configuration files are not overwritten by <code>run</code>. However, you’re encouraged to initialize the project directory explicitly with <code>renee init --output analysis</code> or <code>renee run --output analysis --runmode init</code>. Initialization only copies configuration; it does not save the other invocation parameters. Supply analysis parameters when running, or save them in a Nextflow params file and pass <code>-params-file params.yml</code>.</p>
-<p>Native pipeline parameters use <strong>double dashes and underscores</strong>. The <code>renee run</code> and <code>renee build</code> launchers also accept the legacy hyphenated spellings in the tables below. Keep underscores in Nextflow config and params files and when invoking <code>nextflow run</code> directly. Nextflow engine options use <strong>single dashes</strong>, such as <code>-profile</code>, <code>-resume</code>, <code>-params-file</code>, <code>-c</code>, and <code>-work-dir</code>. The RENEE launcher options retain their existing spelling, including <code>--output</code>, <code>--mode</code>, <code>--dry-run</code>, and <code>--wait</code>. The launcher passes additional Nextflow options through without flattening quoted arguments or discarding repeated configuration options.</p>
-<p>Use launcher flags for <code>--time</code> and <code>--wait</code> when submitting the driver with SLURM. Select the partition with a profile: on Biowulf, <code>-profile student</code> submits the driver and tasks to the student partition, caps tasks at 8 hours and 32 CPUs, and limits the queue to 10 jobs. A Nextflow params file is read by the workflow, not by the launcher that submits the driver. Set <code>--max_jobs</code> and <code>--threads</code> on the command line or in a params file; a late <code>-c</code> override can be read after the executor settings have already been calculated.</p>
+<p><code>renee run</code> sets up a new working directory for you and leaves any existing config files alone. If you want to look through the config first, run <code>renee init --output analysis</code> or <code>renee run --output analysis --runmode init</code>. This only copies the config. When you’re ready to run, pass your analysis parameters on the command line or save them in a file and pass <code>-params-file params.yml</code>.</p>
+<p>Pipeline flags start with <strong>two dashes</strong>; Nextflow engine options such as <code>-profile</code>, <code>-resume</code>, <code>-params-file</code>, <code>-c</code>, and <code>-work-dir</code> start with <strong>one</strong>. Keep spelling the RENEE launcher flags the same way: <code>--output</code>, <code>--mode</code>, <code>--dry-run</code>, and <code>--wait</code>. You can still quote arguments with spaces and pass <code>-c</code> more than once.</p>
+<p>If you’re submitting to SLURM, put <code>--time</code> and <code>--wait</code> on the command line: the launcher submits the driver before the workflow reads the parameter file. On Biowulf, use <code>-profile student</code> to send both the driver and its tasks to the student partition. Tasks are limited to 8 hours and 32 CPUs, and the queue is limited to 10 jobs. Set <code>--max-jobs</code> and <code>--threads</code> on the command line or in a parameter file. A config passed later with <code>-c</code> may be read too late to change those executor settings.</p>
 </section>
 <section id="complete-option-mapping" class="level2">
 <h2 class="anchored" data-anchor-id="complete-option-mapping">Complete option mapping</h2>
@@ -870,12 +867,12 @@ Warning
 </tr>
 <tr class="even">
 <td><code>--small-rna</code></td>
-<td><code>--small_rna</code></td>
-<td>Single-end small RNA analysis. Cannot be combined with <code>--star_2_pass_basic</code>.</td>
+<td>Unchanged</td>
+<td>Single-end small RNA analysis. Cannot be combined with <code>--star-2-pass-basic</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>--star-2-pass-basic</code></td>
-<td><code>--star_2_pass_basic</code></td>
+<td>Unchanged</td>
 <td>Per-sample STAR two-pass mode rather than pooled splice junctions.</td>
 </tr>
 <tr class="even">
@@ -895,8 +892,8 @@ Warning
 </tr>
 <tr class="odd">
 <td><code>--shared-resources DIR</code></td>
-<td><code>--shared_resources DIR</code></td>
-<td>Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site’s default. An explicit <code>--kraken2_db_dir</code> takes precedence.</td>
+<td>Unchanged</td>
+<td>Shared database root. As in RENEE 2, the specified root supplies the Kraken2 database instead of the site’s default. An explicit <code>--kraken2-db-dir</code> takes precedence.</td>
 </tr>
 <tr class="even">
 <td><code>--singularity-cache DIR</code></td>
@@ -905,12 +902,12 @@ Warning
 </tr>
 <tr class="odd">
 <td><code>--sif-cache DIR</code></td>
-<td><code>--sif_cache DIR</code></td>
+<td>Unchanged</td>
 <td>Nextflow image cache; supports Singularity and Apptainer. Image names differ from the old Snakemake cache.</td>
 </tr>
 <tr class="even">
 <td><code>--create-nidap-folder</code></td>
-<td><code>--create_nidap_folder</code></td>
+<td>Unchanged</td>
 <td>Copies the RNA report, MultiQC report, gene FPKM table, and isoform FPKM table into <code>NIDAP/</code> under the published-results directory. Copies are portable and do not depend on work-directory links.</td>
 </tr>
 <tr class="odd">
@@ -920,7 +917,7 @@ Warning
 </tr>
 <tr class="even">
 <td><code>--tmp-dir DIR</code></td>
-<td><code>--tmp_dir DIR</code></td>
+<td>Unchanged</td>
 <td>Task scratch directory. Persistent Nextflow task/cache storage is controlled separately with <code>-work-dir DIR</code>; do not delete it if you want to resume.</td>
 </tr>
 <tr class="odd">
@@ -935,7 +932,7 @@ Warning
 </tr>
 <tr class="odd">
 <td><code>--max-jobs N</code></td>
-<td><code>--max_jobs N</code></td>
+<td>Unchanged</td>
 <td>Positive integer SLURM executor queue size. Defaults to 100, or 10 with the <code>student</code> profile.</td>
 </tr>
 <tr class="even">
@@ -953,19 +950,20 @@ Warning
 </section>
 <section id="desktop-launcher-gui" class="level3">
 <h3 class="anchored" data-anchor-id="desktop-launcher-gui">Desktop launcher (<code>gui</code>)</h3>
-<p>Run <code>renee gui</code> to launch the GUI. The original PySimpleGUI implementation is retained, using the same <code>PySimpleGUI-4-foss &lt; 5</code> dependency as Snakemake RENEE. Python must have Tk support and a graphical display must be available (for example, an X-forwarded session on Biowulf). CLI-only commands do not import PySimpleGUI.</p>
+<p>Run <code>renee gui</code> to open the same form you used in RENEE 2. You’ll need <code>PySimpleGUI-4-foss &lt; 5</code>, Python with Tk support, and a graphical display. On Biowulf, for example, use a session with X forwarding. You don’t need PySimpleGUI to run RENEE from the command line.</p>
 <ol type="1">
 <li>Select an input FASTQ folder using legacy <code>.R1</code>/<code>.R2</code> naming.</li>
-<li>Select an output folder and a genome/annotation preset. The dropdown now reads the bundled Nextflow Biowulf/FRCE configs instead of Snakemake reference JSON files. References require their matching site profile and accessible files; supported HPC profiles are detected by the launcher.</li>
+<li>Select an output folder and a genome and annotation from the dropdown. The list comes from the bundled Nextflow configs for Biowulf and FRCE, not the old Snakemake JSON files. RENEE detects supported clusters, but you’ll still need access to the files for the preset you choose.</li>
 <li>Click <strong>Submit</strong> and review the scrollable preview output.</li>
 <li>Confirm <strong>Submit run to slurm?</strong> to submit, or choose <strong>No</strong> to clear the selections and return to the form.</li>
 </ol>
-<p>The original form, synchronous event loop, popup dialogs, clipboard actions, and cancel exit status (69) are retained. The execution adapter invokes <code>renee run</code> with <code>--mode slurm --threads 2</code>; the preview adds <code>--dry-run</code>, which uses Nextflow <code>-preview</code>, not Snakemake’s job-level dry run. Launcher exit statuses replace the old error-text check because successful Nextflow previews include process names such as <code>HANDLE_PRESEQ_ERROR</code>. Failed previews prevent submission; submission failures are reported in an error popup. After successful submission, inspect <code>log/slurm_*.log</code> under the launch directory for workflow progress. Closing the GUI does not cancel submitted SLURM jobs. <strong>Documentation</strong> now copies the Nextflow documentation URL; <strong>Help</strong> still copies the support email address.</p>
-<p>As in the original GUI, samplesheet input, custom reference browsing, local execution, and additional analysis/resource controls are not exposed in the form. Use <code>renee run</code> directly for those options.</p>
+<p>The GUI runs <code>renee run --mode slurm --threads 2</code>. The dry run shows a Nextflow preview, not a list of the jobs Snakemake would run. A process name like <code>HANDLE_PRESEQ_ERROR</code> in the preview doesn’t mean the preview failed. If the preview fails, the GUI won’t submit the run. If submission fails, you’ll see an error popup.</p>
+<p>Once you’ve submitted the run, check <code>log/slurm_*.log</code> in your launch directory to follow its progress. Closing the GUI won’t cancel SLURM jobs you already submitted. The <strong>Documentation</strong> button copies the Nextflow docs URL, and <strong>Help</strong> still copies the support email address. Cancel still exits with status 69.</p>
+<p>Use <code>renee run</code> directly if you need to supply a samplesheet or custom reference, run locally, or set analysis and resource options that aren’t in the form.</p>
 </section>
 <section id="reference-building-build" class="level3">
 <h3 class="anchored" data-anchor-id="reference-building-build">Reference building (<code>build</code>)</h3>
-<p><code>build</code> supports <code>--output</code>, <code>--dry-run</code>, <code>--wait</code>, <code>--time</code>, <code>--sif-cache</code>, and <code>--tmp-dir</code>. <code>--mode local</code> is additionally supported. As with <code>run</code>, use the container engine’s environment variable instead of <code>--singularity-cache</code>.</p>
+<p>When you build a reference, you can still use <code>--output</code>, <code>--dry-run</code>, <code>--wait</code>, <code>--time</code>, <code>--sif-cache</code>, and <code>--tmp-dir</code>. Use <code>--mode local</code> to run the driver in the foreground. As with <code>run</code>, set the container engine’s environment variable instead of passing <code>--singularity-cache</code>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 13%">
@@ -982,78 +980,78 @@ Warning
 <tbody>
 <tr class="odd">
 <td><code>--ref-fa FASTA</code></td>
-<td><code>--ref_fa FASTA</code></td>
-<td>Alias for <code>--genome_fasta</code>.</td>
+<td>Unchanged</td>
+<td>Alias for <code>--genome-fasta</code>.</td>
 </tr>
 <tr class="even">
 <td><code>--ref-gtf GTF</code></td>
-<td><code>--ref_gtf GTF</code></td>
-<td>Alias for <code>--genes_gtf</code>.</td>
+<td>Unchanged</td>
+<td>Alias for <code>--genes-gtf</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>--ref-name NAME</code></td>
-<td><code>--ref_name NAME</code></td>
+<td>Unchanged</td>
 <td>Combined with annotation version to produce <code>NAME_VERSION</code>.</td>
 </tr>
 <tr class="even">
 <td><code>--gtf-ver VERSION</code></td>
-<td><code>--gtf_ver VERSION</code></td>
+<td>Unchanged</td>
 <td>Used in the built genome name.</td>
 </tr>
 <tr class="odd">
 <td><code>--small-genome</code></td>
-<td><code>--small_genome</code></td>
+<td>Unchanged</td>
 <td>Scale STAR’s <code>genomeSAindexNbases</code> to <code>min(14, int(log2(genome size)/2 - 1))</code>. A reference build without this flag uses 14.</td>
 </tr>
 <tr class="even">
 <td><code>--shared-resources DIR</code></td>
-<td><code>--shared_resources DIR</code></td>
+<td>Unchanged</td>
 <td>In build mode, also enables shared database downloads to this directory. In analysis mode, reuses those databases.</td>
 </tr>
 </tbody>
 </table>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref_fa</span> references/genome.fa <span class="dt">\</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref_gtf</span> references/genes.gtf <span class="at">--ref_name</span> hg38 <span class="at">--gtf_ver</span> 47 <span class="dt">\</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> reference-build <span class="at">--mode</span> slurm <span class="at">--wait</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> reference-build/results/genome/hg38_47.config <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The equivalent native build invocation is <code>renee run --build</code> with the same parameters. Advanced <code>--genome_fasta</code>/<code>--genes_gtf</code> spelling remains supported. If both a native parameter and its legacy alias are given, the native value takes precedence. Built reference descriptions are now Nextflow <code>.config</code> files rather than Snakemake <code>.json</code> files.</p>
+<p>Here’s how to build a reference and use it in a run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> build <span class="at">--ref-fa</span> references/genome.fa <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--ref-gtf</span> references/genes.gtf <span class="at">--ref-name</span> hg38 <span class="at">--gtf-ver</span> 47 <span class="dt">\</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> reference-build <span class="at">--mode</span> slurm <span class="at">--wait</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> reads/<span class="pp">*</span>.R<span class="pp">?</span>.fastq.gz <span class="at">--output</span> analysis <span class="dt">\</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">--genome</span> reference-build/results/genome/hg38_47.config <span class="at">--mode</span> slurm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can also use <code>renee run --build</code> with the same flags. If you give both <code>--genome-fasta</code> and <code>--ref-fa</code>, RENEE uses <code>--genome-fasta</code>. Likewise, <code>--genes-gtf</code> takes precedence over <code>--ref-gtf</code>. After the build finishes, look for a Nextflow <code>.config</code> file rather than a Snakemake <code>.json</code> file.</p>
 <p>To download databases without building a reference:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--build_shared_resources_only</span> <span class="at">--shared_resources</span> shared-databases <span class="dt">\</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> database-build <span class="at">--mode</span> slurm <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The shared root contains <code>fastq_screen_db/</code>, <code>20180907_standard_kraken2/</code>, and <code>arriba_v2.5.0/database/</code>. Builds also write <code>shared_resources.config</code> under the published-results directory. Old shared resources can be reused when their layout matches; otherwise supply <code>--fastq_screen_conf</code>, <code>--fastq_screen_conf2</code>, <code>--fastq_screen_db_dir</code>, <code>--kraken2_db_dir</code>, and/or <code>--arriba_db_dir</code> explicitly.</p>
-<p>For custom FastQ Screen configs, write <code>DATABASE</code> prefixes relative to the Nextflow task directory, using the basename of <code>--fastq_screen_db_dir</code> as the first path component (for example, <code>fastq_screen_db/hg19/hg19</code>). The bundled configs expect that directory to be named <code>fastq_screen_db</code>. The pipeline defaults to the same bundled configs that shared-resource builds publish. The Biowulf and FRCE profiles set only the FastQ Screen database directory. If an older generated config still uses absolute paths, update its <code>DATABASE</code> prefixes before reusing it in a container.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--build-shared-resources-only</span> <span class="at">--shared-resources</span> shared-databases <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> database-build <span class="at">--mode</span> slurm <span class="at">--wait</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Look for <code>fastq_screen_db/</code>, <code>20180907_standard_kraken2/</code>, and <code>arriba_v2.5.0/database/</code> in your shared resources directory. RENEE also writes <code>shared_resources.config</code> to the published-results directory. You can reuse old databases if the directory layout matches. If it doesn’t, give RENEE the paths it needs with <code>--fastq-screen-conf</code>, <code>--fastq-screen-conf2</code>, <code>--fastq-screen-db-dir</code>, <code>--kraken2-db-dir</code>, and/or <code>--arriba-db-dir</code> explicitly.</p>
+<p>If you use your own FastQ Screen config, check its <code>DATABASE</code> lines before running it in a container. Use paths relative to the Nextflow task directory. Start each path with the name of the directory you passed to <code>--fastq-screen-db-dir</code>, for example <code>fastq_screen_db/hg19/hg19</code>. The bundled configs expect the directory to be named <code>fastq_screen_db</code>. RENEE uses those same configs by default and copies them when you build shared resources. The Biowulf and FRCE profiles set the database directory, not the config files.</p>
 </section>
 <section id="container-caching-cache" class="level3">
 <h3 class="anchored" data-anchor-id="container-caching-cache">Container caching (<code>cache</code>)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> cache <span class="at">--dry-run</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> cache</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> samplesheet.csv <span class="at">--output</span> analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Use <code>renee cache</code> to prepare container images before a run. RENEE reuses shared images when available and saves downloads to your cluster’s default cache: <code>/data/$USER/nxf_singularity_cache</code> on Biowulf or <code>/scratch/cluster_scratch/$USER/nxf_singularity_cache</code> on FRCE. To use a different directory, set <code>--sif-cache DIR</code> and pass the same directory to <code>renee run</code>. Use <code>--dry-run</code> to list the images without downloading them.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> cache <span class="at">--dry-run</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> cache</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> samplesheet.csv <span class="at">--output</span> analysis</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>If you want to see which images RENEE needs, start with <code>renee cache --dry-run</code>. Leave off <code>--dry-run</code> to prepare the images before your analysis. RENEE uses shared images when it can. It saves any downloads to <code>/data/$USER/nxf_singularity_cache</code> on Biowulf or <code>/scratch/cluster_scratch/$USER/nxf_singularity_cache</code> on FRCE. If you want to cache images somewhere else, pass the same <code>--sif-cache DIR</code> to both <code>renee cache</code> and <code>renee run</code>.</p>
 <p><code>cache</code> also accepts <code>--sif_cache</code> and <code>--dry_run</code>.</p>
-<p>The container engine’s download cache is separate from Nextflow’s cache of finished images. To change the engine’s cache, export <code>SINGULARITY_CACHEDIR</code> for Singularity or <code>APPTAINER_CACHEDIR</code> for Apptainer before launching RENEE. Nextflow uses <code>NXF_SINGULARITY_CACHEDIR</code> for finished Singularity images only when <code>singularity.cacheDir</code> is unset. The Biowulf and FRCE profiles set <code>singularity.cacheDir</code>; use <code>--sif_cache DIR</code> to override the profile’s image cache.</p>
+<p>If you need to change where the container engine puts downloads, export <code>SINGULARITY_CACHEDIR</code> for Singularity or <code>APPTAINER_CACHEDIR</code> for Apptainer before you launch RENEE. That’s separate from where Nextflow keeps finished images. Nextflow only uses <code>NXF_SINGULARITY_CACHEDIR</code> for finished Singularity images if <code>singularity.cacheDir</code> isn’t set. Biowulf and FRCE set it in their profiles, so use <code>--sif-cache DIR</code> to choose a different directory there.</p>
 </section>
 </section>
 <section id="input-and-sample-identity" class="level2">
 <h2 class="anchored" data-anchor-id="input-and-sample-identity">Input and sample identity</h2>
-<p>Legacy FASTQ lists accept RENEE 2 naming conventions, including <code>sample.R1.fastq.gz</code>, <code>sample_R1_001.fastq.gz</code>, and <code>sample_1.fq.gz</code>. Expanded shell globs and quoted glob patterns both work. Single-end runs supply only R1 files. Duplicates, missing mates, and mixed single-/paired-end FASTQ lists are rejected before launch, matching the legacy list-input restrictions.</p>
-<p>The launcher writes <code>log/launcher_samplesheet.csv</code> with absolute FASTQ paths. Each normalized legacy basename becomes <code>sample</code>, with an empty <code>replicate</code>. For example, <code>sample_R1_001.fastq.gz</code> becomes <code>sample_001</code>, as in RENEE 2. Explicit samplesheet rows with a replicate use the existing Nextflow identity <code>sample_replicate</code>. Use a samplesheet for explicit sample and replicate metadata, arbitrary FASTQ filenames, or mixed single-/paired-end experiments:</p>
+<p>You can give <code>--input</code> a list of FASTQs named the way you named them for RENEE 2: <code>sample.R1.fastq.gz</code>, <code>sample_R1_001.fastq.gz</code>, and <code>sample_1.fq.gz</code> all work. You can quote a glob pattern or let your shell expand it. For single-end data, give RENEE only the R1 files. As in RENEE 2, a FASTQ list can’t contain duplicates, missing mates, or a mix of single- and paired-end samples.</p>
+<p>RENEE turns the list into <code>log/launcher_samplesheet.csv</code>, with absolute FASTQ paths and a blank <code>replicate</code> column. For example, <code>sample_R1_001.fastq.gz</code> gets the sample name <code>sample_001</code>, just as it did in RENEE 2. Use a samplesheet if you want to set sample names and replicates yourself, use other FASTQ naming conventions, or mix single- and paired-end data. If you fill in <code>replicate</code>, Nextflow uses <code>sample_replicate</code> as the sample ID:</p>
 <pre class="csv"><code>sample,replicate,fastq_1,fastq_2
 tumor,1,/path/to/tumor_R1.fastq.gz,/path/to/tumor_R2.fastq.gz
 control,1,/path/to/control.fastq.gz,</code></pre>
-<p>CLI file/directory paths are resolved relative to the invocation directory before the launcher enters <code>--output</code>. Paths <em>inside</em> a user-supplied CSV or params file retain Nextflow’s semantics: use absolute paths for portability; relative FASTQ paths in a CSV are relative to the launch directory. Bundled samplesheets use <code>${projectDir}</code> placeholders.</p>
-<p><code>--genome custom.json</code> imports the legacy <code>references.rnaseq</code> structure into <code>log/imported_genome.config</code>. The original file is not changed, reference paths must still be accessible, and container/tool-version compatibility is not guaranteed merely because the JSON can be imported. A generated Nextflow <code>--genome NAME.config</code> is shorthand for <code>-c NAME.config --genome NAME</code>.</p>
+<p>Paths you pass on the command line are relative to where you type the command. Paths <em>inside</em> a samplesheet or parameter file follow Nextflow’s rules. For example, a relative FASTQ path in a CSV starts from the launch directory, not from the CSV’s directory. Use absolute paths to avoid surprises. The bundled samplesheets use <code>${projectDir}</code> placeholders.</p>
+<p>If all you have is a RENEE 2 reference JSON, pass <code>--genome custom.json</code>. RENEE reads <code>references.rnaseq</code> and writes <code>log/imported_genome.config</code> without changing your JSON. Make sure the reference paths still exist and that the files work with your tools and containers; importing the JSON doesn’t check that. If you already have a Nextflow reference config, <code>--genome NAME.config</code> is shorthand for <code>-c NAME.config --genome NAME</code>.</p>
 </section>
 <section id="output-profiles-and-resuming" class="level2">
 <h2 class="anchored" data-anchor-id="output-profiles-and-resuming">Output, profiles, and resuming</h2>
 <ul>
-<li><code>--output analysis</code> selects the launch directory. Published results default to <code>analysis/results/</code>; <code>--outputDir</code> controls this separately. For example, <code>--output analysis --outputDir .</code> publishes directly under <code>analysis</code>.</li>
-<li>The Nextflow <code>work/</code> directory, <code>.nextflow/</code> session database, trace files, and output layout replace Snakemake’s working state. Start a <strong>new output directory</strong> when migrating; old Snakemake intermediates cannot be resumed.</li>
-<li>Runs resume automatically using Nextflow <code>-resume</code>. Keep both the session metadata and task work directories. <code>--forceall</code> disables resume.</li>
-<li><code>--mode local</code> controls where the driver runs. To run tasks locally as well, do not select an executor profile such as <code>-profile slurm</code>. Container profiles such as <code>-profile docker</code> or <code>-profile singularity</code> are independent.</li>
-<li>Supported HPC profiles are added automatically. Generic SLURM clusters can use <code>--mode slurm</code>; configure storage, containers, and scheduler settings for the site. The launcher no longer loads Snakemake.</li>
-<li>Local workflow failures, submission failures, and waited-for SLURM driver failures return a nonzero launcher status. Without <code>--wait</code>, successful submission is not confirmation that the workflow completed successfully.</li>
+<li>If you run with <code>--output analysis</code>, look for your results in <code>analysis/results/</code>. To write them directly into <code>analysis</code>, use <code>--output analysis --outputDir .</code>.</li>
+<li>If you need to restart, keep <code>work/</code> and <code>.nextflow/</code> and rerun your command. RENEE passes <code>-resume</code> to Nextflow for you. To run every task again instead, use <code>--forceall</code>. To see what ran, check the trace files.</li>
+<li><code>--mode local</code> runs the driver in the foreground. If you want the tasks to run locally too, don’t select an executor profile such as <code>-profile slurm</code>. Container profiles like <code>-profile docker</code> and <code>-profile singularity</code> are separate from the executor.</li>
+<li>RENEE detects supported HPC profiles. On another SLURM cluster, use <code>--mode slurm</code> and configure storage, containers, and scheduler settings for that site. You don’t need Snakemake.</li>
+<li>With <code>--wait</code>, a failed SLURM driver returns a nonzero exit status, just as a failed local run or submission does. Without <code>--wait</code>, a zero exit status only tells you that the job was submitted. Check the driver log to find out whether it finished.</li>
 </ul>
 <p>For all current pipeline parameters, see the <a href="../user-guide/params.html">parameter reference</a> and <code>nextflow_schema.json</code>.</p>
 

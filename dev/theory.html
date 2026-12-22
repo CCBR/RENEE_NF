@@ -829,7 +829,7 @@ Note
 <h4 class="anchored" data-anchor-id="alignment">Alignment</h4>
 <p>In the alignment step, reads are matched to the reference genome to find where the sequenced fragments came from.</p>
 <p>Aligning cDNA fragments (derived from RNA) is difficult. Because of splicing, a single read can span exons that are far apart in the genome, and traditional genomic aligners can produce inaccurate alignments when splicing is combined with genetic variation (substitutions, insertions, and deletions). This led to the development of <em>splice-aware</em> aligners like <strong>STAR</strong>. STAR can also run in a two-pass mode for better detection of reads spanning novel splice junctions.</p>
-<p>By default, RENEE uses a multi-sample two-pass approach: splice junctions found in all samples during the first pass are provided to the second pass. With <code>--star_2_pass_basic</code>, each sample is instead aligned in its own two-pass mode, which is recommended for sets of unrelated samples (see <a href="./cli/run.html#analysis-options">Run RENEE</a>). For suitable paired-end data, RENEE also runs <strong>Arriba</strong> to predict gene fusions.</p>
+<p>By default, RENEE uses a multi-sample two-pass approach: splice junctions found in all samples during the first pass are provided to the second pass. With <code>--star-2-pass-basic</code>, each sample is instead aligned in its own two-pass mode, which is recommended for sets of unrelated samples (see <a href="./cli/run.html#analysis-options">Run RENEE</a>). For suitable paired-end data, RENEE also runs <strong>Arriba</strong> to predict gene fusions.</p>
 </section>
 <section id="quantification" class="level4">
 <h4 class="anchored" data-anchor-id="quantification">Quantification</h4>
