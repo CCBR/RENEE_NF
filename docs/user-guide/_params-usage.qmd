@@ -44,9 +44,8 @@ renee run --output analysis -params-file params.yml --mode local -preview
 
 Once the preview looks right, remove `-preview` and switch to `--mode slurm`
 to submit to a cluster. Command-line pipeline values override the same keys
-in the parameter file. To pass a legacy FASTQ list or import a legacy `.json`
-genome reference, use `--input` or `--genome` on the command line so the
-launcher can convert it.
+in the parameter file. To use a genome config made by `renee build`,
+pass `--genome NAME.config` on the command line so the launcher can load it.
 
 ## Resources and Nextflow configuration
 

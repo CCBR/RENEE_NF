@@ -167,7 +167,7 @@ change those executor settings.
 | ------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--input FILE [FILE ...]` | Same, or `--input samplesheet.csv`        | Legacy FASTQ lists are converted to a samplesheet automatically. See input details below.                                                                                                                                             |
 | `--output DIR`            | Unchanged                                 | Working/launch directory, not the published-results directory. Defaults to the current directory; see directory layout below.                                                                                                         |
-| `--genome NAME`           | Unchanged                                 | Default is `hg38_36`; available presets depend on the profile. A legacy JSON or a generated Nextflow genome config path is also accepted by the launcher.                                                                             |
+| `--genome NAME`           | Unchanged                                 | Default is `hg38_36`; available presets depend on the profile. Also accepts a genome config made by `renee build`. RENEE 2 reference JSON files are not supported.                                                                    |
 | `--small-rna`             | Unchanged                                 | Single-end small RNA analysis. Cannot be combined with `--star-2-pass-basic`.                                                                                                                                                         |
 | `--star-2-pass-basic`     | Unchanged                                 | Per-sample STAR two-pass mode rather than pooled splice junctions.                                                                                                                                                                    |
 | `--dry-run`               | `-preview`; `--dry-run` and `--dry_run` still accepted | Use `--mode local -preview` to see the workflow without executing tasks. It does not list the exact jobs Snakemake would run. The legacy flag maps to `-preview`. |
@@ -324,13 +324,11 @@ example, a relative FASTQ path in a CSV starts from the launch directory, not
 from the CSV's directory. Use absolute paths to avoid surprises. The bundled
 samplesheets use `${projectDir}` placeholders.
 
-If all you have is a RENEE 2 reference JSON, pass `--genome custom.json` to
-`renee run`. RENEE reads `references.rnaseq` and
-writes `log/imported_genome.config` without changing the JSON. Relative paths
-inside the JSON are resolved from the directory where you typed the command.
-Make sure the reference files still exist and work with your tools and
-containers. If you already have a Nextflow reference config,
-`renee run --genome NAME.config` is shorthand for `-c NAME.config --genome NAME`.
+RENEE 3 can't read RENEE 2 reference JSON files. If you built a custom
+reference with RENEE 2, rebuild it with `renee build` from the same FASTA and
+GTF (see [Reference building](#reference-building-build)), then pass the
+generated config with `renee run --genome NAME.config`. That's shorthand for
+`-c NAME.config --genome NAME`.
 
 Nextflow checks these inputs when the workflow starts. For a SLURM run, use
 `--wait` to get input errors back in the terminal, or check the driver log

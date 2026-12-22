@@ -94,12 +94,7 @@
                 },
                 "genome": {
                     "type": "string",
-                    "description": "Genome and annotation preset available for your site profile (e.g. hg38_36 on Biowulf), a custom preset loaded through Nextflow configuration, or a RENEE 2 reference JSON file."
-                },
-                "legacyGenomeBase": {
-                    "type": "string",
-                    "hidden": true,
-                    "description": "Original invocation directory for resolving relative paths inside a RENEE 2 reference JSON file."
+                    "description": "Genome and annotation preset available for your site profile (e.g. hg38_36 on Biowulf), or a custom preset loaded through Nextflow configuration."
                 },
                 "starIndex": {
                     "type": "string",

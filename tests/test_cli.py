@@ -5,6 +5,7 @@ import subprocess
 from unittest.mock import Mock
 
 import ccbr_tools.pipeline.hpc
+import click
 import pytest
 from click.testing import CliRunner
 
@@ -319,20 +320,7 @@ def test_legacy_inputs_in_nextflow(tmp_path, monkeypatch, launch):
     (tmp_path / "sample_R1_001.fastq.gz").symlink_to(target)
     mate = tmp_path / "sample_R2_001.fastq.gz"
     mate.touch()
-    reference_dir = repo_base("tests/test_data/hg38_stub")
-    monkeypatch.setenv("RENEE_TEST_REFERENCE_DIR", os.path.relpath(reference_dir))
-    source = tmp_path / "custom.json"
-    fields = {
-        "GENOMEFILE": "${RENEE_TEST_REFERENCE_DIR}/genome.fa",
-        "GTFFILE": "$RENEE_TEST_REFERENCE_DIR/genes.gtf",
-        "GENEINFO": os.path.relpath(reference_dir / "geneinfo.bed"),
-        "GENOME_STARDIR": os.path.relpath(reference_dir / "star_index"),
-        "RSEMREF": os.path.relpath(reference_dir / "rsemref/hg38_stub"),
-        "ORGANISM": "custom",
-    }
-    original = json.dumps({"references": {"rnaseq": fields}})
-    source.write_text(original)
-    options = ["-profile", "ci_stub", "-preview", "--genome", source.name]
+    options = ["-profile", "ci_stub", "-preview"]
     if launch == "renee":
         invoke(
             "run",
@@ -367,19 +355,19 @@ def test_legacy_inputs_in_nextflow(tmp_path, monkeypatch, launch):
         )
         assert result.returncode == 0, result.stdout + result.stderr
     assert not (output / "log/launcher_samplesheet.csv").exists()
-    assert source.read_text() == original
-    config = (output / "log/imported_genome.config").read_text()
-    assert "params.genomes['custom']" in config
-    assert f"fasta: '{reference_dir / 'genome.fa'}'" in config
-    assert f"rsem_ref: '{reference_dir / 'rsemref/hg38_stub'}'" in config
 
 
-def test_legacy_genome_json_requires_reference_fields(tmp_path):
+def test_genome_json_rejected_by_cli():
+    with pytest.raises(click.UsageError, match="renee build"):
+        prepare_args(("--genome", "hg38_36.json"))
+
+
+def test_genome_json_rejected_by_nextflow(tmp_path):
     nextflow = shutil.which("nextflow")
     if nextflow is None:
-        pytest.skip("Nextflow is required to exercise legacy reference validation")
-    source = tmp_path / "incomplete.json"
-    source.write_text(json.dumps({"references": {"rnaseq": {"ORGANISM": "custom"}}}))
+        pytest.skip("Nextflow is required to exercise genome validation")
+    source = tmp_path / "hg38_36.json"
+    source.write_text("{}")
     result = subprocess.run(
         [
             nextflow,
@@ -399,11 +387,7 @@ def test_legacy_genome_json_requires_reference_fields(tmp_path):
         check=False,
     )
     assert result.returncode != 0
-    assert (
-        "missing legacy reference fields: GENEINFO, GENOMEFILE, GTFFILE, RSEMREF"
-        in (result.stdout + result.stderr)
-    )
-    assert not (tmp_path / "log/imported_genome.config").exists()
+    assert "no longer accepts RENEE 2 reference JSON" in (result.stdout + result.stderr)
 
 
 def test_legacy_genome_config_shorthand(tmp_path, monkeypatch):

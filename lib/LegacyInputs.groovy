@@ -1,7 +1,6 @@
 import groovy.json.JsonException
 import groovy.json.JsonSlurper
 import java.nio.file.Files
-import java.nio.file.Path
 import nextflow.Nextflow
 
 class LegacyInputs {
@@ -60,68 +59,5 @@ class LegacyInputs {
             }
         }
         throw new IllegalArgumentException("Cannot determine the extension of FASTQ ${filename}. Use sample.R1.fastq.gz, sample_R1_001.fastq.gz, or sample_1.fq.gz (and R2 equivalents).")
-    }
-
-    static boolean isGenomeJson(genome) {
-        genome?.toString()?.endsWith('.json')
-    }
-
-    static String genomeName(genome) {
-        isGenomeJson(genome) ? Path.of(genome.toString()).fileName.toString().replaceFirst(/\.json$/, '') : genome?.toString()
-    }
-
-    static Map importGenome(source, String name, Path inputDir, Path launchDir) {
-        def keys = [
-            GENOMEFILE: 'fasta', GTFFILE: 'genes_gtf', GENOME_STARDIR: 'star_index',
-            ANNOTATE: 'annotate', ANNOTATEISOFORMS: 'annotate_isoforms', REFFLAT: 'refflat',
-            BEDREF: 'bed_ref', GENEINFO: 'gene_info', QUALIMAP_INFO: 'qualimap_info',
-            KARYOBEDS: 'karyobeds', KARYOPLOTER: 'karyoploter', RSEMREF: 'rsem_ref',
-            RRNALIST: 'rrna_list', ORGANISM: 'organism', TINREF: 'tin_ref',
-            FUSIONBLACKLIST: 'fusion_blacklist', FUSIONCYTOBAND: 'fusion_cytoband',
-            FUSIONPROTDOMAIN: 'fusion_protdomain'
-        ]
-        def path = Nextflow.file(source, glob: false, checkIfExists: true)
-        def legacy
-        try {
-            def json = new JsonSlurper().parse(path)
-            legacy = json instanceof Map && json.references instanceof Map ? json.references.rnaseq : null
-        } catch (IOException | JsonException error) {
-            throw new IllegalArgumentException("Cannot import genome ${source}: ${error.message}", error)
-        }
-        if (!(legacy instanceof Map)) {
-            throw new IllegalArgumentException("Cannot import genome ${source}: expected a references.rnaseq object.")
-        }
-        def required = ['GENOMEFILE', 'GTFFILE', 'GENEINFO', 'RSEMREF', 'ORGANISM']
-        def missing = required.findAll { !legacy[it] }.sort()
-        if (missing) {
-            throw new IllegalArgumentException("Cannot import genome ${source}: missing legacy reference fields: ${missing.join(', ')}")
-        }
-        def values = keys.findAll { old, key -> legacy[old] != null && legacy[old] != '' }.collectEntries { old, key ->
-            def value = legacy[old]
-            if (!(value instanceof String)) {
-                throw new IllegalArgumentException("Cannot import genome ${source}: ${old} must be a string.")
-            }
-            [(key): key == 'organism' ? value : referencePath(value, inputDir)]
-        }
-
-        def destination = Files.createDirectories(launchDir.resolve('log')).resolve('imported_genome.config')
-        def entries = values.collect { key, value -> "    ${key}: ${quote(value)}" }.join(',\n')
-        Files.writeString(destination, "params.genomes[${quote(name)}] = [\n${entries}\n]\n")
-        return values
-    }
-
-    private static String referencePath(String value, Path inputDir) {
-        def expanded = value.replaceAll(/\$(?:\{([^}]+)\}|(\w+))/) { match, braced, bare ->
-            def variable = System.getenv(braced ?: bare)
-            variable == null ? match : variable
-        }
-        if (expanded == '~' || expanded.startsWith('~/')) {
-            expanded = System.getProperty('user.home') + expanded.substring(1)
-        }
-        return inputDir.resolve(expanded).toFile().canonicalPath
-    }
-
-    private static String quote(String value) {
-        return "'" + value.replace('\\', '\\\\').replace("'", "\\'").replace('\r', '\\r').replace('\n', '\\n') + "'"
     }
 }

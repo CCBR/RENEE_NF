@@ -30,13 +30,15 @@ workflow PREPARE_GENOME {
 
         ch_genome_conf = Channel.empty()
 
-        def preset_name = LegacyInputs.genomeName(params.genome)
-        def imported = null
-        if (LegacyInputs.isGenomeJson(params.genome)) {
-            def input_dir = params.legacyGenomeBase ? file(params.legacyGenomeBase, glob: false) : launchDir
-            imported = LegacyInputs.importGenome(params.genome, preset_name, input_dir, launchDir)
+        if (params.genome?.toString()?.endsWith('.json')) {
+            error """
+            RENEE 3 no longer accepts RENEE 2 reference JSON files (--genome ${params.genome}).
+            Run `renee build` with your FASTA and GTF to create a Nextflow genome config,
+            then pass it with `renee run --genome path/to/NAME.config`.
+            """
         }
-        def genome_config = !params.genomeFasta && preset_name ? (imported ?: params.get('genomes')?.get(preset_name)) : null
+
+        def genome_config = !params.genomeFasta && params.genome && params.genomes ? params.genomes[params.genome] : null
         if (!genome_config && !(params.genomeFasta && params.genesGtf)) {
             error """
             Either specify a genome in `conf/genomes.conf`,
@@ -45,7 +47,7 @@ workflow PREPARE_GENOME {
             """
         }
 
-        def ref_meta = [id: genome_config ? preset_name : 'reference']
+        def ref_meta = [id: genome_config ? params.genome : 'reference']
         def fasta_path = file(genome_config ? genome_config.fasta : params.genomeFasta, checkIfExists: true)
         def gtf_path = file(genome_config ? (params.starGtf ?: genome_config.genes_gtf) : params.genesGtf, checkIfExists: true)
         def fasta_file = Channel.value(tuple(ref_meta, fasta_path))
@@ -64,7 +66,7 @@ workflow PREPARE_GENOME {
 
             def star_index_path = params.starIndex ?: genome_config.star_index
             if (star_index_path) {
-                ch_star_index = Channel.value( [[id: preset_name],file( star_index_path, checkIfExists: true )] )
+                ch_star_index = Channel.value( [[id: params.genome],file( star_index_path, checkIfExists: true )] )
             } else {
                 ch_star_index = STAR_GENOMEGENERATE(
                     ch_fasta,
@@ -192,7 +194,7 @@ workflow PREPARE_GENOME {
                 ch_rsem_ref     = ch_rsem_ref_dir.map { dir -> "${dir}/${genome_name}" }
             }
             // Arriba fusion-calling references. If not explicitly set, fall back to
-            // auto-detecting them in ch_arriba_db_dir by matching the genome name
+            // auto-detecting them in ch_arriba_db_dir by matching params.genome
             // against known assembly names (hg19/hg38/mm10/mm39) -- this is how
             // `--build --download-shared-resources` output gets picked up for a custom build.
             // The glob-matching runs inside .map{} so it only fires once
@@ -200,19 +202,19 @@ workflow PREPARE_GENOME {
             // `--download-shared-resources` run that's after ARRIBA_DOWNLOAD
             // finishes (see main.nf), not eagerly before it has run.
             ch_fusion_blacklist = ch_arriba_db_dir.map { dir ->
-                def path = params.fusionBlacklist ?: Utils.arribaReferenceFile( dir, preset_name, 'blacklist_', '.tsv.gz' )
+                def path = params.fusionBlacklist ?: Utils.arribaReferenceFile( dir, params.genome, 'blacklist_', '.tsv.gz' )
                 path ? file( path, checkIfExists: true ) : []
             }
             ch_fusion_cytoband = ch_arriba_db_dir.map { dir ->
-                def path = params.fusionCytoband ?: Utils.arribaReferenceFile( dir, preset_name, 'cytobands_', '.tsv' )
+                def path = params.fusionCytoband ?: Utils.arribaReferenceFile( dir, params.genome, 'cytobands_', '.tsv' )
                 path ? file( path, checkIfExists: true ) : []
             }
             ch_fusion_protdomain = ch_arriba_db_dir.map { dir ->
-                def path = params.fusionProtdomain ?: Utils.arribaReferenceFile( dir, preset_name, 'protein_domains_', '.gff3' )
+                def path = params.fusionProtdomain ?: Utils.arribaReferenceFile( dir, params.genome, 'protein_domains_', '.gff3' )
                 path ? file( path, checkIfExists: true ) : []
             }
             ch_fusion_known_fusions = ch_arriba_db_dir.map { dir ->
-                def path = params.fusionKnownFusions ?: Utils.arribaReferenceFile( dir, preset_name, 'known_fusions_', '.tsv.gz' )
+                def path = params.fusionKnownFusions ?: Utils.arribaReferenceFile( dir, params.genome, 'known_fusions_', '.tsv.gz' )
                 path ? file( path, checkIfExists: true ) : []
             }
 

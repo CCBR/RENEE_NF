@@ -90,14 +90,10 @@ def prepare_args(args: tuple[str, ...]) -> list[str]:
                     raise click.BadParameter(f"Genome config not found: {config}")
                 result.extend(["-c", str(config), "--genome", config.stem])
             elif value.endswith(".json"):
-                source = pathlib.Path(value).expanduser().resolve()
-                result.extend(
-                    [
-                        "--genome",
-                        str(source),
-                        "--legacy-genome-base",
-                        str(pathlib.Path.cwd()),
-                    ]
+                raise click.UsageError(
+                    "RENEE 3 no longer accepts RENEE 2 reference JSON files. "
+                    "Run `renee build` with your FASTA and GTF to create a genome "
+                    "config, then pass it with `--genome path/to/NAME.config`."
                 )
             else:
                 result.extend(["--genome", value])
