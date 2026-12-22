@@ -748,7 +748,7 @@ Work dir:
 </section>
 <section id="parameter-names-on-the-cli-and-in-files" class="level2">
 <h2 class="anchored" data-anchor-id="parameter-names-on-the-cli-and-in-files">Parameter names on the CLI and in files</h2>
-<p>You can still use flags like <code>--small-rna</code> with <code>renee run</code>, <code>renee build</code>, or <code>nextflow run</code>. <a href="https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251">Nextflow converts hyphenated flags to camelCase</a>, so <code>--small-rna</code> and <code>--smallRna</code> mean the same thing on the command line. Check the <a href="#complete-option-mapping">complete option mapping</a> before reusing a command that sets <code>--partition</code>, <code>--singularity-cache</code>, or <code>--forceall</code>.</p>
+<p>Both <code>renee run</code> and <code>renee build</code> accept <code>--small-rna</code> and <code>--smallRna</code>. <a href="https://github.com/nextflow-io/nextflow/blob/v25.10.4/docs/cli.md#L249-L251">Nextflow converts hyphenated CLI flags to camelCase parameters</a>. Use camelCase names such as <code>smallRna</code> in parameter files. Check the <a href="#complete-option-mapping">complete option mapping</a> before reusing a command that sets <code>--partition</code>, <code>--singularity-cache</code>, or <code>--forceall</code>.</p>
 </section>
 <section id="quick-start" class="level2">
 <h2 class="anchored" data-anchor-id="quick-start">Quick start</h2>
@@ -849,7 +849,7 @@ Work dir:
 <tr class="odd">
 <td><code>--genome NAME</code></td>
 <td>Unchanged</td>
-<td>Default is <code>hg38_36</code>; available presets depend on the profile. A legacy JSON or a generated Nextflow genome config path is also accepted by the launcher.</td>
+<td>Defaults to <code>hg38_36</code>. Presets vary by profile. For a custom reference, pass the config from <code>renee build</code>. RENEE 2 reference JSON files won’t work.</td>
 </tr>
 <tr class="even">
 <td><code>--small-rna</code></td>
@@ -914,7 +914,7 @@ Work dir:
 <tr class="even">
 <td><code>--time TIME</code></td>
 <td>Unchanged</td>
-<td>SLURM walltime for the driver and maximum task walltime. Use <code>D-HH:MM:SS</code> or <code>HH:MM:SS</code> with the launcher. Direct Nextflow use also accepts durations such as <code>12 h</code> for tasks. Existing resource limits can further constrain tasks.</td>
+<td>SLURM walltime for the driver and maximum task walltime. Use <code>D-HH:MM:SS</code> or <code>HH:MM:SS</code>. Existing resource limits can further constrain tasks.</td>
 </tr>
 <tr class="odd">
 <td><code>--max-jobs N</code></td>
@@ -1022,13 +1022,14 @@ Work dir:
 </section>
 <section id="input-and-sample-identity" class="level2">
 <h2 class="anchored" data-anchor-id="input-and-sample-identity">Input and sample identity</h2>
-<p>You can give <code>--input</code> a list of FASTQs named the way you named them for RENEE 2: <code>sample.R1.fastq.gz</code>, <code>sample_R1_001.fastq.gz</code>, and <code>sample_1.fq.gz</code> all work. You can quote a glob pattern or let your shell expand it. For single-end data, give RENEE only the R1 files. As in RENEE 2, a FASTQ list can’t contain duplicates, missing mates, or a mix of single- and paired-end samples.</p>
-<p>RENEE turns the list into <code>log/launcher_samplesheet.csv</code>, with absolute FASTQ paths and a blank <code>replicate</code> column. For example, <code>sample_R1_001.fastq.gz</code> gets the sample name <code>sample_001</code>, just as it did in RENEE 2. Use a samplesheet if you want to set sample names and replicates yourself, use other FASTQ naming conventions, or mix single- and paired-end data. If you fill in <code>replicate</code>, Nextflow uses <code>sample_replicate</code> as the sample ID:</p>
+<p>You can give <code>--input</code> a list of FASTQs named the way you named them for RENEE 2: <code>sample.R1.fastq.gz</code>, <code>sample_R1_001.fastq.gz</code>, and <code>sample_1.fq.gz</code> all work. Quote a glob (for example, <code>--input 'reads/*.fastq.gz'</code>) or let your shell expand it. For single-end data, pass only R1 files. For paired-end data, pass both mates for every sample. Don’t list a file twice or mix single- and paired-end samples in the same FASTQ list.</p>
+<p>RENEE saves the validated inputs to <code>results/pipeline_info/samplesheet.valid.csv</code> whether you supplied a CSV or FASTQ files. For FASTQ lists, <code>replicate</code> is blank and <code>sample_R1_001.fastq.gz</code> gets the sample name <code>sample_001</code>, just as it did in RENEE 2. Use a samplesheet to set sample names and replicates yourself, use other FASTQ naming conventions, or mix single- and paired-end data. If you fill in <code>replicate</code>, RENEE uses <code>sample_replicate</code> as the sample ID:</p>
 <pre class="csv"><code>sample,replicate,fastq_1,fastq_2
 tumor,1,/path/to/tumor_R1.fastq.gz,/path/to/tumor_R2.fastq.gz
 control,1,/path/to/control.fastq.gz,</code></pre>
 <p>Paths you pass on the command line are relative to where you type the command. Paths <em>inside</em> a samplesheet or parameter file follow Nextflow’s rules. For example, a relative FASTQ path in a CSV starts from the launch directory, not from the CSV’s directory. Use absolute paths to avoid surprises. The bundled samplesheets use <code>${projectDir}</code> placeholders.</p>
-<p>If all you have is a RENEE 2 reference JSON, pass <code>--genome custom.json</code>. RENEE reads <code>references.rnaseq</code> and writes <code>log/imported_genome.config</code> without changing your JSON. Make sure the reference paths still exist and that the files work with your tools and containers; importing the JSON doesn’t check that. If you already have a Nextflow reference config, <code>--genome NAME.config</code> is shorthand for <code>-c NAME.config --genome NAME</code>.</p>
+<p>RENEE 3 can’t read RENEE 2 reference JSON files. To use a custom reference from RENEE 2, rebuild it from the original FASTA and GTF with <code>renee build</code> (see <a href="#reference-building-build">Reference building</a>). Pass the new config with <code>renee run --genome NAME.config</code>, which is shorthand for <code>-c NAME.config --genome NAME</code>.</p>
+<p>Nextflow checks inputs when the workflow starts. On SLURM, pass <code>--wait</code> to see input errors in your terminal, or check the driver log after submitting.</p>
 </section>
 <section id="output-profiles-and-resuming" class="level2">
 <h2 class="anchored" data-anchor-id="output-profiles-and-resuming">Output, profiles, and resuming</h2>

@@ -539,6 +539,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#where-to-start" id="toc-where-to-start" class="nav-link active" data-scroll-target="#where-to-start">Where to start</a></li>
   <li><a href="#folder-details-and-file-descriptions" id="toc-folder-details-and-file-descriptions" class="nav-link" data-scroll-target="#folder-details-and-file-descriptions">Folder details and file descriptions</a>
   <ul class="collapse">
+  <li><a href="#pipeline_info" id="toc-pipeline_info" class="nav-link" data-scroll-target="#pipeline_info"><code>pipeline_info</code></a></li>
   <li><a href="#bams" id="toc-bams" class="nav-link" data-scroll-target="#bams"><code>bams</code></a></li>
   <li><a href="#bigwigs" id="toc-bigwigs" class="nav-link" data-scroll-target="#bigwigs"><code>bigwigs</code></a></li>
   <li><a href="#deg_all" id="toc-deg_all" class="nav-link" data-scroll-target="#deg_all"><code>DEG_ALL</code></a></li>
@@ -607,13 +608,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> log_files/</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> picard/</span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> pipeline_info/</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> preseq/</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> QualiMap/</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> rawQC/</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> Reports/</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> RSeQC/</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> STAR_files/</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> NIDAP/         <span class="co"># only with --create-nidap-folder</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="ex">│</span>   └── samplesheet.valid.csv  <span class="co"># Validated sample names and FASTQ paths</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> preseq/</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> QualiMap/</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> rawQC/</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> Reports/</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> RSeQC/</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="ex">├──</span> STAR_files/</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="ex">└──</span> NIDAP/         <span class="co"># only with --create-nidap-folder</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -650,6 +652,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="folder-details-and-file-descriptions" class="level2">
 <h2 class="anchored" data-anchor-id="folder-details-and-file-descriptions">Folder details and file descriptions</h2>
 <p>All of the folders below are inside <code>results/</code>. In the examples, <code>sample1</code> stands for each sample name (or <code>sample_replicate</code> if you gave a replicate in your samplesheet).</p>
+<section id="pipeline_info" class="level3">
+<h3 class="anchored" data-anchor-id="pipeline_info"><code>pipeline_info</code></h3>
+<p><code>samplesheet.valid.csv</code> records the sample names, replicate labels, and full FASTQ paths used in the analysis. RENEE writes it whether you supplied a CSV or passed FASTQ files directly. The original samplesheet is unchanged.</p>
+</section>
 <section id="bams" class="level3">
 <h3 class="anchored" data-anchor-id="bams"><code>bams</code></h3>
 <p>Contains the STAR aligned reads for each sample analyzed in the run.</p>

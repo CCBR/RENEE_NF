@@ -598,7 +598,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">createNidapFolder</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Replace the example input path with yours. Put only pipeline parameters in the YAML file; keep RENEE launcher and Nextflow options on the command line:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--output</span> analysis <span class="at">-params-file</span> params.yml <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Once the preview looks right, remove <code>-preview</code> and switch to <code>--mode slurm</code> to submit to a cluster. Command-line pipeline values override the same keys in the parameter file. To pass a legacy FASTQ list or import a legacy <code>.json</code> genome reference, use <code>--input</code> or <code>--genome</code> on the command line so the launcher can convert it.</p>
+<p>Once the preview looks right, remove <code>-preview</code> and switch to <code>--mode slurm</code> to submit to a cluster. Command-line pipeline values override the same keys in the parameter file. To load the genome config from <code>renee build</code>, pass <code>--genome NAME.config</code> on the command line.</p>
 </section>
 <section id="resources-and-nextflow-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="resources-and-nextflow-configuration">Resources and Nextflow configuration</h2>
@@ -761,8 +761,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td><code>input</code></td>
-<td>Path to a CSV with the header columns sample, replicate, fastq_1, and fastq_2 and one row per library. Leave fastq_2 empty for single-end libraries. A nonempty replicate label is appended to the sample name in outputs.</td>
-<td><code>string</code></td>
+<td>Path to a CSV with columns sample, replicate, fastq_1, and fastq_2, or a FASTQ path, glob, or list of paths in a parameter file. Leave fastq_2 empty for single-end CSV entries. A nonempty replicate label is appended to the sample name in outputs.</td>
+<td><code>string</code> | <code>array</code></td>
 <td></td>
 <td></td>
 <td></td>

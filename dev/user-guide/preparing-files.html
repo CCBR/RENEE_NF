@@ -611,10 +611,11 @@ treated,1,/data/myproject/reads/trt1_R1.fastq.gz,/data/myproject/reads/trt1_R2.f
 </section>
 <section id="or-pass-legacy-fastq-names-directly" class="level2">
 <h2 class="anchored" data-anchor-id="or-pass-legacy-fastq-names-directly">Or pass legacy FASTQ names directly</h2>
-<p>If the files already follow <code>sample.R1.fastq.gz</code> and <code>sample.R2.fastq.gz</code> naming, the launcher can make the samplesheet for you:</p>
+<p>If the files already follow <code>sample.R1.fastq.gz</code> and <code>sample.R2.fastq.gz</code> naming, you can pass the FASTQs to <code>renee run</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">renee</span> run <span class="at">--input</span> <span class="st">'reads/*.R?.fastq.gz'</span> <span class="at">--genome</span> hg38_36 <span class="dt">\</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">--output</span> analysis <span class="at">--mode</span> local <span class="at">-preview</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The quoted pattern matches files such as <code>WT_S1.R1.fastq.gz</code> and <code>WT_S1.R2.fastq.gz</code> (<code>.fq.gz</code> also works); the text before <code>.R1</code> becomes the sample name. Single-end data works too if every sample has only an R1 file. Use a samplesheet instead for arbitrary filenames or mixed single- and paired-end libraries. For long-term reproducibility, keep a copy of the samplesheet alongside your <a href="../user-guide/params.html">pipeline parameters</a>.</p>
+<p>The quoted pattern matches files such as <code>WT_S1.R1.fastq.gz</code> and <code>WT_S1.R2.fastq.gz</code>; both get the sample name <code>WT_S1</code>. You can also pass files with names like <code>sample_R1.fastq.gz</code>, <code>sample_R1_001.fastq.gz</code>, and <code>sample.R1_001.fastq.gz</code> (<code>.fq.gz</code> also works). When present, the lane suffix stays in the sample name, as in <code>sample_001</code>. Single-end data works too if every sample has only an R1 file. Use a samplesheet for arbitrary filenames or mixed single- and paired-end libraries.</p>
+<p>Whether you pass a CSV or FASTQ files, RENEE records the samples and FASTQ paths in <code>results/pipeline_info/samplesheet.valid.csv</code>. Keep that file and your <a href="../user-guide/params.html">pipeline parameters</a> to reproduce the run.</p>
 
 
 </section>
