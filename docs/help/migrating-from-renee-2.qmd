@@ -325,11 +325,20 @@ example, a relative FASTQ path in a CSV starts from the launch directory, not
 from the CSV's directory. Use absolute paths to avoid surprises. The bundled
 samplesheets use `${projectDir}` placeholders.
 
-RENEE 3 can't read RENEE 2 reference JSON files. To use a custom reference from
-RENEE 2, rebuild it from the original FASTA and GTF with `renee build` (see
-[Reference building](#reference-building-build)). Pass the new config with
-`renee run --genome NAME.config`, which is shorthand for
-`-c NAME.config --genome NAME`.
+RENEE 3 can't read RENEE 2 reference JSON files directly. To reuse an existing
+custom reference, convert the JSON to a Nextflow config:
+
+```bash
+renee build --import-legacy-json custom.json --output custom-reference
+
+renee run --input samplesheet.csv --output analysis \
+    --genome custom-reference/results/genome/custom.config --mode slurm
+```
+
+The import checks that the paths in the JSON exist, but it doesn't rebuild the
+indexes or check whether they work with RENEE 3's tools. To build fresh indexes,
+use the standard `renee build` command with the original FASTA and GTF (see
+[Reference building](#reference-building-build)).
 
 Nextflow checks inputs when the workflow starts. On SLURM, pass `--wait` to see
 input errors in your terminal, or check the driver log after submitting.

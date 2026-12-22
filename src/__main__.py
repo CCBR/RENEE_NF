@@ -6,6 +6,7 @@ https://github.com/beardymcjohnface/Snaketool/wiki/Customising-your-Snaketool
 """
 
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -20,6 +21,88 @@ def repo_base(*paths):
     """Locate a file in the installed pipeline."""
     basedir = pathlib.Path(__file__).absolute().parent.parent
     return basedir.joinpath(*paths)
+
+
+def import_legacy_genome(source: pathlib.Path, output: pathlib.Path) -> pathlib.Path:
+    """Write a RENEE 3 config for reference paths in a RENEE 2 genome JSON."""
+    keys = {
+        "GENOMEFILE": "fasta",
+        "GTFFILE": "genes_gtf",
+        "GENOME_STARDIR": "star_index",
+        "ANNOTATE": "annotate",
+        "ANNOTATEISOFORMS": "annotate_isoforms",
+        "REFFLAT": "refflat",
+        "BEDREF": "bed_ref",
+        "GENEINFO": "gene_info",
+        "QUALIMAP_INFO": "qualimap_info",
+        "KARYOBEDS": "karyobeds",
+        "KARYOPLOTER": "karyoploter",
+        "RSEMREF": "rsem_ref",
+        "RRNALIST": "rrna_list",
+        "ORGANISM": "organism",
+        "TINREF": "tin_ref",
+        "FUSIONBLACKLIST": "fusion_blacklist",
+        "FUSIONCYTOBAND": "fusion_cytoband",
+        "FUSIONPROTDOMAIN": "fusion_protdomain",
+    }
+    try:
+        genome = json.loads(source.read_text())
+        legacy = genome["references"]["rnaseq"]
+        if not isinstance(legacy, dict):
+            raise TypeError("Expected references.rnaseq to be an object.")
+        required = ("GENOMEFILE", "GTFFILE", "GENEINFO", "RSEMREF", "ORGANISM")
+        missing = [
+            key
+            for key in required
+            if not isinstance(legacy.get(key), str) or not legacy[key]
+        ]
+        if missing:
+            raise ValueError(f"Missing legacy reference fields: {', '.join(missing)}")
+
+        values = {}
+        for old, new in keys.items():
+            value = legacy.get(old)
+            if value in (None, ""):
+                continue
+            if not isinstance(value, str):
+                raise TypeError(f"{old} must be a string.")
+            if new == "organism":
+                values[new] = value
+                continue
+            path = pathlib.Path(os.path.expandvars(value)).expanduser()
+            path = (path if path.is_absolute() else pathlib.Path.cwd() / path).resolve()
+            if not path.exists():
+                raise ValueError(f"{old} path does not exist: {path}")
+            values[new] = str(path)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        raise click.BadParameter(
+            f"Cannot import genome {source}: {error}",
+            param_hint="--import-legacy-json",
+        ) from error
+
+    def quote(value: str) -> str:
+        return (
+            "'"
+            + value.replace("\\", "\\\\")
+            .replace("'", "\\'")
+            .replace("\r", "\\r")
+            .replace("\n", "\\n")
+            + "'"
+        )
+
+    name = source.stem
+    entries = ",\n".join(f"    {key}: {quote(value)}" for key, value in values.items())
+    destination = output / "results" / "genome" / f"{name}.config"
+    if destination.exists():
+        raise click.ClickException(f"Genome config already exists: {destination}")
+    try:
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(f"params.genomes[{quote(name)}] = [\n{entries}\n]\n")
+    except OSError as error:
+        raise click.ClickException(
+            f"Cannot write genome config {destination}: {error}"
+        ) from error
+    return destination
 
 
 def prepare_args(args: tuple[str, ...]) -> list[str]:
@@ -313,6 +396,11 @@ def init(output, **kwargs):
 @click.option("--dry-run", "--dry_run", is_flag=True)
 @click.option("--wait", is_flag=True)
 @click.option("--time", "walltime")
+@click.option(
+    "--import-legacy-json",
+    type=click.Path(exists=True, dir_okay=False, path_type=pathlib.Path),
+    help="Convert a RENEE 2 genome JSON into a config without rebuilding indexes.",
+)
 @click.argument("nextflow_args", nargs=-1)
 @click.pass_context
 def build(
@@ -322,14 +410,32 @@ def build(
     dry_run,
     wait,
     walltime,
+    import_legacy_json,
     nextflow_args,
 ):
-    """Build references using --ref-fa, --ref-gtf, --ref-name and --gtf-ver.
+    """Build or import reference configs.
 
+    Build references with --ref-fa, --ref-gtf, --ref-name and --gtf-ver.
+    Use --import-legacy-json to convert existing references without rebuilding indexes.
     Use --small-genome to scale STAR's index to the genome size.
     --shared-resources optionally downloads shared databases.
     Use run --build-shared-resources-only for databases alone.
     """
+    if import_legacy_json:
+        if nextflow_args or dry_run or wait or walltime or mode != "slurm":
+            raise click.UsageError(
+                "--import-legacy-json cannot be combined with workflow options."
+            )
+        config = import_legacy_genome(
+            import_legacy_json, pathlib.Path(output).expanduser().resolve()
+        )
+        click.echo(f"Created genome config: {config}")
+        click.echo(
+            "Check that these reference files are compatible with the RENEE 3 tools; "
+            "the import does not rebuild indexes."
+        )
+        return
+
     ctx.invoke(
         run,
         output=output,

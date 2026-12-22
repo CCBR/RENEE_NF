@@ -391,6 +391,101 @@ def test_genome_json_rejected_by_nextflow(tmp_path):
     assert "no longer accepts RENEE 2 reference JSON" in (result.stdout + result.stderr)
 
 
+def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    reference_dir = tmp_path / "refs with ' spaces"
+    reference_dir.mkdir()
+    for name in ("genome.fa", "genes.gtf", "geneinfo.bed"):
+        (reference_dir / name).touch()
+    (reference_dir / "rsem").mkdir()
+    source = tmp_path / "custom.json"
+    original = json.dumps(
+        {
+            "references": {
+                "rnaseq": {
+                    "GENOMEFILE": str(reference_dir / "genome.fa"),
+                    "GTFFILE": str(reference_dir / "genes.gtf"),
+                    "GENEINFO": str(reference_dir / "geneinfo.bed"),
+                    "RSEMREF": str(reference_dir / "rsem"),
+                    "ORGANISM": "custom",
+                }
+            }
+        }
+    )
+    source.write_text(original)
+    launch = Mock()
+    monkeypatch.setattr("ccbr_tools.pipeline.nextflow.run", launch)
+    output = tmp_path / "reference"
+
+    result = CliRunner().invoke(
+        cli,
+        [
+            "build",
+            "--import-legacy-json",
+            str(source),
+            "--output",
+            str(output),
+        ],
+        prog_name="renee",
+    )
+
+    config = output / "results/genome/custom.config"
+    assert result.exit_code == 0, result.output
+    assert config.is_file()
+    assert "params.genomes['custom']" in config.read_text()
+    escaped_fasta = (
+        str(reference_dir / "genome.fa").replace("\\", "\\\\").replace("'", "\\'")
+    )
+    assert f"fasta: '{escaped_fasta}'" in config.read_text()
+    assert source.read_text() == original
+    assert not (output / "nextflow.config").exists()
+    launch.assert_not_called()
+
+
+def test_build_import_legacy_genome_json_rejects_missing_reference(tmp_path):
+    source = tmp_path / "custom.json"
+    source.write_text(json.dumps({"references": {"rnaseq": {"ORGANISM": "custom"}}}))
+    result = CliRunner().invoke(
+        cli,
+        ["build", "--import-legacy-json", str(source), "--output", str(tmp_path)],
+        prog_name="renee",
+    )
+    assert result.exit_code != 0
+    assert "Missing legacy reference fields" in result.output
+
+
+def test_build_import_legacy_genome_json_rejects_missing_paths(tmp_path):
+    existing = tmp_path / "genes.gtf"
+    existing.touch()
+    gene_info = tmp_path / "geneinfo.bed"
+    gene_info.touch()
+    rsem = tmp_path / "rsem"
+    rsem.mkdir()
+    source = tmp_path / "custom.json"
+    source.write_text(
+        json.dumps(
+            {
+                "references": {
+                    "rnaseq": {
+                        "GENOMEFILE": str(tmp_path / "missing.fa"),
+                        "GTFFILE": str(existing),
+                        "GENEINFO": str(gene_info),
+                        "RSEMREF": str(rsem),
+                        "ORGANISM": "custom",
+                    }
+                }
+            }
+        )
+    )
+    result = CliRunner().invoke(
+        cli,
+        ["build", "--import-legacy-json", str(source), "--output", str(tmp_path)],
+        prog_name="renee",
+    )
+    assert result.exit_code != 0
+    assert "GENOMEFILE path does not exist" in result.output
+
+
 def test_legacy_genome_config_shorthand(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     config = tmp_path / "custom.config"
