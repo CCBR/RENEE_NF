@@ -2,6 +2,7 @@ import json
 import os
 import shutil
 import subprocess
+from pathlib import Path
 from unittest.mock import Mock
 
 import ccbr_tools.pipeline.hpc
@@ -391,7 +392,8 @@ def test_genome_json_rejected_by_nextflow(tmp_path):
     assert "no longer accepts RENEE 2 reference JSON" in (result.stdout + result.stderr)
 
 
-def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
+@pytest.mark.parametrize("concurrent", [False, True], ids=["new", "competing-write"])
+def test_build_import_legacy_genome_json(tmp_path, monkeypatch, concurrent):
     monkeypatch.chdir(tmp_path)
     reference_dir = tmp_path / "refs with ' spaces"
     reference_dir.mkdir()
@@ -417,6 +419,17 @@ def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
     monkeypatch.setattr("ccbr_tools.pipeline.nextflow.run", launch)
     monkeypatch.setenv("HOME", str(tmp_path))
     output = tmp_path / "reference"
+    config = output / "results/genome/custom.config"
+    if concurrent:
+        open_path = Path.open
+
+        def create_config_before_open(path, mode="r", *args, **kwargs):
+            if path == config and mode in {"w", "x"}:
+                with open_path(path, "x", encoding="utf-8") as existing:
+                    existing.write("config from another import\n")
+            return open_path(path, mode, *args, **kwargs)
+
+        monkeypatch.setattr(Path, "open", create_config_before_open)
 
     result = CliRunner().invoke(
         cli,
@@ -430,16 +443,20 @@ def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
         prog_name="renee",
     )
 
-    config = output / "results/genome/custom.config"
-    assert result.exit_code == 0, result.output
-    assert config.is_file()
-    assert "params.genomes['custom']" in config.read_text()
-    escaped_fasta = (
-        str(reference_dir / "genome.fa").replace("\\", "\\\\").replace("'", "\\'")
-    )
-    assert f"fasta: '{escaped_fasta}'" in config.read_text()
-    escaped_rsem = str(rsem).replace("\\", "\\\\").replace("'", "\\'")
-    assert f"rsem_ref: '{escaped_rsem}'" in config.read_text()
+    if concurrent:
+        assert result.exit_code == 1, result.output
+        assert f"Genome config already exists: {config}" in result.output
+        assert config.read_text() == "config from another import\n"
+    else:
+        assert result.exit_code == 0, result.output
+        contents = config.read_text()
+        assert "params.genomes['custom']" in contents
+        escaped_fasta = (
+            str(reference_dir / "genome.fa").replace("\\", "\\\\").replace("'", "\\'")
+        )
+        assert f"fasta: '{escaped_fasta}'" in contents
+        escaped_rsem = str(rsem).replace("\\", "\\\\").replace("'", "\\'")
+        assert f"rsem_ref: '{escaped_rsem}'" in contents
     assert source.read_text() == original
     assert not (output / "nextflow.config").exists()
     launch.assert_not_called()

@@ -176,8 +176,9 @@ provided once. This downloads reference files that are shared across genomes.
 > _type: file_
 >
 > Reads the `references.rnaseq` section and writes a Nextflow genome config to
-> `{OUTPUT}/results/genome/{JSON_NAME}.config`. Paths in the JSON are resolved
-> from the directory where you run the command. The referenced paths must exist.
+> `{OUTPUT}/results/genome/{JSON_NAME}.config`. The import fails if that config
+> already exists. Paths in the JSON are resolved from the directory where you
+> run the command. The referenced paths must exist.
 > This converts the config only; it does not rebuild or check compatibility of
 > reference indexes with RENEE 3 tools. If you need fresh indexes, use the
 > standard `renee build --ref-fa ... --ref-gtf ...` options instead.

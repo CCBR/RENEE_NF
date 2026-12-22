@@ -99,12 +99,15 @@ def import_legacy_genome(source: pathlib.Path, output: pathlib.Path) -> pathlib.
     name = source.stem
     entries = ",\n".join(f"    {key}: {quote(value)}" for key, value in values.items())
     destination = output / "results" / "genome" / f"{name}.config"
-    if destination.exists():
-        raise click.ClickException(f"Genome config already exists: {destination}")
     try:
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(f"params.genomes[{quote(name)}] = [\n{entries}\n]\n")
+        with destination.open("x", encoding="utf-8") as config:
+            config.write(f"params.genomes[{quote(name)}] = [\n{entries}\n]\n")
     except OSError as error:
+        if isinstance(error, FileExistsError) and error.filename == str(destination):
+            raise click.ClickException(
+                f"Genome config already exists: {destination}"
+            ) from error
         raise click.ClickException(
             f"Cannot write genome config {destination}: {error}"
         ) from error
