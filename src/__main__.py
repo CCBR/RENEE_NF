@@ -5,21 +5,113 @@ Check out the wiki for a detailed look at customizing this file:
 https://github.com/beardymcjohnface/Snaketool/wiki/Customising-your-Snaketool
 """
 
-import os
+import json
 import pathlib
+import re
+import subprocess
 
-import ccbr_tools.pipeline.util
+import ccbr_tools.pipeline.nextflow
 import ccbr_tools.pkg_util
 import cffconvert.cli.cli
 import click
-
-from .launcher import cache_images, execute, prepare_args
 
 
 def repo_base(*paths):
     """Locate a file in the installed pipeline."""
     basedir = pathlib.Path(__file__).absolute().parent.parent
     return basedir.joinpath(*paths)
+
+
+def prepare_args(args: tuple[str, ...]) -> list[str]:
+    """Resolve CLI paths before Nextflow starts in the output directory."""
+    schema = json.loads(repo_base("nextflow_schema.json").read_text())
+    path_options = {"-c", "-config", "-params-file", "-work-dir", "-w"}
+    for group in schema["$defs"].values():
+        path_options.update(
+            f"--{name}"
+            for name, spec in group.get("properties", {}).items()
+            if spec.get("format") in {"file-path", "directory-path"}
+        )
+    result = []
+    index = 0
+    while index < len(args):
+        option, equals, value = args[index].partition("=")
+        schema_option = re.sub(
+            r"-([a-z0-9])", lambda match: match[1].upper(), option[2:]
+        )
+        if option in {"--singularity-cache", "--singularity_cache"}:
+            raise click.UsageError(
+                f"{option} has been removed. Set SINGULARITY_CACHEDIR or "
+                "APPTAINER_CACHEDIR in your environment instead."
+            )
+        if option == "--partition":
+            raise click.UsageError(
+                "--partition has been removed. Use the Nextflow profile instead, "
+                "e.g. -profile student for the Biowulf student partition."
+            )
+        if option == "--input":
+            inputs = [value] if equals else []
+            index += 1
+            while index < len(args) and not args[index].startswith("-"):
+                inputs.append(args[index])
+                index += 1
+            if not inputs or not all(inputs):
+                raise click.UsageError("--input requires a samplesheet or FASTQ files.")
+            if len(inputs) == 1 and inputs[0].endswith(".csv"):
+                input_arg = str(pathlib.Path(inputs[0]).expanduser().resolve())
+            else:
+                # Preserve the input basenames and let Nextflow expand FASTQ globs.
+                paths = [
+                    str(pathlib.Path(path).expanduser().absolute()) for path in inputs
+                ]
+                input_arg = paths[0] if len(paths) == 1 else json.dumps(paths)
+            result.extend(["--input", input_arg])
+            continue
+        if (
+            option == "--genome"
+            or (option.startswith("--") and f"--{schema_option}" in path_options)
+            or option in path_options
+        ):
+            if not equals:
+                index += 1
+                if index == len(args) or args[index].startswith("-"):
+                    expected = (
+                        "a name or reference config"
+                        if option == "--genome"
+                        else "a path"
+                    )
+                    raise click.UsageError(f"{option} requires {expected}.")
+                value = args[index]
+            if option != "--genome":
+                result.extend([option, str(pathlib.Path(value).expanduser().resolve())])
+            elif value.endswith(".config"):
+                config = pathlib.Path(value).expanduser().resolve()
+                if not config.is_file():
+                    raise click.BadParameter(f"Genome config not found: {config}")
+                result.extend(["-c", str(config), "--genome", config.stem])
+            elif value.endswith(".json"):
+                raise click.UsageError(
+                    "RENEE 3 no longer accepts RENEE 2 reference JSON files. "
+                    "Run `renee build` with your FASTA and GTF to create a genome "
+                    "config, then pass it with `--genome path/to/NAME.config`."
+                )
+            else:
+                result.extend(["--genome", value])
+        else:
+            result.append(args[index])
+        index += 1
+    return result
+
+
+def selected_profiles(args: list[str]) -> set[str]:
+    """Return the Nextflow profiles named by -profile arguments."""
+    profiles = set()
+    for index, arg in enumerate(args):
+        if arg.startswith("-profile="):
+            profiles.update(arg.split("=", 1)[1].split(","))
+        elif arg == "-profile" and index + 1 < len(args):
+            profiles.update(args[index + 1].split(","))
+    return profiles
 
 
 def print_citation_flag(ctx, param, value):
@@ -84,7 +176,7 @@ Execute with slurm:
     renee run --output path/to/outdir --mode slurm
 Preview the processes that will run:
     renee run --output path/to/outdir --mode local -preview
-Add nextflow args (anything supported by `nextflow run`):
+Pass Nextflow options to RENEE:
     renee run --output path/to/outdir --mode slurm -profile test
     renee run --output path/to/outdir --mode slurm -profile test -params-file assets/params.yml
 """
@@ -158,31 +250,40 @@ def run(
 
     docs: https://ccbr.github.io/RENEE_NF
     """
-    if main_path != "CCBR/RENEE_NF" and not os.path.isfile(main_path):
-        raise click.BadParameter(
-            f"Path to the RENEE main.nf file not found: {main_path}"
-        )
+    if main_path != "CCBR/RENEE_NF":
+        if not pathlib.Path(main_path).is_file():
+            raise click.BadParameter(
+                f"Path to the RENEE main.nf file not found: {main_path}"
+            )
+        main_path = str(pathlib.Path(main_path).resolve())
     output_dir = pathlib.Path(output).expanduser().resolve()
     if not (output_dir / "nextflow.config").is_file():
         ctx.invoke(init, output=output_dir)
     (output_dir / "log").mkdir(exist_ok=True)
     if runmode == "run":
-        args = prepare_args(nextflow_args, output_dir, repo_base())
+        args = prepare_args(nextflow_args)
         if dry_run and "-preview" not in args:
             args.append("-preview")
         if walltime:
             args.extend(["--time", walltime])
-        execute(
-            str(pathlib.Path(main_path).resolve())
-            if main_path != "CCBR/RENEE_NF"
-            else main_path,
-            output_dir,
-            _mode,
-            force_all,
-            args,
-            wait,
-            walltime,
-        )
+        # The student profile only selects the task partition, not the driver's.
+        student = "student" in selected_profiles(args)
+        try:
+            ccbr_tools.pipeline.nextflow.run(
+                nextfile_path=main_path,
+                cwd=output_dir,
+                mode=_mode,
+                force_all=force_all,
+                nextflow_args=args,
+                pipeline_name="RENEE",
+                hpc_memory="4G",
+                hpc_walltime=walltime or ("08:00:00" if student else "1-00:00:00"),
+                hpc_partition="student" if student else None,
+                wait=wait,
+                preview=False,
+            )
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            raise click.ClickException(f"Workflow launch failed: {error}") from error
 
 
 @click.command()
@@ -195,11 +296,9 @@ def run(
 )
 def init(output, **kwargs):
     """Initialize the working directory by copying the system default config files"""
-    output_dir = output if isinstance(output, pathlib.Path) else pathlib.Path(output)
-    ccbr_tools.pkg_util.msg_box(f"Initializing RENEE in {output_dir}")
-    (output_dir / "log/").mkdir(parents=True, exist_ok=True)
-    paths = ("nextflow.config", "conf/", "assets/")
-    ccbr_tools.pipeline.util.copy_config(paths, repo_base=repo_base, outdir=output_dir)
+    ccbr_tools.pipeline.nextflow.init(
+        output, repo_base=repo_base, pipeline_name="RENEE"
+    )
 
 
 @click.command(
@@ -252,8 +351,14 @@ def build(
 @click.option("--dry-run", "--dry_run", is_flag=True)
 def cache(sif_cache, dry_run):
     """Cache workflow containers using the detected cluster's Nextflow profile."""
-    destination = pathlib.Path(sif_cache).expanduser().resolve() if sif_cache else None
-    cache_images(repo_base(), destination, dry_run)
+    try:
+        images = ccbr_tools.pipeline.nextflow.cache_images(
+            repo_base("main.nf"), destination=sif_cache or None, dry_run=dry_run
+        )
+    except (OSError, RuntimeError) as error:
+        raise click.ClickException(f"Container caching failed: {error}") from error
+    for image in images:
+        click.echo(image)
 
 
 @click.command()

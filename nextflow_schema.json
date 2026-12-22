@@ -85,12 +85,11 @@
             "description": "Define where the pipeline should find input data and save output data.",
             "properties": {
                 "input": {
-                    "type": "string",
-                    "format": "file-path",
-                    "exists": true,
-                    "mimetype": "text/csv",
-                    "pattern": "^.+\\.csv$",
-                    "description": "Path to a CSV with the header columns sample, replicate, fastq_1, and fastq_2 and one row per library. Leave fastq_2 empty for single-end libraries. A nonempty replicate label is appended to the sample name in outputs.",
+                    "type": ["string", "array"],
+                    "items": { "type": "string", "minLength": 1 },
+                    "minItems": 1,
+                    "minLength": 1,
+                    "description": "Path to a CSV with columns sample, replicate, fastq_1, and fastq_2, or a FASTQ path, glob, or list of paths in a parameter file. Leave fastq_2 empty for single-end CSV entries. A nonempty replicate label is appended to the sample name in outputs.",
                     "fa_icon": "fas fa-file-csv"
                 },
                 "genome": {
@@ -306,9 +305,7 @@
                         }
                     },
                     "then": {
-                        "required": [
-                            "input"
-                        ]
+                        "required": ["input"]
                     }
                 }
             ]

@@ -65,6 +65,9 @@ workflow {
         }
 
         analysis_mode = !params.build && !params.buildSharedResourcesOnly
+        if (analysis_mode) {
+            CHECK_INPUT(params.input)
+        }
 
         // Download shared databases in either full build mode or resources-only mode.
         // download_shared_resources is the on/off switch. Utils.sharedResourcesDir
@@ -109,9 +112,6 @@ workflow {
         } else if (analysis_mode) {
             log.info "Genome preparation complete. Continuing with workflow."
             prepare_genome_conf = Channel.empty() // dont save genome copy if not in build mode
-
-            // Read samplesheet and emit channel of reads
-            CHECK_INPUT(params.input)
 
             // Initial QC, trimming, and FastQ Screen steps
             INITIAL_QC(CHECK_INPUT.out.reads)
@@ -283,6 +283,7 @@ workflow {
         arriba_database        = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.arriba_database        : Channel.empty()
         shared_resources_conf  = (params.buildSharedResourcesOnly || (params.downloadSharedResources && params.build)) ? DOWNLOAD_DATABASES.out.conf                  : Channel.empty()
 
+        samplesheet    = analysis_mode ? CHECK_INPUT.out.samplesheet : Channel.empty()
         fastqc_raw     = analysis_mode ? INITIAL_QC.out.fastqc_raw : Channel.empty()
         fastqvalidator = analysis_mode ? INITIAL_QC.out.fastqvalidator : Channel.empty()
         cutadapt_reads = analysis_mode ? INITIAL_QC.out.cutadapt_reads : Channel.empty()
@@ -405,6 +406,10 @@ output {
         }
 
     // analysis outputs
+    samplesheet {
+        path 'pipeline_info/'
+        mode 'copy'
+    }
     fastqc_raw { path { meta, file -> "fastqc/raw/" } }
     fastqvalidator { path { meta, file -> "fastqvalidator/${meta.id}/" } }
     cutadapt_reads { path { meta, reads -> "cutadapt/${meta.id}/" } }

@@ -22,6 +22,12 @@ nextflow_pipeline {
         then {
             assertAll(
                 { assert workflow.success },
+                {
+                    assert path("${outputDir}/pipeline_info/samplesheet.valid.csv").readLines() == [
+                        'sample,replicate,fastq_1,fastq_2',
+                        "WT,S1,${projectDir}/tests/test_data/WT_S1.R1.fastq.gz,".toString()
+                    ]
+                },
                 { assert path("${outputDir}/Reports/multiqc_matrix.tsv").exists() },
                 { assert path("${outputDir}/Reports/RNA_Report.html").exists() },
                 { assert path("${outputDir}/NIDAP/RNA_Report.html").exists() },
@@ -33,13 +39,13 @@ nextflow_pipeline {
         }
     }
 
-    test("paired-end analysis emits inner-distance QC and reports") {
+    test("paired-end FASTQ input emits a validated samplesheet, inner-distance QC and reports") {
         tag "paired_end"
         options "-stub"
 
         when {
             params {
-                input = "${projectDir}/assets/samplesheet_small.csv"
+                input = "${projectDir}/tests/test_data/WT_S1.R?.fastq.gz"
                 outputDir = "${outputDir}"
             }
         }
@@ -47,6 +53,12 @@ nextflow_pipeline {
         then {
             assertAll(
                 { assert workflow.success },
+                {
+                    assert path("${outputDir}/pipeline_info/samplesheet.valid.csv").readLines() == [
+                        'sample,replicate,fastq_1,fastq_2',
+                        "WT_S1,,${projectDir}/tests/test_data/WT_S1.R1.fastq.gz,${projectDir}/tests/test_data/WT_S1.R2.fastq.gz".toString()
+                    ]
+                },
                 { assert path("${outputDir}/RSeQC/WT_S1.inner_distance.txt").exists() },
                 { assert path("${outputDir}/Reports/multiqc_report.html").exists() },
                 { assert path("${outputDir}/Reports/multiqc_matrix.tsv").exists() },

@@ -33,6 +33,7 @@ renee_output/
     ├── log_files/
     ├── picard/
     ├── pipeline_info/
+    │   └── samplesheet.valid.csv  # Validated sample names and FASTQ paths
     ├── preseq/
     ├── QualiMap/
     ├── rawQC/
@@ -89,6 +90,12 @@ to resume without repeating completed tasks.
 All of the folders below are inside `results/`. In the examples, `sample1` stands
 for each sample name (or `sample_replicate` if you gave a replicate in your
 samplesheet).
+
+### `pipeline_info`
+
+`samplesheet.valid.csv` records the sample names, replicate labels, and full
+FASTQ paths used in the analysis. RENEE writes it whether you supplied a CSV
+or passed FASTQ files directly. The original samplesheet is unchanged.
 
 ### `bams`
 

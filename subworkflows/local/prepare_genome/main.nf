@@ -30,6 +30,14 @@ workflow PREPARE_GENOME {
 
         ch_genome_conf = Channel.empty()
 
+        if (params.genome?.toString()?.endsWith('.json')) {
+            error """
+            RENEE 3 no longer accepts RENEE 2 reference JSON files (--genome ${params.genome}).
+            Run `renee build` with your FASTA and GTF to create a Nextflow genome config,
+            then pass it with `renee run --genome path/to/NAME.config`.
+            """
+        }
+
         def genome_config = !params.genomeFasta && params.genome && params.genomes ? params.genomes[params.genome] : null
         if (!genome_config && !(params.genomeFasta && params.genesGtf)) {
             error """
