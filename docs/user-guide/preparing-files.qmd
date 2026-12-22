@@ -55,10 +55,12 @@ renee run --input 'reads/*.R?.fastq.gz' --genome hg38_36 \
 ```
 
 The quoted pattern matches files such as `WT_S1.R1.fastq.gz` and
-`WT_S1.R2.fastq.gz` (`.fq.gz` also works); the text before `.R1` becomes the
-sample name. Single-end data works too if every sample has only an R1 file. Use
-a samplesheet instead for arbitrary filenames or mixed single- and paired-end
-libraries.
+`WT_S1.R2.fastq.gz`; both get the sample name `WT_S1`. You can also pass files
+with names like `sample_R1.fastq.gz`, `sample_R1_001.fastq.gz`, and
+`sample.R1_001.fastq.gz` (`.fq.gz` also works). When present, the lane suffix
+stays in the sample name, as in `sample_001`. Single-end data works too if every
+sample has only an R1 file. Use a samplesheet for arbitrary filenames or mixed
+single- and paired-end libraries.
 
 Whether you pass a CSV or FASTQ files, RENEE records the samples and FASTQ paths
 in `results/pipeline_info/samplesheet.valid.csv`. Keep that file and your

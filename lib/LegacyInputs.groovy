@@ -50,7 +50,11 @@ class LegacyInputs {
 
     private static List<String> sampleAndMate(String filename) {
         // Match RENEE 2's read suffixes, retaining the three-character lane suffix.
-        def suffixes = [/(.+)\.R([12])\.f(?:ast)?q\.gz/, /(.+)_R([12])_(...)\.f(?:ast)?q\.gz/, /(.+)_([12])\.f(?:ast)?q\.gz/]
+        def suffixes = [
+            /(.+)[._]R([12])\.f(?:ast)?q\.gz/,
+            /(.+)[._]R([12])[._](...)\.f(?:ast)?q\.gz/,
+            /(.+)_([12])\.f(?:ast)?q\.gz/
+        ]
         for (def suffix in suffixes) {
             def match = filename =~ suffix
             if (match.matches()) {
@@ -58,6 +62,6 @@ class LegacyInputs {
                 return [sample, match.group(2)]
             }
         }
-        throw new IllegalArgumentException("Cannot determine the extension of FASTQ ${filename}. Use sample.R1.fastq.gz, sample_R1_001.fastq.gz, or sample_1.fq.gz (and R2 equivalents).")
+        throw new IllegalArgumentException("Cannot determine the extension of FASTQ ${filename}. Use sample.R1.fastq.gz, sample_R1.fastq.gz, sample_R1_001.fastq.gz, or sample_1.fq.gz (and R2 equivalents).")
     }
 }

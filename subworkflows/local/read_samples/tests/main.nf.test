@@ -48,6 +48,29 @@ nextflow_workflow {
         }
     }
 
+    test("legacy paired FASTQs accept dot and underscore read separators") {
+        when {
+            workflow {
+                """
+                def names = ['plain_R1.fastq.gz', 'plain_R2.fastq.gz',
+                             'laned.R1_001.fastq.gz', 'laned.R2_001.fastq.gz']
+                names.each { file(it).text = '' }
+                input[0] = names
+                """
+            }
+        }
+
+        then {
+            assert workflow.success
+            assert workflow.out.reads.collectEntries { meta, reads ->
+                [(meta.id): reads.collect { new File(it.toString()).name }]
+            } == [
+                plain: ['plain_R1.fastq.gz', 'plain_R2.fastq.gz'],
+                laned_001: ['laned.R1_001.fastq.gz', 'laned.R2_001.fastq.gz']
+            ]
+        }
+    }
+
     test("a samplesheet with a missing FASTQ fails validation") {
         when {
             workflow {
