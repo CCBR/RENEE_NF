@@ -246,6 +246,7 @@ def test_removed_singularity_cache_option(tmp_path, monkeypatch, command, args):
         (["a.R1.fastq.gz", "a.R1.fastq.gz"], "Duplicate FASTQ"),
         (["a.fastq.gz"], "Cannot determine the extension"),
         (["a.R1.fastq.gz", "a_1.fq.gz"], "Multiple R1 files for sample a"),
+        (["sampleXR1YfastqXgz"], "Cannot determine the extension"),
         (["missing*.fastq.gz"], "No FASTQ files match"),
     ],
 )

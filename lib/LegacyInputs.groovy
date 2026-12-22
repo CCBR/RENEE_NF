@@ -50,7 +50,7 @@ class LegacyInputs {
 
     private static List<String> sampleAndMate(String filename) {
         // Match RENEE 2's read suffixes, retaining the three-character lane suffix.
-        def suffixes = [/(.+).R([12]).f(?:ast)?q.gz/, /(.+).R([12]).(...).f(?:ast)?q.gz/, /(.+)_([12]).f(?:ast)?q.gz/]
+        def suffixes = [/(.+)\.R([12])\.f(?:ast)?q\.gz/, /(.+)_R([12])_(...)\.f(?:ast)?q\.gz/, /(.+)_([12])\.f(?:ast)?q\.gz/]
         for (def suffix in suffixes) {
             def match = filename =~ suffix
             if (match.matches()) {
