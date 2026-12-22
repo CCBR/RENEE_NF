@@ -70,9 +70,15 @@ def import_legacy_genome(source: pathlib.Path, output: pathlib.Path) -> pathlib.
                 values[new] = value
                 continue
             path = pathlib.Path(os.path.expandvars(value)).expanduser()
-            path = (path if path.is_absolute() else pathlib.Path.cwd() / path).resolve()
-            if not path.exists():
-                raise ValueError(f"{old} path does not exist: {path}")
+            if new == "rsem_ref":
+                path = path.parent.resolve() / path.name
+                group_file = pathlib.Path(f"{path}.grp")
+                if not group_file.is_file():
+                    raise ValueError(f"{old} must have a .grp index file: {group_file}")
+            else:
+                path = path.resolve()
+                if not path.exists():
+                    raise ValueError(f"{old} path does not exist: {path}")
             values[new] = str(path)
     except (OSError, ValueError, KeyError, TypeError) as error:
         raise click.BadParameter(

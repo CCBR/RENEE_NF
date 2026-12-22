@@ -395,9 +395,9 @@ def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     reference_dir = tmp_path / "refs with ' spaces"
     reference_dir.mkdir()
-    for name in ("genome.fa", "genes.gtf", "geneinfo.bed"):
+    for name in ("genome.fa", "genes.gtf", "geneinfo.bed", "rsem.v1.grp"):
         (reference_dir / name).touch()
-    (reference_dir / "rsem").mkdir()
+    rsem = reference_dir / "rsem.v1"
     source = tmp_path / "custom.json"
     original = json.dumps(
         {
@@ -406,7 +406,7 @@ def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
                     "GENOMEFILE": str(reference_dir / "genome.fa"),
                     "GTFFILE": str(reference_dir / "genes.gtf"),
                     "GENEINFO": str(reference_dir / "geneinfo.bed"),
-                    "RSEMREF": str(reference_dir / "rsem"),
+                    "RSEMREF": str(rsem.relative_to(tmp_path)),
                     "ORGANISM": "custom",
                 }
             }
@@ -438,6 +438,8 @@ def test_build_import_legacy_genome_json(tmp_path, monkeypatch):
         str(reference_dir / "genome.fa").replace("\\", "\\\\").replace("'", "\\'")
     )
     assert f"fasta: '{escaped_fasta}'" in config.read_text()
+    escaped_rsem = str(rsem).replace("\\", "\\\\").replace("'", "\\'")
+    assert f"rsem_ref: '{escaped_rsem}'" in config.read_text()
     assert source.read_text() == original
     assert not (output / "nextflow.config").exists()
     launch.assert_not_called()
@@ -455,21 +457,24 @@ def test_build_import_legacy_genome_json_rejects_missing_reference(tmp_path):
     assert "Missing legacy reference fields" in result.output
 
 
-def test_build_import_legacy_genome_json_rejects_missing_paths(tmp_path):
-    existing = tmp_path / "genes.gtf"
-    existing.touch()
+@pytest.mark.parametrize("missing", ["GENOMEFILE", "RSEMREF"])
+def test_build_import_legacy_genome_json_rejects_missing_paths(tmp_path, missing):
+    fasta = tmp_path / "genome.fa"
+    gtf = tmp_path / "genes.gtf"
     gene_info = tmp_path / "geneinfo.bed"
-    gene_info.touch()
     rsem = tmp_path / "rsem"
     rsem.mkdir()
+    rsem_group = tmp_path / "rsem.grp"
+    for path in (gtf, gene_info, rsem_group if missing == "GENOMEFILE" else fasta):
+        path.touch()
     source = tmp_path / "custom.json"
     source.write_text(
         json.dumps(
             {
                 "references": {
                     "rnaseq": {
-                        "GENOMEFILE": str(tmp_path / "missing.fa"),
-                        "GTFFILE": str(existing),
+                        "GENOMEFILE": str(fasta),
+                        "GTFFILE": str(gtf),
                         "GENEINFO": str(gene_info),
                         "RSEMREF": str(rsem),
                         "ORGANISM": "custom",
@@ -484,7 +489,12 @@ def test_build_import_legacy_genome_json_rejects_missing_paths(tmp_path):
         prog_name="renee",
     )
     assert result.exit_code != 0
-    assert "GENOMEFILE path does not exist" in result.output
+    expected = (
+        f"GENOMEFILE path does not exist: {fasta}"
+        if missing == "GENOMEFILE"
+        else f"RSEMREF must have a .grp index file: {rsem_group}"
+    )
+    assert expected in result.output
 
 
 def test_legacy_genome_config_shorthand(tmp_path, monkeypatch):

@@ -335,10 +335,11 @@ renee run --input samplesheet.csv --output analysis \
     --genome custom-reference/results/genome/custom.config --mode slurm
 ```
 
-The import checks that the paths in the JSON exist, but it doesn't rebuild the
-indexes or check whether they work with RENEE 3's tools. To build fresh indexes,
-use the standard `renee build` command with the original FASTA and GTF (see
-[Reference building](#reference-building-build)).
+The import checks that the paths in the JSON exist. For `RSEMREF`, give the
+index prefix without the `.grp` suffix; the importer checks for the corresponding
+`.grp` file. It doesn't rebuild the indexes or check whether they work with
+RENEE 3's tools. To build fresh indexes, use the standard `renee build` command
+with the original FASTA and GTF (see [Reference building](#reference-building-build)).
 
 Nextflow checks inputs when the workflow starts. On SLURM, pass `--wait` to see
 input errors in your terminal, or check the driver log after submitting.
