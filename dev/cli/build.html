@@ -587,6 +587,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="synopsis" class="level2">
 <h2 class="anchored" data-anchor-id="synopsis">Synopsis</h2>
 <pre class="text"><code>$ renee build [--help] \
+              [--import-legacy-json LEGACY_JSON] \
               [--shared-resources SHARED_RESOURCES] [--small-genome] \
               [-preview | -stub | --dry-run] [--mode {slurm,local}] [--wait] \
               [--partition PARTITION] [--time TIME] \
@@ -597,9 +598,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
               --ref-name REF_NAME \
               --ref-gtf REF_GTF \
               --gtf-ver GTF_VER \
-              --output OUTPUT</code></pre>
+              --output OUTPUT
+
+$ renee build --import-legacy-json LEGACY_JSON --output OUTPUT</code></pre>
 <p>The synopsis for each command shows its options and their usage. Optional options are shown in square brackets.</p>
-<p>You <strong>must</strong> provide the genome sequence of the reference assembly in FASTA format via the <code>--ref-fa</code> argument, a short name for the reference genome via <code>--ref-name</code>, a gene annotation for the same assembly via <code>--ref-gtf</code>, a name or version for the gene annotation via <code>--gtf-ver</code>, and an output directory to store the built reference files via <code>--output</code>.</p>
+<p>To build a new reference, provide the genome sequence in FASTA format with <code>--ref-fa</code>, a short reference name with <code>--ref-name</code>, a gene annotation for the same assembly with <code>--ref-gtf</code>, a name or version for the annotation with <code>--gtf-ver</code>, and an output directory with <code>--output</code>. To convert an existing RENEE 2 reference instead, use <code>--import-legacy-json</code> and <code>--output</code>.</p>
 <p>For <a href="https://www.gencodegenes.org/human/">human</a> and <a href="https://www.gencodegenes.org/mouse/">mouse</a> data, we highly recommend downloading the latest available <strong>PRI</strong> genome assembly and the matching gene annotation from <a href="https://www.gencodegenes.org/">GENCODE</a>. These reference files contain chromosome and scaffold sequences.</p>
 <p>The build pipeline creates a configuration file that tells <code>renee <b>run</b></code> where to find all of the reference files it needs. Its name depends on the values given to <code>--ref-name</code> and <code>--gtf-ver</code>: <code>{OUTPUT}/results/genome/{REF_NAME}_{GTF_VER}.config</code>. Once the build pipeline completes, pass this file to the <code>--genome</code> option of <code>renee <b>run</b></code>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -612,7 +615,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Matching reference flags keep their hyphens (for example, <code>--ref-fa</code>). The build now produces a <code>.config</code> file instead of a <code>.json</code> file, and it is written to the <code>results/genome/</code> folder inside <code>--output</code>.</p>
+<p>Matching reference flags keep their hyphens (for example, <code>--ref-fa</code>). The build now produces a <code>.config</code> file instead of a <code>.json</code> file, and it is written to the <code>results/genome/</code> folder inside <code>--output</code>. To reuse an existing RENEE 2 custom reference, convert its JSON with <code>--import-legacy-json</code> as described below.</p>
 </div>
 </div>
 <p>You can always use the <code>-h</code> option for information on a specific command.</p>
@@ -663,6 +666,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="build-options" class="level3">
 <h3 class="anchored" data-anchor-id="build-options">Build options</h3>
 <p>Each of the following arguments is optional. If you are running the pipeline outside of Biowulf or FRCE, the <code>--shared-resources</code> option only needs to be provided once. This downloads reference files that are shared across genomes.</p>
+<p><span id="import-legacy-json"></span> <code>--import-legacy-json LEGACY_JSON</code></p>
+<blockquote class="blockquote">
+<p><strong>Convert a RENEE 2 reference JSON without rebuilding its indexes.</strong></p>
+<p><em>type: file</em></p>
+<p>Reads the <code>references.rnaseq</code> section and writes a Nextflow genome config to <code>{OUTPUT}/results/genome/{JSON_NAME}.config</code>. The import fails if that config already exists. Paths in the JSON are resolved from the directory where you run the command. The referenced paths must exist. This converts the config only; it does not rebuild or check compatibility of reference indexes with RENEE 3 tools. If you need fresh indexes, use the standard <code>renee build --ref-fa ... --ref-gtf ...</code> options instead.</p>
+<p><strong><em>Example:</em></strong> <code>renee build --import-legacy-json custom.json --output custom-reference</code></p>
+</blockquote>
+<hr>
 <p><span id="shared-resources"></span> <code>--shared-resources SHARED_RESOURCES</code></p>
 <blockquote class="blockquote">
 <p><strong>Local path to shared resources.</strong></p>
