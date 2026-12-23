@@ -1,5 +1,6 @@
 ## RENEE_NF development version
 
+- Use the Snakemake RENEE container for Arriba fusion calling, BAM sorting and indexing, and PDF rendering; render a PDF for every sample. (#140, @kelly-sovacool)
 - Reject RENEE 2 JSON files passed to `--genome` before checking the samplesheet. (#139, @kelly-sovacool)
 
 ## RENEE 3.0.0-alpha.2
