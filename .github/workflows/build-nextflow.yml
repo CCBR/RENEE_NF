@@ -109,6 +109,24 @@ jobs:
           elif [[ -n "$changes" ]]; then
             echo "run-detector=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Prepare nf-test include rules
+        if: steps.nextflow-changes.outputs.run-detector == 'true'
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          {
+            # The detector uses Path.match(), which matches relative patterns by suffix.
+            sed "s@^  - \./@  - $PWD/@" .github/include.yml
+            # Changes below resources/ belong to the owning module, not a shared directory.
+            git diff --name-only --no-renames -z "$BASE_SHA" HEAD -- ':(glob)modules/**/resources/**' |
+              jq -Rrs --arg root "$PWD" '
+                def literal_path: gsub("(?<char>\\[|\\*|\\?)"; "[\(.char)]");
+                split("\u0000") | map(select(length > 0)) |
+                group_by(split("/resources/")[0])[] |
+                "\(.[0] | split("/resources/")[0] | @json): \(map(($root + "/" + .) | literal_path) | @json)"
+              '
+          } > "$RUNNER_TEMP/nf-test-include.yml"
       - name: List nf-test files
         id: list
         if: steps.nextflow-changes.outputs.run-detector == 'true'
@@ -116,7 +134,7 @@ jobs:
         with:
           head: ${{ github.sha }}
           base: ${{ github.event.pull_request.base.sha }}
-          include: .github/include.yml
+          include: ${{ runner.temp }}/nf-test-include.yml
           # Re-specify detector defaults and add CITATION.cff; resync when upgrading the action.
           ignored: >-
             .git/* .gitpod.yml .prettierignore .prettierrc.yml *.md *.png
