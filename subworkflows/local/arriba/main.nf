@@ -1,12 +1,11 @@
 include { FUSION_ARRIBA                             } from '../../../modules/local/fusion_arriba/main.nf'
-include { SAMTOOLS_SORT as SAMTOOLS_SORT_ARRIBA    } from '../../../modules/CCBR/samtools/sort/main.nf'
-include { ARRIBA_VISUALISATION                     } from '../../../modules/nf-core/arriba/visualisation/main.nf'
+include { ARRIBA_VISUALISATION as ARRIBA_VISUALISATION_RENEE } from '../../../modules/nf-core/arriba/visualisation/main.nf'
 
 // Arriba gene-fusion calling subworkflow.
 //
 // Mirrors the paired-end `arriba` Snakemake rule from RENEE:
 //   1. STAR alignment with Arriba chimeric-detection parameters
-//      (--twopassMode Basic, all --chim* flags — see modules.config STAR_ALIGN_ARRIBA block).
+//      (--twopassMode Basic and the chimeric alignment flags in FUSION_ARRIBA).
 //   2. Arriba fusion calling on the unsorted chimeric BAM.
 //   3. samtools sort + index of the chimeric BAM (required for visualisation).
 //   4. draw_fusions.R figure generation via ARRIBA_VISUALISATION.
@@ -52,21 +51,18 @@ workflow arriba {
             }
             .set { ch_fusion_arriba_inputs }
 
+        ch_gtf = ch_genes_gtf.first()
         FUSION_ARRIBA(
             ch_fusion_arriba_inputs.reads_in,
-            ch_fasta,
-            ch_genes_gtf,
-            ch_star_index,
+            ch_fasta.first(),
+            ch_gtf,
+            ch_star_index.first(),
             ch_fusion_arriba_inputs.blacklist_in
         )
 
-        // Sort and index the chimeric BAM (CCBR samtools/sort writes BAI in one step).
-        // Prefix is set to "${meta.id}.arriba" via modules.config SAMTOOLS_SORT_ARRIBA block.
-        SAMTOOLS_SORT_ARRIBA( FUSION_ARRIBA.out.bam )
-
         // Join sorted BAM + BAI with fusions TSV → [ meta, bam, bai, fusions ]
         // to satisfy the ARRIBA_VISUALISATION input tuple.
-        ch_vis_input = SAMTOOLS_SORT_ARRIBA.out.bam
+        ch_vis_input = FUSION_ARRIBA.out.sorted_bam
             .join( FUSION_ARRIBA.out.fusions )
 
         // Wrap optional reference paths as tuples for ARRIBA_VISUALISATION.
@@ -75,14 +71,16 @@ workflow arriba {
         ch_prot_vis = ch_protein_domains
             .map { pd -> [ [id: 'reference'], pd ] }
             .ifEmpty( [ [id: 'null'], [] ] )
+            .first()
 
         ch_cyto_vis = ch_cytobands
             .map { cb -> [ [id: 'reference'], cb ] }
             .ifEmpty( [ [id: 'null'], [] ] )
+            .first()
 
-        ARRIBA_VISUALISATION(
+        ARRIBA_VISUALISATION_RENEE(
             ch_vis_input,
-            ch_genes_gtf,
+            ch_gtf,
             ch_prot_vis,
             ch_cyto_vis
         )
@@ -90,7 +88,7 @@ workflow arriba {
     emit:
         fusions      = FUSION_ARRIBA.out.fusions        // [ meta, fusions.tsv ]
         fusions_fail = FUSION_ARRIBA.out.fusions_fail   // [ meta, fusions.discarded.tsv ]
-        bam          = SAMTOOLS_SORT_ARRIBA.out.bam    // [ meta, sorted.bam, bai ]
-        pdf          = ARRIBA_VISUALISATION.out.pdf    // [ meta, fusions.pdf ]
+        bam          = FUSION_ARRIBA.out.sorted_bam    // [ meta, sorted.bam, bai ]
+        pdf          = ARRIBA_VISUALISATION_RENEE.out.pdf // [ meta, fusions.pdf ]
         star_log     = FUSION_ARRIBA.out.log_final      // [ meta, Log.final.out ]
 }
