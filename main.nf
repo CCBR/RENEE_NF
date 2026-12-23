@@ -64,6 +64,27 @@ workflow {
             error "Parameters --small-rna and --star-2-pass-basic are mutually exclusive."
         }
 
+        // Check genome parameters before CHECK_INPUT starts. An error raised after
+        // channels start can abort the run so that CHECK_INPUT reports an empty
+        // samplesheet in place of the real error.
+        if (!params.buildSharedResourcesOnly) {
+            if (params.genome?.toString()?.endsWith('.json')) {
+                error """
+                RENEE 3 no longer accepts RENEE 2 reference JSON files (--genome ${params.genome}).
+                Run `renee build` with your FASTA and GTF to create a Nextflow genome config,
+                then pass it with `renee run --genome path/to/NAME.config`.
+                """
+            }
+            def has_genome_config = !params.genomeFasta && params.genome && params.genomes?.get(params.genome)
+            if (!has_genome_config && !(params.genomeFasta && params.genesGtf)) {
+                error """
+                Either specify a genome in `conf/genomes.conf`,
+                or specify both `--genome-fasta` and `--genes-gtf`
+                to build a custom STAR reference for bulk RNA-seq.
+                """
+            }
+        }
+
         analysis_mode = !params.build && !params.buildSharedResourcesOnly
         if (analysis_mode) {
             CHECK_INPUT(params.input)
