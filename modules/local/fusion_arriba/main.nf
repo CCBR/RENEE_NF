@@ -67,16 +67,24 @@ process FUSION_ARRIBA {
     """
     set -o pipefail
 
-    # Optimal readlength for sjdbOverhang = max(ReadLength) - 1 [Default: 100]
-    readlength=\$(
-        zcat ${reads[0]} | \\
-        awk -v maxlen=100 'NR%4==2 {if (length(\$1) > maxlen+0) maxlen=length(\$1)}; \\
-        END {print maxlen-1}'
-    )
+    # STAR refuses an explicit --sjdbOverhang that differs from the one an annotated
+    # index was built with, so only set it when the index has no splice junctions.
+    index_overhang=\$(awk '\$1=="sjdbOverhang" {print \$2}' ${index}/genomeParameters.txt)
+    if [ "\${index_overhang:-0}" -gt 0 ]; then
+        sjdb_overhang_arg=""
+    else
+        # Optimal readlength for sjdbOverhang = max(ReadLength) - 1 [Default: 100]
+        readlength=\$(
+            zcat ${reads[0]} | \\
+            awk -v maxlen=100 'NR%4==2 {if (length(\$1) > maxlen+0) maxlen=length(\$1)}; \\
+            END {print maxlen-1}'
+        )
+        sjdb_overhang_arg="--sjdbOverhang \${readlength}"
+    fi
 
     STAR --runThreadN ${task.cpus} \\
         --sjdbGTFfile ${gtf} \\
-        --sjdbOverhang \${readlength} \\
+        \${sjdb_overhang_arg} \\
         --genomeDir ${index} \\
         --genomeLoad NoSharedMemory \\
         --readFilesIn ${reads[0]} ${reads[1]} \\
