@@ -784,7 +784,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="cutadapt" class="level3">
 <h3 class="anchored" data-anchor-id="cutadapt"><code>cutadapt</code></h3>
-<p>Contains the adapter-trimmed FASTQ files for each sample, used for all of the downstream analysis, and the Cutadapt trimming report.</p>
+<p>Contains the adapter-trimmed FASTQ files for each sample, used for all of the downstream analysis, and the Cutadapt trimming report. Single-end runs name the trimmed FASTQ <code>&lt;sample&gt;.R1.trim.fastq.gz</code>, matching RENEE 2.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">cutadapt/</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> sample1/</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="ex">│</span>   ├── sample1_1.trim.fastq.gz  <span class="co"># Trimmed read 1</span></span>
