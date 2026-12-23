@@ -632,7 +632,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="where-to-start" class="level2">
 <h2 class="anchored" data-anchor-id="where-to-start">Where to start</h2>
 <ol type="1">
-<li><strong>Check the quality of your samples.</strong> Open the reports in <code>Reports/</code> in a web browser: <code>multiqc_report.html</code> and <code>RNA_Report.html</code>. Compare samples of the same library type and look for outliers in read quality, alignment, duplication, strandedness, and RNA integrity. A flagged value is a reason to investigate, not an automatic reason to discard a sample. See <a href="../theory.html#quality-control">Theory: Quality control</a>.</li>
+<li><strong>Check the quality of your samples.</strong> Open the reports in <code>Reports/</code> in a web browser: <code>multiqc_report.html</code> and, if the run includes paired-end reads, <code>RNA_Report.html</code>. Compare samples of the same library type and look for outliers in read quality, alignment, duplication, strandedness, and RNA integrity. A flagged value is a reason to investigate, not an automatic reason to discard a sample. See <a href="../theory.html#quality-control">Theory: Quality control</a>.</li>
 <li><strong>Use the expected counts for differential expression.</strong> <code>DEG_ALL/RSEM.genes.expected_count.all_samples.txt</code> is the gene-by-sample counts table to use in downstream differential expression analysis (for example with DESeq2, edgeR, or limma-voom, or with an RSEM-aware import such as <a href="https://bioconductor.org/packages/tximport/">tximport</a>). Note that <code>DEG_ALL/</code> contains expression <strong>estimates</strong>, not a list of differentially expressed genes. TPM and FPKM are normalized values for comparing expression levels; do not use them in place of counts for differential expression. See <a href="../theory.html#quantification">Theory: Quantification</a>.</li>
 </ol>
 <div class="callout callout-style-default callout-important callout-titled">
@@ -746,7 +746,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="reports" class="level3">
 <h3 class="anchored" data-anchor-id="reports"><code>Reports</code></h3>
-<p>Contains the MultiQC report, which visually summarizes the quality-control metrics and other statistics for each sample (<code>multiqc_report.html</code>). All of the data tables used to generate the MultiQC report are available in the <code>multiqc_data</code> folder. The <code>RNA_Report.html</code> file is an interactive report that aggregates sample quality-control metrics across all samples, to help you identify problematic samples prior to downstream analysis. It uses flowcell and lane information from the FASTQ files.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Reports/</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> multiqc_report.html       <span class="co"># MultiQC report: QC metrics for all samples</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> multiqc_data/             <span class="co"># Data tables used to make the MultiQC report</span></span>
@@ -755,6 +754,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> rseqc_median_tin.txt      <span class="co"># Median transcript integrity number (TIN) for each sample</span></span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="ex">├──</span> rseqc_inner_distances.txt <span class="co"># Inner distance between read pairs for each sample</span></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ex">└──</span> fastq_flowcell_lanes.txt  <span class="co"># Flowcell and lane information for each sample</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="multiqc-report" class="level4">
+<h4 class="anchored" data-anchor-id="multiqc-report">MultiQC report</h4>
+<p><code>multiqc_report.html</code> summarizes sample quality-control metrics and other statistics. The <code>multiqc_data</code> folder contains the data tables used to generate the report.</p>
+</section>
+<section id="rna-report" class="level4">
+<h4 class="anchored" data-anchor-id="rna-report">RNA report</h4>
+<p><code>RNA_Report.html</code> is an interactive report that aggregates sample quality-control metrics to help identify problematic samples. It uses flowcell and lane information from the FASTQ files and is generated only for runs with paired-end reads, because its inner-distance metrics are unavailable for single-end reads. Single-end runs still produce the MultiQC report and matrix.</p>
+</section>
 </section>
 <section id="rseqc" class="level3">
 <h3 class="anchored" data-anchor-id="rseqc"><code>RSeQC</code></h3>
@@ -787,7 +794,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="nidap" class="level3">
 <h3 class="anchored" data-anchor-id="nidap"><code>NIDAP</code></h3>
-<p>Only created with <a href="../cli/run.html#analysis-options"><code>--create-nidap-folder</code></a>. Contains copies of the files needed to continue the analysis on NIDAP: the RNA report, the MultiQC report, and the gene and isoform FPKM tables.</p>
+<p>Only created with <a href="../cli/run.html#analysis-options"><code>--create-nidap-folder</code></a>. Contains copies of the files needed to continue the analysis on NIDAP: the MultiQC report, the gene and isoform FPKM tables, and the RNA report when generated.</p>
 </section>
 <section id="reference-build-output" class="level3">
 <h3 class="anchored" data-anchor-id="reference-build-output">Reference build output</h3>

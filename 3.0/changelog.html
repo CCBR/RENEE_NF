@@ -500,7 +500,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#renee-3.0.0-alpha.2" id="toc-renee-3.0.0-alpha.2" class="nav-link active" data-scroll-target="#renee-3.0.0-alpha.2">RENEE 3.0.0-alpha.2</a></li>
+  <li><a href="#renee_nf-3.0.0-alpha.3" id="toc-renee_nf-3.0.0-alpha.3" class="nav-link active" data-scroll-target="#renee_nf-3.0.0-alpha.3">RENEE_NF 3.0.0-alpha.3</a></li>
+  <li><a href="#renee-3.0.0-alpha.2" id="toc-renee-3.0.0-alpha.2" class="nav-link" data-scroll-target="#renee-3.0.0-alpha.2">RENEE 3.0.0-alpha.2</a></li>
   <li><a href="#renee-3.0.0-alpha.1" id="toc-renee-3.0.0-alpha.1" class="nav-link" data-scroll-target="#renee-3.0.0-alpha.1">RENEE 3.0.0-alpha.1</a>
   <ul class="collapse">
   <li><a href="#api-breaking-changes" id="toc-api-breaking-changes" class="nav-link" data-scroll-target="#api-breaking-changes">API-breaking changes</a></li>
@@ -534,6 +535,16 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<section id="renee_nf-3.0.0-alpha.3" class="level2">
+<h2 class="anchored" data-anchor-id="renee_nf-3.0.0-alpha.3">RENEE_NF 3.0.0-alpha.3</h2>
+<ul>
+<li>Fix RNA report rendering when RENEE is installed in a read-only directory. (#144, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Skip the RNA report for single-end-only runs while still producing MultiQC and quantification outputs. (#142, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Use the Snakemake RENEE container for Arriba fusion calling, BAM sorting and indexing, and PDF rendering; render a PDF for every sample. (#140, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Fix Arriba failing on STAR indexes built with a GTF, such as custom genomes from <code>renee build</code>. STAR rejected the <code>--sjdbOverhang</code> computed from read length when it differed from the index’s value. Arriba now uses the index’s value in that case. Built-in genomes are unaffected. (#140, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Reject RENEE 2 JSON files passed to <code>--genome</code> before checking the samplesheet. (#139, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+</ul>
+</section>
 <section id="renee-3.0.0-alpha.2" class="level2">
 <h2 class="anchored" data-anchor-id="renee-3.0.0-alpha.2">RENEE 3.0.0-alpha.2</h2>
 <ul>
