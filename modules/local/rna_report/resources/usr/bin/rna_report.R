@@ -59,6 +59,7 @@ rmarkdown::render(
   args$rmarkdown,
   output_file = args$output_filename,
   output_dir = getwd(),
+  intermediates_dir = getwd(),
   params = list(
     raw = args$raw_counts,
     tin = args$tin_counts,

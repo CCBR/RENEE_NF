@@ -41,6 +41,58 @@ nextflow_process {
         }
     }
 
+    test("renders an RNA report from a read-only R Markdown input") {
+
+        config "./nextflow.config"
+
+        def readonlyRmdDir = java.nio.file.Files.createTempDirectory("rna-report-readonly-")
+        def readonlyRmd = readonlyRmdDir.resolve("smoke_report.Rmd")
+        def sourceRmd = java.nio.file.Paths.get(
+            System.getProperty("user.dir"),
+            "modules/local/rna_report/tests/fixtures/smoke_report.Rmd"
+        )
+        java.nio.file.Files.copy(sourceRmd, readonlyRmd)
+        java.nio.file.Files.setPosixFilePermissions(
+            readonlyRmdDir,
+            java.nio.file.attribute.PosixFilePermissions.fromString("r-xr-xr-x")
+        )
+        java.nio.file.Files.setPosixFilePermissions(
+            readonlyRmd,
+            java.nio.file.attribute.PosixFilePermissions.fromString("r--r--r--")
+        )
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [ id: 'read_only_rna_report' ],
+                    file("${moduleDir}/tests/fixtures/counts.tsv", checkIfExists: true),
+                    file("${moduleDir}/tests/fixtures/tins.tsv", checkIfExists: true),
+                    file("${moduleDir}/tests/fixtures/qc.tsv", checkIfExists: true),
+                    file("${readonlyRmd}", checkIfExists: true)
+                ])
+                """
+            }
+        }
+
+        then {
+            try {
+                assertAll(
+                    { assert process.success },
+                    { assert path(process.out.html[0][1]).text.contains("RNA report module smoke test") },
+                    { assert path(process.out.html[0][1]).text.contains("Annotation enabled: FALSE") }
+                )
+            } finally {
+                java.nio.file.Files.setPosixFilePermissions(
+                    readonlyRmdDir,
+                    java.nio.file.attribute.PosixFilePermissions.fromString("rwx------")
+                )
+                java.nio.file.Files.delete(readonlyRmd)
+                java.nio.file.Files.delete(readonlyRmdDir)
+            }
+        }
+    }
+
     test("supports task.ext arguments and output prefix") {
 
         config "./nextflow.config"
