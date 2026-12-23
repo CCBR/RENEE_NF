@@ -229,6 +229,17 @@ MultiQC report.
 
 ### `Reports`
 
+```bash
+Reports/
+├── multiqc_report.html       # MultiQC report: QC metrics for all samples
+├── multiqc_data/             # Data tables used to make the MultiQC report
+├── RNA_Report.html           # Interactive QC report across all samples
+├── multiqc_matrix.tsv        # Table of the main QC metrics for all samples
+├── rseqc_median_tin.txt      # Median transcript integrity number (TIN) for each sample
+├── rseqc_inner_distances.txt # Inner distance between read pairs for each sample
+└── fastq_flowcell_lanes.txt  # Flowcell and lane information for each sample
+```
+
 #### MultiQC report
 
 `multiqc_report.html` summarizes sample quality-control metrics and other
@@ -242,19 +253,6 @@ metrics to help identify problematic samples. It uses flowcell and lane
 information from the FASTQ files and is generated only for runs with paired-end
 reads, because its inner-distance metrics are unavailable for single-end reads.
 Single-end runs still produce the MultiQC report and matrix.
-
-The `Reports/` directory also contains these supporting tables:
-
-```bash
-Reports/
-├── multiqc_report.html       # MultiQC report: QC metrics for all samples
-├── multiqc_data/             # Data tables used to make the MultiQC report
-├── RNA_Report.html           # Interactive QC report across all samples
-├── multiqc_matrix.tsv        # Table of the main QC metrics for all samples
-├── rseqc_median_tin.txt      # Median transcript integrity number (TIN) for each sample
-├── rseqc_inner_distances.txt # Inner distance between read pairs for each sample
-└── fastq_flowcell_lanes.txt  # Flowcell and lane information for each sample
-```
 
 ### `RSeQC`
 
