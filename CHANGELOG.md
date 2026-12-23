@@ -1,4 +1,4 @@
-## RENEE_NF development version
+## RENEE development version
 
 ## RENEE 3.0.0-alpha.3
 
