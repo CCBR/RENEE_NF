@@ -538,6 +538,8 @@ ul.task-list li input[type="checkbox"] {
 <section id="renee_nf-development-version" class="level2">
 <h2 class="anchored" data-anchor-id="renee_nf-development-version">RENEE_NF development version</h2>
 <ul>
+<li>Use the Snakemake RENEE container for Arriba fusion calling, BAM sorting and indexing, and PDF rendering; render a PDF for every sample. (#140, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
+<li>Fix Arriba failing on STAR indexes built with a GTF, such as custom genomes from <code>renee build</code>. STAR rejected the <code>--sjdbOverhang</code> computed from read length when it differed from the index’s value. Arriba now uses the index’s value in that case. Built-in genomes are unaffected. (#140, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 <li>Reject RENEE 2 JSON files passed to <code>--genome</code> before checking the samplesheet. (#139, <span class="citation" data-cites="kelly-sovacool">@kelly-sovacool</span>)</li>
 </ul>
 </section>
