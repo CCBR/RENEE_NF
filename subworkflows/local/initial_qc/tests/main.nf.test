@@ -64,6 +64,7 @@ nextflow_workflow {
             then {
                 assert workflow.success
                 if (mode == 'portable') {
+                    assert path(workflow.out.trimmed_reads[0][1]).fileName.toString() == 'WT_S1.R1.trim.fastq.gz'
                     assert path(workflow.out.kraken2_db_dir[0]).fileName.toString() == '20180907_standard_kraken2'
                 }
                 def resolvedPrefixes = [fqscreen_1_txt: 'fastq_screen_p1.conf', fqscreen_2_txt: 'fastq_screen_p2.conf'].collectMany { channel, configName ->

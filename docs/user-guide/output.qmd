@@ -283,7 +283,8 @@ STAR_files/
 ### `cutadapt`
 
 Contains the adapter-trimmed FASTQ files for each sample, used for all of the
-downstream analysis, and the Cutadapt trimming report.
+downstream analysis, and the Cutadapt trimming report. Single-end runs name the
+trimmed FASTQ `<sample>.R1.trim.fastq.gz`, matching RENEE 2.
 
 ```bash
 cutadapt/

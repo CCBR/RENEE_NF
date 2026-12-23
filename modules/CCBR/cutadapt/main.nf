@@ -18,7 +18,8 @@ process CUTADAPT {
     script:
     def prefix = task.ext.prefix ?: "${meta.id}"
     def isSingle = meta.single_end
-    def trimmed  = isSingle ? "-o ${prefix}.trim.fastq.gz" : "-o ${prefix}_1.trim.fastq.gz -p ${prefix}_2.trim.fastq.gz"
+    // Keep sample IDs ending in _1 or _2 distinct from paired-end mate suffixes.
+    def trimmed  = isSingle ? "-o ${prefix}.R1.trim.fastq.gz" : "-o ${prefix}_1.trim.fastq.gz -p ${prefix}_2.trim.fastq.gz"
 
     // Snakemake parameters:
     //"FASTAWITHADAPTERSETD": "resources/TruSeq_and_nextera_adapters.consolidated.fa", I think okay to be different
@@ -61,7 +62,7 @@ process CUTADAPT {
     stub:
     def prefix  = task.ext.prefix ?: "${meta.id}"
     def isSingle = meta.single_end
-    def trimmed = isSingle ? "${prefix}.trim.fastq.gz" : "${prefix}_1.trim.fastq.gz ${prefix}_2.trim.fastq.gz"
+    def trimmed = isSingle ? "${prefix}.R1.trim.fastq.gz" : "${prefix}_1.trim.fastq.gz ${prefix}_2.trim.fastq.gz"
     """
     touch ${prefix}.cutadapt.log
     touch ${trimmed}
