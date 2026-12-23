@@ -858,6 +858,28 @@
     ]
   },
   {
+    "objectID": "changelog.html",
+    "href": "changelog.html",
+    "title": "Changelog",
+    "section": "",
+    "text": "Reject RENEE 2 JSON files passed to --genome before checking the samplesheet. (#139, @kelly-sovacool)",
+    "crumbs": [
+      "About",
+      "Changelog"
+    ]
+  },
+  {
+    "objectID": "changelog.html#renee_nf-development-version",
+    "href": "changelog.html#renee_nf-development-version",
+    "title": "Changelog",
+    "section": "",
+    "text": "Reject RENEE 2 JSON files passed to --genome before checking the samplesheet. (#139, @kelly-sovacool)",
+    "crumbs": [
+      "About",
+      "Changelog"
+    ]
+  },
+  {
     "objectID": "changelog.html#renee-3.0.0-alpha.2",
     "href": "changelog.html#renee-3.0.0-alpha.2",
     "title": "Changelog",
