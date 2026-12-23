@@ -243,8 +243,29 @@ jobs:
         env:
           NF_TEST_FILE: ${{ matrix.nf_test_files }}
           NF_TEST_PROFILE: ${{ matrix.profile }}
+        shell: bash
         run: |
-          nf-test test --verbose "./$NF_TEST_FILE" --profile "+$NF_TEST_PROFILE" --junitxml=test.xml --tap=test.tap
+          if [[ "$NF_TEST_FILE" != "tests/main.nf.test" || "$NF_TEST_PROFILE" != "docker" ]]; then
+            nf-test test --verbose "./$NF_TEST_FILE" --profile "+$NF_TEST_PROFILE" --junitxml=test.xml --tap=test.tap
+            exit
+          fi
+
+          nf-test test --dry-run "./$NF_TEST_FILE" --profile "+$NF_TEST_PROFILE"
+          status=0
+          pids=()
+          for shard in 1 2 3; do
+            nf-test test --verbose "./$NF_TEST_FILE" --profile "+$NF_TEST_PROFILE" \
+              --shard "$shard/3" --ci --junitxml="test-$shard.xml" --tap="test-$shard.tap" \
+              > "$RUNNER_TEMP/nf-test-$shard.log" 2>&1 &
+            pids+=("$!")
+          done
+          for pid in "${pids[@]}"; do
+            wait "$pid" || status=1
+          done
+          for shard in 1 2 3; do
+            cat "$RUNNER_TEMP/nf-test-$shard.log"
+          done
+          exit "$status"
 
       - name: Upload nf-test logs and traces
         uses: actions/upload-artifact@v7
@@ -258,7 +279,7 @@ jobs:
       - uses: pcolby/tap-summary@v1
         with:
           path: >-
-            test.tap
+            test*.tap
       - name: Output log on failure
         if: failure()
         run: |
@@ -273,7 +294,7 @@ jobs:
         uses: mikepenz/action-junit-report@v6
         if: always() # always run even if the previous step fails
         with:
-          report_paths: test.xml
+          report_paths: test*.xml
 
   build-status: # https://github.com/orgs/community/discussions/4324#discussioncomment-3477871
     runs-on: ubuntu-latest
