@@ -215,35 +215,29 @@ jobs:
       - name: Clean up Disk space
         uses: jlumbroso/free-disk-space@v2.0.0
 
-      - name: Set Docker image cache key
-        id: docker-cache-key
+      - name: Pre-pull Docker images
         if: matrix.nf_test_files == 'tests/main.nf.test' && matrix.profile == 'docker'
-        env:
-          IMAGE_INPUTS: ${{ hashFiles('**/*.config', '**/*.nf', 'lib/**/*.groovy', 'tests/main.nf.test') }}
-        run: |
-          # Refresh monthly because some image tags can move.
-          echo "key=nf-test-docker-v1-${RUNNER_OS}-${RUNNER_ARCH}-$(date -u +%Y-%m)-${IMAGE_INPUTS}" >> "$GITHUB_OUTPUT"
-
-      - name: Restore Docker image cache
-        id: docker-cache
-        if: steps.docker-cache-key.outputs.key != ''
         continue-on-error: true
-        uses: actions/cache/restore@v5
-        with:
-          path: ${{ runner.temp }}/nf-test-images.tar.zst
-          key: ${{ steps.docker-cache-key.outputs.key }}
-
-      - name: Load cached Docker images
-        if: steps.docker-cache.outputs.cache-hit == 'true'
-        continue-on-error: true
-        env:
-          IMAGE_ARCHIVE: ${{ runner.temp }}/nf-test-images.tar.zst
+        shell: bash
         run: |
-          trap 'rm -f -- "$IMAGE_ARCHIVE"' EXIT
-          if ! time docker load --input "$IMAGE_ARCHIVE"; then
-            echo "::warning::Could not load cached Docker images; nf-test will pull missing images."
-            exit 1
-          fi
+          # Pull every Docker image referenced by the pipeline in parallel so nf-test
+          # does not wait for pulls one at a time along the DAG. Singularity URLs are skipped.
+          git ls-files -z -- 'modules/**/main.nf' 'subworkflows/**/*.nf' 'workflows/**/*.nf' \
+              main.nf 'conf/*.config' nextflow.config |
+            xargs -0 grep -hoE "['\"][a-z0-9][a-z0-9.-]*(/[a-z0-9._-]+)+:[A-Za-z0-9._-]+['\"]" |
+            tr -d "'\"" | grep -vE '^https?:' | sort -u > "$RUNNER_TEMP/images.txt"
+          echo "Pulling $(wc -l < "$RUNNER_TEMP/images.txt") images"
+          pull() {
+            local start=$SECONDS
+            if docker pull --quiet --platform linux/amd64 "$1" > /dev/null; then
+              echo "$((SECONDS - start))s $1"
+            else
+              echo "::warning::Could not pre-pull $1; nf-test will pull it."
+            fi
+          }
+          export -f pull
+          # shellcheck disable=SC2016 # $1 expands in the child shell.
+          time xargs -P 8 -I {} bash -c 'pull "$1"' _ {} < "$RUNNER_TEMP/images.txt"
 
       - name: Run nf-test
         env:
@@ -251,48 +245,6 @@ jobs:
           NF_TEST_PROFILE: ${{ matrix.profile }}
         run: |
           nf-test test --verbose "./$NF_TEST_FILE" --profile "+$NF_TEST_PROFILE" --junitxml=test.xml --tap=test.tap
-
-      - name: Archive Docker images used by nf-test
-        id: docker-archive
-        if: steps.docker-cache-key.outputs.key != '' && steps.docker-cache.outputs.cache-hit != 'true'
-        continue-on-error: true
-        shell: bash
-        env:
-          IMAGE_ARCHIVE: ${{ runner.temp }}/nf-test-images.tar.zst
-        run: |
-          shopt -s nullglob
-          traces=(.nf-test/tests/*/meta/trace.csv)
-          if (( ${#traces[@]} == 0 )); then
-            echo "::warning::No nf-test traces found; skipping Docker image cache."
-            exit 0
-          fi
-          # tests/nextflow.config puts the container in the last trace column.
-          images=$(awk -F '\t' 'FNR > 1 && $NF != "" && $NF != "-" { print $NF }' "${traces[@]}" | sort -u)
-          if [[ -z "$images" ]]; then
-            echo "::warning::No Docker images recorded in nf-test traces; skipping Docker image cache."
-            exit 0
-          fi
-          mapfile -t image_refs <<< "$images"
-
-          partial="${IMAGE_ARCHIVE}.partial"
-          trap 'rm -f -- "$partial"' EXIT
-          time docker save -- "${image_refs[@]}" | zstd -1 -T2 -o "$partial"
-          size=$(stat -c '%s' "$partial")
-          echo "Docker image archive: $size bytes"
-          if (( size > 5 * 1024 * 1024 * 1024 )); then
-            echo "::warning::Docker image archive exceeds 5 GiB; skipping upload to protect the repository cache quota."
-            exit 0
-          fi
-          mv -- "$partial" "$IMAGE_ARCHIVE"
-          echo 'ready=true' >> "$GITHUB_OUTPUT"
-
-      - name: Save Docker image cache
-        if: steps.docker-archive.outputs.ready == 'true'
-        continue-on-error: true
-        uses: actions/cache/save@v5
-        with:
-          path: ${{ runner.temp }}/nf-test-images.tar.zst
-          key: ${{ steps.docker-cache-key.outputs.key }}
 
       - name: Upload nf-test logs and traces
         uses: actions/upload-artifact@v7
