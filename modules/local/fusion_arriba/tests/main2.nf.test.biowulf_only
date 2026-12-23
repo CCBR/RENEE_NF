@@ -45,6 +45,8 @@ nextflow_process {
                 { assert path(process.out.fusions[0][1]).exists() },
                 { assert path(process.out.fusions_fail[0][1]).exists() },
                 { assert path(process.out.bam[0][1]).exists() },
+                { assert path(process.out.sorted_bam[0][1]).exists() },
+                { assert path(process.out.sorted_bam[0][2]).exists() },
                 { assert path(process.out.log_final[0][1]).exists() }
             )
         }

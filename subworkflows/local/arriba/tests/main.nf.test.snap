@@ -9,6 +9,13 @@
                             "single_end": false
                         },
                         "test.p2.arriba.fusions.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.fusions.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "1": [
@@ -18,6 +25,13 @@
                             "single_end": false
                         },
                         "test.p2.arriba.fusions.discarded.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.fusions.discarded.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "2": [
@@ -28,6 +42,14 @@
                         },
                         "test.p2.arriba.Aligned.out.sorted.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
                         "test.p2.arriba.Aligned.out.sorted.bam.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.Aligned.out.sorted.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test2.p2.arriba.Aligned.out.sorted.bam.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "3": [
@@ -37,6 +59,13 @@
                             "single_end": false
                         },
                         "test.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "4": [
@@ -46,6 +75,13 @@
                             "single_end": false
                         },
                         "test.p2.arriba.Log.final.out:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.Log.final.out:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "bam": [
@@ -56,6 +92,14 @@
                         },
                         "test.p2.arriba.Aligned.out.sorted.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
                         "test.p2.arriba.Aligned.out.sorted.bam.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.Aligned.out.sorted.bam:md5,d41d8cd98f00b204e9800998ecf8427e",
+                        "test2.p2.arriba.Aligned.out.sorted.bam.bai:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "fusions": [
@@ -65,6 +109,13 @@
                             "single_end": false
                         },
                         "test.p2.arriba.fusions.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.fusions.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "fusions_fail": [
@@ -74,6 +125,13 @@
                             "single_end": false
                         },
                         "test.p2.arriba.fusions.discarded.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.fusions.discarded.tsv:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "pdf": [
@@ -83,6 +141,13 @@
                             "single_end": false
                         },
                         "test.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.pdf:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ],
                 "star_log": [
@@ -92,14 +157,21 @@
                             "single_end": false
                         },
                         "test.p2.arriba.Log.final.out:md5,d41d8cd98f00b204e9800998ecf8427e"
+                    ],
+                    [
+                        {
+                            "id": "test2",
+                            "single_end": false
+                        },
+                        "test2.p2.arriba.Log.final.out:md5,d41d8cd98f00b204e9800998ecf8427e"
                     ]
                 ]
             }
         ],
-        "timestamp": "2026-07-16T16:49:33.094248554",
+        "timestamp": "2026-12-23T09:57:37.39741",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "25.10.0"
+            "nextflow": "25.10.4"
         }
     }
 }

@@ -127,6 +127,8 @@ counts matrices, for gene counts and isoform counts.
 [_Arriba_](https://arriba.readthedocs.io/en/latest/) is used to predict gene-fusion
 events for paired-end data. The pre-built human and mouse reference genomes use
 Arriba blacklists to reduce the false-positive rate.
+Fusion calling, BAM sorting and indexing, and PDF rendering use the same
+`nciccbr/ccbr_arriba_2.0.0:v0.0.1` container as the Snakemake version of RENEE.
 
 To learn more about RNA-seq experimental design, quality control, and the tools RENEE uses, see [Theory](docs/theory.qmd).
 
