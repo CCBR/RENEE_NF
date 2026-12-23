@@ -1,4 +1,6 @@
-## RENEE_NF development version
+## RENEE development version
+
+## RENEE 3.0.0-alpha.3
 
 - Fix RNA report rendering when RENEE is installed in a read-only directory. (#144, @kelly-sovacool)
 - Skip the RNA report for single-end-only runs while still producing MultiQC and quantification outputs. (#142, @kelly-sovacool)
