@@ -109,11 +109,6 @@ nf-test test tests/main.nf.test --profile +docker
 
 CI uploads the Nextflow log and task trace from each nf-test invocation.
 
-Before the top-level Docker suite runs, CI pulls every Docker image referenced
-by the pipeline in parallel. Otherwise, Nextflow pulls each image when the first
-task needs it, and those pulls happen one after another along the workflow.
-The pre-pull step logs each image's pull time.
-
 The Biowulf pipeline test is skipped by default. It runs without `-stub` on two
 paired-end samples from the shared RENEE test data, using the `hg38_48` preset
 and shared FastQ Screen and Kraken2 databases. From a Biowulf compute node
