@@ -6,7 +6,7 @@ nextflow_pipeline {
 
     tag "workflow"
 
-    test("single-end-only run emits MultiQC matrix and RNA report") {
+    test("single-end-only run emits MultiQC and NIDAP tables without an RNA report") {
         tag "single_end"
         config "./nextflow.config"
         options "-stub"
@@ -29,9 +29,10 @@ nextflow_pipeline {
                     ]
                 },
                 { assert path("${outputDir}/Reports/multiqc_matrix.tsv").exists() },
-                { assert path("${outputDir}/Reports/RNA_Report.html").exists() },
-                { assert path("${outputDir}/NIDAP/RNA_Report.html").exists() },
-                { assert !java.nio.file.Files.isSymbolicLink(path("${outputDir}/NIDAP/RNA_Report.html")) },
+                { assert path("${outputDir}/Reports/multiqc_report.html").exists() },
+                { assert !path("${outputDir}/Reports/RNA_Report.html").exists() },
+                { assert !path("${outputDir}/NIDAP/RNA_Report.html").exists() },
+                { assert workflow.trace.succeeded().every { !it.name.startsWith("RNA_REPORT ") } },
                 { assert path("${outputDir}/NIDAP/multiqc_report.html").exists() },
                 { assert path("${outputDir}/NIDAP/RSEM.genes.FPKM.all_samples.txt").exists() },
                 { assert path("${outputDir}/NIDAP/RSEM.isoforms.FPKM.all_samples.txt").exists() }
@@ -47,6 +48,7 @@ nextflow_pipeline {
             params {
                 input = "${projectDir}/tests/test_data/WT_S1.R?.fastq.gz"
                 outputDir = "${outputDir}"
+                createNidapFolder = true
             }
         }
 
@@ -62,7 +64,9 @@ nextflow_pipeline {
                 { assert path("${outputDir}/RSeQC/WT_S1.inner_distance.txt").exists() },
                 { assert path("${outputDir}/Reports/multiqc_report.html").exists() },
                 { assert path("${outputDir}/Reports/multiqc_matrix.tsv").exists() },
-                { assert path("${outputDir}/Reports/RNA_Report.html").exists() }
+                { assert path("${outputDir}/Reports/RNA_Report.html").exists() },
+                { assert path("${outputDir}/NIDAP/RNA_Report.html").exists() },
+                { assert !java.nio.file.Files.isSymbolicLink(path("${outputDir}/NIDAP/RNA_Report.html")) }
             )
         }
     }
@@ -86,7 +90,7 @@ nextflow_pipeline {
                 "STAR_ALIGN_WF:STAR_ALIGN_BASIC (WT_S1)"
             ]
             assert !path("${outputDir}/STAR_files/pass1").exists()
-            assert path("${outputDir}/Reports/RNA_Report.html").exists()
+            assert !path("${outputDir}/Reports/RNA_Report.html").exists()
         }
     }
 

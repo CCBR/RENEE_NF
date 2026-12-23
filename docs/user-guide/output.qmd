@@ -59,8 +59,9 @@ files (the reports and the counts tables) have the same names as before.
 ## Where to start
 
 1. **Check the quality of your samples.** Open the reports in `Reports/` in a web
-   browser: `multiqc_report.html` and `RNA_Report.html`. Compare samples of the
-   same library type and look for outliers in read quality, alignment,
+   browser: `multiqc_report.html` and, if the run includes paired-end reads,
+   `RNA_Report.html`. Compare samples of the same library type and look for
+   outliers in read quality, alignment,
    duplication, strandedness, and RNA integrity. A flagged value is a reason to
    investigate, not an automatic reason to discard a sample. See
    [Theory: Quality control](../theory.qmd#quality-control).
@@ -234,7 +235,9 @@ data tables used to generate the MultiQC report are available in the
 `multiqc_data` folder. The `RNA_Report.html` file is an interactive report that
 aggregates sample quality-control metrics across all samples, to help you
 identify problematic samples prior to downstream analysis. It uses flowcell and
-lane information from the FASTQ files.
+lane information from the FASTQ files. Runs with only single-end reads still
+produce the MultiQC report and matrix, but skip `RNA_Report.html`, which uses
+inner-distance metrics from paired reads.
 
 ```bash
 Reports/
@@ -291,8 +294,8 @@ cutadapt/
 
 Only created with
 [`--create-nidap-folder`](../cli/run.qmd#analysis-options). Contains
-copies of the files needed to continue the analysis on NIDAP: the RNA report,
-the MultiQC report, and the gene and isoform FPKM tables.
+copies of the files needed to continue the analysis on NIDAP: the MultiQC
+report, the gene and isoform FPKM tables, and the RNA report when generated.
 
 ### Reference build output
 
