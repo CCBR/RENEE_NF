@@ -109,6 +109,15 @@ nf-test test tests/main.nf.test --profile +docker
 
 CI uploads the Nextflow log and task trace from each nf-test invocation.
 
+The top-level Docker suite also caches the images listed in its task traces.
+The cache key changes with Nextflow sources and configuration and refreshes
+monthly for moving image tags. On a miss, nf-test pulls images normally and CI
+saves the archive after the suite passes, provided it is at most 5 GiB.
+PR-created caches are scoped to that PR. Dispatch the build workflow on `main`
+to seed a cache that PRs with the same key can restore. To measure the benefit,
+compare the cache download, image load, and nf-test step times on a hit against
+the nf-test step time on a miss. The archive step logs the compressed size.
+
 The Biowulf pipeline test is skipped by default. It runs without `-stub` on two
 paired-end samples from the shared RENEE test data, using the `hg38_48` preset
 and shared FastQ Screen and Kraken2 databases. From a Biowulf compute node
