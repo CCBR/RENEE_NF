@@ -8,7 +8,6 @@ nextflow_workflow {
     tag "subworkflows/arriba"
     tag "star/align"
     tag "arriba/arriba"
-    tag "samtools/sort"
     tag "arriba/visualisation"
 
         test("arriba full") {

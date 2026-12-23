@@ -17,7 +17,6 @@ keywords:
 components:
   - star/align
   - arriba/arriba
-  - samtools/sort
   - arriba/visualisation
 input:
   - ch_reads:

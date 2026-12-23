@@ -8,7 +8,6 @@ nextflow_workflow {
     tag "subworkflows/arriba"
     tag "star/align"
     tag "arriba/arriba"
-    tag "samtools/sort"
     tag "arriba/visualisation"
 
     test("arriba - homo_sapiens - paired_end - stub") {
@@ -20,13 +19,14 @@ nextflow_workflow {
             workflow {
                 """
                 // Paired-end trimmed reads
-                input[0] = Channel.of([
-                    [ id:'test', single_end:false ],
-                    [
-                        file("${projectDir}/tests/test_data/arriba/read.R1.fastq.gz", checkIfExists: true),
-                        file("${projectDir}/tests/test_data/arriba/read.R2.fastq.gz", checkIfExists: true)
-                    ]
-                ])
+                def reads = [
+                    file("${projectDir}/tests/test_data/arriba/read.R1.fastq.gz", checkIfExists: true),
+                    file("${projectDir}/tests/test_data/arriba/read.R2.fastq.gz", checkIfExists: true)
+                ]
+                input[0] = Channel.of(
+                    [[ id:'test', single_end:false ], reads],
+                    [[ id:'test2', single_end:false ], reads]
+                )
                 // STAR genome index — tuple [meta, dir]
                 input[1] = Channel.of([
                     [ id:'genome' ],
@@ -55,6 +55,7 @@ nextflow_workflow {
         then {
             assertAll(
                 { assert workflow.success },
+                { assert workflow.out.pdf.collect { meta, pdf -> meta.id }.sort() == ['test', 'test2'] },
                 { assert snapshot(workflow.out).match() }
             )
         }
