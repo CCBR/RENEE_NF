@@ -228,7 +228,7 @@ workflow {
 
             // Inner distance is paired-end only, so this channel is empty when
             // every sample is single-end; emit an empty list so the downstream
-            // report steps still run.
+            // MultiQC matrix is still generated.
             ch_inner_distance_files = POST_ALIGNMENT_QC.out.inner_distance_freq
                 .map { meta, file -> file }
                 .collect()
@@ -260,10 +260,17 @@ workflow {
                 .collect()
                 .map { files -> [files] }
 
+            // The RNA report uses inner-distance metrics from paired reads.
+            ch_has_paired_reads = CHECK_INPUT.out.reads
+                .map { meta, reads -> !meta.single_end }
+                .reduce(false) { has_paired, is_paired -> has_paired || is_paired }
+
             ch_rna_report_input = MULTIQCPARSER.out.matrix
                 .combine(RSEM.out.reformatted.map { counts -> [counts] })
                 .combine(ch_tin_matrix_files)
-                .map { meta, qc, counts, tins ->
+                .combine(ch_has_paired_reads)
+                .filter { meta, qc, counts, tins, has_paired -> has_paired }
+                .map { meta, qc, counts, tins, has_paired ->
                     tuple(
                         [id: 'rna_report'],
                         counts,

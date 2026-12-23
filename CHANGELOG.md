@@ -1,5 +1,6 @@
 ## RENEE_NF development version
 
+- Skip the RNA report for single-end-only runs while still producing MultiQC and quantification outputs. (#142, @kelly-sovacool)
 - Use the Snakemake RENEE container for Arriba fusion calling, BAM sorting and indexing, and PDF rendering; render a PDF for every sample. (#140, @kelly-sovacool)
 - Fix Arriba failing on STAR indexes built with a GTF, such as custom genomes from `renee build`. STAR rejected the `--sjdbOverhang` computed from read length when it differed from the index's value. Arriba now uses the index's value in that case. Built-in genomes are unaffected. (#140, @kelly-sovacool)
 - Reject RENEE 2 JSON files passed to `--genome` before checking the samplesheet. (#139, @kelly-sovacool)
