@@ -1,5 +1,7 @@
 ## RENEE development version
 
+- Fix single-end MultiQC rows for sample IDs ending in `_1` or `_2` by using RENEE 2's `.R1.trim.fastq.gz` naming. (#152, @kelly-sovacool)
+
 ## RENEE 3.0.0-alpha.3
 
 - Fix RNA report rendering when RENEE is installed in a read-only directory. (#144, @kelly-sovacool)
