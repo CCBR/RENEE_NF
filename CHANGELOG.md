@@ -1,5 +1,6 @@
 ## RENEE_NF development version
 
+- Skip the RNA report for single-end-only runs while still producing MultiQC and quantification outputs. (#142, @kelly-sovacool)
 - Reject RENEE 2 JSON files passed to `--genome` before checking the samplesheet. (#139, @kelly-sovacool)
 
 ## RENEE 3.0.0-alpha.2
