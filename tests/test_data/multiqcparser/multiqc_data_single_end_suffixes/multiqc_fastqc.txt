@@ -1,0 +1,5 @@
+Sample	Filename	Encoding	Total Sequences	Sequence length	%GC	avg_sequence_length
+DRR001495_1.R1	DRR001495_1.R1.fastq.gz	Illumina 1.9	500000	50	55.0	50.0
+DRR001495_1.R1.trim	DRR001495_1.R1.trim.fastq.gz	Illumina 1.9	469821	35-50	54.0	39.426
+DRR001495_2.R1	DRR001495_2.R1.fastq.gz	Illumina 1.9	430000	50	54.0	50.0
+DRR001495_2.R1.trim	DRR001495_2.R1.trim.fastq.gz	Illumina 1.9	401233	35-50	53.0	38.125

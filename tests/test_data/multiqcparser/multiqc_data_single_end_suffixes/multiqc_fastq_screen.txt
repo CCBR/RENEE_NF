@@ -1,0 +1,5 @@
+Sample	Uni_Vec percentage	rRNA percentage	Human percentage	Mouse percentage	Bacteria percentage	Fungi percentage	Virus percentage
+DRR001495_1.R1.trim_screen			99.84	36.55	0.18	19.78	0.15
+DRR001495_1.R1.trim.fqscreen2_screen	0.08	0.51					
+DRR001495_2.R1.trim_screen			99.80	35.89	0.10	14.37	0.07
+DRR001495_2.R1.trim.fqscreen2_screen	0.04	0.72					

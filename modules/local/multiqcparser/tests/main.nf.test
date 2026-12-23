@@ -72,6 +72,48 @@ nextflow_process {
         }
     }
 
+    test("single-end IDs ending in _1 or _2 keep QC metrics together") {
+
+        when {
+            process {
+                """
+                input[0] = Channel.of([
+                    [ id: 'multiqc' ],
+                    file("${projectDir}/tests/test_data/multiqcparser/multiqc_data_single_end_suffixes", checkIfExists: true),
+                    [],
+                    [],
+                    []
+                ])
+                """
+            }
+        }
+
+        then {
+            def matrix = path(process.out.matrix[0][1]).text.readLines()
+            def header = matrix[0].split('\t') as List
+            def rows = matrix.tail().collect { line ->
+                [header, line.split('\t', -1) as List].transpose().collectEntries()
+            }
+            def bySample = rows.collectEntries { [it.Sample, it] }
+
+            assertAll(
+                { assert process.success },
+                { assert rows.collect { it.Sample }.sort() == ['DRR001495_1', 'DRR001495_2'] },
+                { assert bySample['DRR001495_1'].trimmed_read_pairs == '469821' },
+                { assert bySample['DRR001495_1'].avg_sequence_length == '39.426' },
+                { assert bySample['DRR001495_1'].gc_content == '54.0' },
+                { assert bySample['DRR001495_1'].rRNA_percent_aligned == '0.51' },
+                { assert bySample['DRR001495_1'].uni_vec_percent_aligned == '0.08' },
+                { assert bySample['DRR001495_2'].trimmed_read_pairs == '401233' },
+                { assert bySample['DRR001495_2'].avg_sequence_length == '38.125' },
+                { assert bySample['DRR001495_2'].gc_content == '53.0' },
+                { assert bySample['DRR001495_2'].rRNA_percent_aligned == '0.72' },
+                { assert bySample['DRR001495_2'].uni_vec_percent_aligned == '0.04' },
+                { assert path(process.out.inner_distances[0][1]).text == "Sample\tInner_Dist_Maxima\n" }
+            )
+        }
+    }
+
     test("both FastQ Screen passes collapse to one sample") {
 
         // Regression test: FASTQ_SCREEN_1 and FASTQ_SCREEN_2 screen the same reads, so
