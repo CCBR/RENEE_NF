@@ -229,15 +229,21 @@ MultiQC report.
 
 ### `Reports`
 
-Contains the MultiQC report, which visually summarizes the quality-control
-metrics and other statistics for each sample (`multiqc_report.html`). All of the
-data tables used to generate the MultiQC report are available in the
-`multiqc_data` folder. The `RNA_Report.html` file is an interactive report that
-aggregates sample quality-control metrics across all samples, to help you
-identify problematic samples prior to downstream analysis. It uses flowcell and
-lane information from the FASTQ files. The RNA report is generated only when a
-run includes paired-end reads because its inner-distance metrics are unavailable
-for single-end reads. Single-end runs still produce the MultiQC report and matrix.
+#### MultiQC report
+
+`multiqc_report.html` summarizes sample quality-control metrics and other
+statistics. The `multiqc_data` folder contains the data tables used to generate
+the report.
+
+#### RNA report
+
+`RNA_Report.html` is an interactive report that aggregates sample quality-control
+metrics to help identify problematic samples. It uses flowcell and lane
+information from the FASTQ files and is generated only for runs with paired-end
+reads, because its inner-distance metrics are unavailable for single-end reads.
+Single-end runs still produce the MultiQC report and matrix.
+
+The `Reports/` directory also contains these supporting tables:
 
 ```bash
 Reports/
